@@ -22,6 +22,8 @@ const en = {
 	"today.tapHint": "Tap a ring to log it. Hold for more.",
 	"today.weekA11y": "Week of {date}",
 	"today.viewArchived": "View archived habits",
+	"habits.archivedLink": "Archived habits ({count})",
+	"habits.backToActive": "Back to active habits",
 
 	"habit.setCount": "Set progress",
 	"habit.setCountHint": "Repetitions logged for {date}.",
@@ -66,6 +68,10 @@ const en = {
 	"editor.moreHint":
 		"All optional. Each detail makes the habit easier to keep, and you can add it any time.",
 	"editor.required": "Required",
+	"onboarding.accountHint":
+		"Your habits stay on this phone and sync to your account, so a new device picks up where you left off.",
+	"onboarding.withoutAccount": "Continue without an account",
+	"onboarding.exploreShort": "Try sample data",
 
 	"tasks.showCompleted": "Show completed",
 	"tasks.hideCompleted": "Hide completed",
@@ -152,6 +158,8 @@ const ptBR: Record<AppMessageKey, string> = {
 	"today.tapHint": "Toque no anel para registrar. Segure para mais opções.",
 	"today.weekA11y": "Semana de {date}",
 	"today.viewArchived": "Ver hábitos arquivados",
+	"habits.archivedLink": "Hábitos arquivados ({count})",
+	"habits.backToActive": "Voltar para os hábitos ativos",
 
 	"habit.setCount": "Definir progresso",
 	"habit.setCountHint": "Repetições registradas em {date}.",
@@ -195,6 +203,10 @@ const ptBR: Record<AppMessageKey, string> = {
 	"editor.moreHint":
 		"Tudo opcional. Cada detalhe deixa o hábito mais fácil de manter, e dá para adicionar a qualquer momento.",
 	"editor.required": "Obrigatório",
+	"onboarding.accountHint":
+		"Seus hábitos ficam neste celular e sincronizam com a sua conta, então um aparelho novo continua de onde você parou.",
+	"onboarding.withoutAccount": "Continuar sem conta",
+	"onboarding.exploreShort": "Ver com dados de exemplo",
 
 	"tasks.showCompleted": "Mostrar concluídas",
 	"tasks.hideCompleted": "Ocultar concluídas",
