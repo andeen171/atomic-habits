@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import {
 	type LayoutChangeEvent,
 	Pressable,
+	ScrollView,
 	type StyleProp,
 	View,
 	type ViewStyle,
@@ -33,7 +34,9 @@ interface Box {
 
 /**
  * Segmented control with a springy sliding thumb. Segments share the free
- * space but never shrink below their label, so long translations don't clip.
+ * space but never shrink below their label; when the labels don't fit (long
+ * translations, large font scales) the row scrolls sideways instead of
+ * leaking out of the track, and keeps the selected segment in view.
  */
 export function SegmentedControl<T extends string | number>({
 	segments,
@@ -52,7 +55,17 @@ export function SegmentedControl<T extends string | number>({
 	const x = useSharedValue(0);
 	const width = useSharedValue(0);
 	const placed = useRef(false);
+	const scroll = useRef<ScrollView>(null);
+	const [trackWidth, setTrackWidth] = useState(0);
+	const [contentWidth, setContentWidth] = useState(0);
+	const overflows = trackWidth > 0 && contentWidth > trackWidth + 1;
 	const box = boxes[index];
+
+	// Keep the selected segment visible when the row scrolls.
+	useEffect(() => {
+		if (!box || !overflows) return;
+		scroll.current?.scrollTo({ x: Math.max(0, box.x - 24), animated: placed.current });
+	}, [box, overflows]);
 
 	useEffect(() => {
 		if (!box) return;
@@ -86,53 +99,69 @@ export function SegmentedControl<T extends string | number>({
 			style={[styles.track, size === "sm" && styles.trackSm, style]}
 			accessibilityRole="tablist"
 			accessibilityLabel={accessibilityLabel}
+			onLayout={(event) => setTrackWidth(event.nativeEvent.layout.width - TRACK_PADDING * 2)}
 		>
-			{box ? <Animated.View style={[styles.thumb, thumbStyle]} /> : null}
-			{segments.map((segment, i) => {
-				const selected = segment.value === value;
-				return (
-					<Pressable
-						key={String(segment.value)}
-						onLayout={onSegmentLayout(i)}
-						style={styles.segment}
-						onPress={() => {
-							if (!selected) {
-								haptics.selection();
-								onChange(segment.value);
-							}
-						}}
-						accessibilityRole="tab"
-						accessibilityState={{ selected }}
-						accessibilityLabel={segment.label}
-					>
-						<Text
-							variant="small"
-							weight={selected ? "semibold" : "medium"}
-							tone={selected ? "default" : "muted"}
-							numberOfLines={1}
+			<ScrollView
+				ref={scroll}
+				horizontal
+				scrollEnabled={overflows}
+				showsHorizontalScrollIndicator={false}
+				onContentSizeChange={(width) => setContentWidth(width)}
+				contentContainerStyle={styles.row}
+				style={styles.scroller}
+			>
+				{box ? <Animated.View style={[styles.thumb, thumbStyle]} /> : null}
+				{segments.map((segment, i) => {
+					const selected = segment.value === value;
+					return (
+						<Pressable
+							key={String(segment.value)}
+							onLayout={onSegmentLayout(i)}
+							style={styles.segment}
+							onPress={() => {
+								if (!selected) {
+									haptics.selection();
+									onChange(segment.value);
+								}
+							}}
+							accessibilityRole="tab"
+							accessibilityState={{ selected }}
+							accessibilityLabel={segment.label}
 						>
-							{segment.label}
-						</Text>
-					</Pressable>
-				);
-			})}
+							<Text
+								variant="small"
+								weight={selected ? "semibold" : "medium"}
+								tone={selected ? "default" : "muted"}
+								numberOfLines={1}
+							>
+								{segment.label}
+							</Text>
+						</Pressable>
+					);
+				})}
+			</ScrollView>
 		</View>
 	);
 }
+
+const TRACK_PADDING = 3;
 
 const useStyles = makeStyles((t) => ({
 	track: {
 		flexDirection: "row",
 		backgroundColor: t.colors.sunken,
 		borderRadius: t.radii.md,
-		padding: 3,
+		padding: TRACK_PADDING,
 		minHeight: 40,
+		overflow: "hidden",
 	},
 	trackSm: { minHeight: 34 },
+	scroller: { flexGrow: 1, borderRadius: t.radii.md - TRACK_PADDING },
+	row: { flexGrow: 1, flexDirection: "row", alignItems: "stretch" },
 	thumb: {
 		position: "absolute",
-		top: 3,
-		bottom: 3,
+		top: 0,
+		bottom: 0,
 		left: 0,
 		borderRadius: t.radii.md - 3,
 		backgroundColor: t.scheme === "dark" ? t.colors.borderStrong : t.colors.surface,

@@ -10,6 +10,7 @@ import {
 	Lock,
 	type LucideIcon,
 	Mountain,
+	Plus,
 	Share2,
 	Signature,
 	Target,
@@ -29,6 +30,7 @@ import { TimeField } from "@/components/ui/time-field";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { haptics } from "@/lib/haptics";
 import { type AppTranslator, useT } from "@/lib/i18n";
+import type { AppMessageKey } from "@/lib/messages";
 import { useReduceMotion } from "@/lib/motion";
 import { makeStyles, useTheme } from "@/lib/theme";
 import { showToast } from "@/lib/ui-store";
@@ -291,6 +293,44 @@ function PromptBlock({ ctx, prompt }: { ctx: JournalBlockContext; prompt: Journa
 	);
 }
 
+/**
+ * Optional prompts that start folded behind "+ Add …" so the form stays short
+ * (a comeback plan's habit stack). Open from the start once they hold an answer.
+ */
+const FOLDED_PROMPTS: Partial<Record<JournalKind, readonly string[]>> = { recovery: ["after"] };
+
+const FOLDED_LABELS: Record<string, AppMessageKey> = { after: "comeback.addAfter" };
+
+function FoldedPrompt({ ctx, prompt }: { ctx: JournalBlockContext; prompt: JournalPrompt }) {
+	const t = useT();
+	const { colors } = useTheme();
+	const styles = useStyles();
+	const value = ctx.editor.draft.answers[prompt.id] ?? "";
+	const [open, setOpen] = useState(() => filled(value));
+	const label = FOLDED_LABELS[prompt.id];
+	if (open || !label || ctx.locked) return <PromptBlock ctx={ctx} prompt={prompt} />;
+	return (
+		<PressableScale
+			onPress={() => {
+				haptics.selection();
+				setOpen(true);
+				// Focus once the field is on screen.
+				setTimeout(() => ctx.focusField(prompt.id), 60);
+			}}
+			scaleTo={0.97}
+			accessibilityRole="button"
+			accessibilityLabel={t.x(label)}
+			style={[styles.addRow, styles.alignStart]}
+			testID={`journal-add-${prompt.id}`}
+		>
+			<Plus size={16} color={colors.accentText} strokeWidth={2.4} />
+			<Text variant="small" weight="semibold" style={{ color: colors.accentText }}>
+				{t.x(label)}
+			</Text>
+		</PressableScale>
+	);
+}
+
 // ── Single choices (rating, difficulty, cue) ──
 
 interface ChoiceOption<T extends string> {
@@ -508,6 +548,7 @@ function PlanBlock({ ctx }: { ctx: JournalBlockContext }) {
 	const store = useAtomicStore();
 	const { habit: toneOf } = useTheme();
 	const styles = useStyles();
+	const [adding, setAdding] = useState(false);
 	const { editor, kind, habit, shown } = ctx;
 	if (!habit || !shown) return null;
 	const tone = toneOf(habit.color);
@@ -523,6 +564,10 @@ function PlanBlock({ ctx }: { ctx: JournalBlockContext }) {
 		: [];
 	const patch = live ? habitPatchFromRecovery(habit, answers) : null;
 	const anyAnswered = journalAnyOf(kind, habit).some((id) => filled(answers[id]));
+	// Build: the two-minute version belongs to the habit. The plan shows it; when the
+	// habit has none yet, adding one is the plan's last, optional step.
+	const twoMinute = answers.twoMinute?.trim() || shown.twoMinute?.trim() || "";
+	const twoMinuteAction = !isBreak && (adding || (!twoMinute && live && !ctx.locked));
 
 	const apply = () => {
 		const undo = applyRecoveryPlan(store, habit.id, answers);
@@ -567,6 +612,12 @@ function PlanBlock({ ctx }: { ctx: JournalBlockContext }) {
 					{t.t("journal.plan.empty")}
 				</Text>
 			)}
+			{!isBreak && twoMinute && !adding ? (
+				<View style={[styles.planLine, styles.planExtra]} testID="journal-plan-two-minute">
+					<Feather size={16} color={tone.text} strokeWidth={2} style={styles.planIcon} />
+					<Text style={styles.grow}>{t.x("comeback.hardDay", { twoMinute })}</Text>
+				</View>
+			) : null}
 			{live && anyAnswered ? (
 				<View style={styles.cardAction}>
 					{patch ? (
@@ -587,6 +638,113 @@ function PlanBlock({ ctx }: { ctx: JournalBlockContext }) {
 					)}
 				</View>
 			) : null}
+			{twoMinuteAction ? (
+				<TwoMinuteAction ctx={ctx} habit={habit} adding={adding} onAdding={setAdding} />
+			) : null}
+		</View>
+	);
+}
+
+/**
+ * "+ Add a two-minute version to the habit": a field (kept in the entry as
+ * `twoMinute`, as before) and "Add to habit", which writes it to the habit
+ * with Undo. The plan then shows it as "On a hard day: …".
+ */
+function TwoMinuteAction({
+	ctx,
+	habit,
+	adding,
+	onAdding,
+}: {
+	ctx: JournalBlockContext;
+	habit: Habit;
+	adding: boolean;
+	onAdding(adding: boolean): void;
+}) {
+	const t = useT();
+	const text = useText();
+	const actions = useActions();
+	const { colors } = useTheme();
+	const styles = useStyles();
+	const { editor, kind } = ctx;
+	const value = editor.draft.answers.twoMinute ?? "";
+	const question = t.t(journalPromptKey(kind, "twoMinute"));
+
+	if (!adding) {
+		return (
+			<PressableScale
+				onPress={() => {
+					haptics.selection();
+					onAdding(true);
+					setTimeout(() => ctx.focusField("twoMinute"), 60);
+				}}
+				scaleTo={0.97}
+				accessibilityRole="button"
+				accessibilityLabel={t.x("comeback.addTwoMinute")}
+				style={[styles.addRow, styles.alignStart, styles.planExtra]}
+				testID="journal-add-two-minute"
+			>
+				<Plus size={16} color={colors.accentText} strokeWidth={2.4} />
+				<Text variant="small" weight="semibold" style={[styles.grow, { color: colors.accentText }]}>
+					{t.x("comeback.addTwoMinute")}
+				</Text>
+			</PressableScale>
+		);
+	}
+
+	const line = value.trim();
+	const save = () => {
+		if (!line) return;
+		const before = habit.twoMinute;
+		actions.updateHabit(habit.id, { twoMinute: line });
+		haptics.success();
+		onAdding(false);
+		undoToast(
+			t,
+			t.x("comeback.twoMinuteAdded"),
+			() => actions.updateHabit(habit.id, { twoMinute: before }),
+			text.habit(habit, "name"),
+		);
+	};
+
+	return (
+		<View style={[styles.prompt, styles.planExtra]} testID="journal-two-minute">
+			<Text variant="small" weight="semibold" accessibilityElementsHidden>
+				{question}
+			</Text>
+			<Text variant="small" tone="muted" accessibilityElementsHidden>
+				{t.t(journalHintKey(kind, "twoMinute"))}
+			</Text>
+			<TextField
+				ref={(input) => ctx.registerField("twoMinute", input)}
+				value={value}
+				onChangeText={(next) => editor.setAnswer("twoMinute", next)}
+				maxLength={160}
+				placeholder={t.t(journalExampleKey(kind, "twoMinute"))}
+				accessibilityLabel={question}
+				returnKeyType="done"
+				onSubmitEditing={save}
+				testID="journal-field-twoMinute"
+			/>
+			<View style={styles.actionsRow}>
+				<Button
+					label={t.x("comeback.saveTwoMinute")}
+					variant="secondary"
+					size="sm"
+					disabled={!line}
+					onPress={save}
+					testID="journal-save-two-minute"
+				/>
+				<Button
+					label={t.t("common.cancel")}
+					variant="ghost"
+					size="sm"
+					onPress={() => {
+						editor.setAnswer("twoMinute", "");
+						onAdding(false);
+					}}
+				/>
+			</View>
 		</View>
 	);
 }
@@ -1469,7 +1627,13 @@ export function JournalBlocks({ ctx }: { ctx: JournalBlockContext }) {
 				let content: ReactNode = null;
 				switch (block.type) {
 					case "prompt":
-						content = <PromptBlock ctx={ctx} prompt={block.prompt} />;
+						// A build comeback plan shows the two-minute version in its plan, at the end.
+						if (kind === "recovery" && block.prompt.id === "twoMinute" && habit) break;
+						content = FOLDED_PROMPTS[kind]?.includes(block.prompt.id) ? (
+							<FoldedPrompt ctx={ctx} prompt={block.prompt} />
+						) : (
+							<PromptBlock ctx={ctx} prompt={block.prompt} />
+						);
 						break;
 					case "rating":
 						content = <RatingBlock ctx={ctx} />;
@@ -1588,6 +1752,8 @@ const useStyles = makeStyles((t) => ({
 	planIcon: { marginTop: 3 },
 	planSentence: { fontSize: 22, lineHeight: 29, marginTop: 2 },
 	planEmpty: { marginTop: 2 },
+	planExtra: { marginTop: 10 },
+	addRow: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 36 },
 	tip: { marginTop: 4 },
 	cardAction: { marginTop: 10 },
 	doneLine: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8 },

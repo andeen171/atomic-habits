@@ -113,7 +113,13 @@ type KindProps<K extends FieldSpec["kind"]> = Omit<FieldRendererProps, "spec"> &
 const asText = (value: FormValue | undefined): string =>
 	typeof value === "string" ? value : typeof value === "number" ? String(value) : "";
 
-/** "Optional" beside the label of fields that aren't required. */
+/**
+ * Fields that may be left blank. A field of a group ("Log pages or minutes")
+ * isn't: one of them is needed, and the group's message says so on save.
+ */
+const isOptional = (spec: FieldSpec): boolean => !spec.required && !spec.group;
+
+/** "Optional" beside the label of fields that may be left blank. */
 function FieldLabel({ spec, accessible = true }: { spec: FieldSpec; accessible?: boolean }) {
 	const t = useT();
 	const styles = useStyles();
@@ -127,11 +133,11 @@ function FieldLabel({ spec, accessible = true }: { spec: FieldSpec; accessible?:
 			<Text variant="small" weight="medium" style={styles.labelText}>
 				{spec.label}
 			</Text>
-			{spec.required ? null : (
+			{isOptional(spec) ? (
 				<Text variant="tiny" tone="subtle">
 					{t.t("common.optional")}
 				</Text>
-			)}
+			) : null}
 		</View>
 	);
 }
@@ -177,7 +183,7 @@ function FieldShell({
 
 /** "Amount (BRL)", "Pages, optional" — what a screen reader hears for an input. */
 function inputName(spec: FieldSpec, optional: string, extra?: string): string {
-	return [extra ? `${spec.label} (${extra})` : spec.label, spec.required ? null : optional]
+	return [extra ? `${spec.label} (${extra})` : spec.label, isOptional(spec) ? optional : null]
 		.filter(Boolean)
 		.join(", ");
 }
@@ -367,6 +373,8 @@ function NumberInput(props: KindProps<"number">) {
 				inputMode={spec.decimals > 0 ? "decimal" : "numeric"}
 				returnKeyType="done"
 				onSubmitEditing={onSubmit}
+				// A prefilled amount (words left for the day) is replaced by typing.
+				selectTextOnFocus
 				error={error ? "" : null}
 				accessibilityLabel={inputName(spec, t.t("common.optional"), spec.unit)}
 				style={styles.tabular}

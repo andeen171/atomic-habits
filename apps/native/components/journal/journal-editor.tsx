@@ -509,6 +509,58 @@ function LinkRow({ ctx, identity, onChangeHabit }: LinkRowProps) {
 	);
 }
 
+/**
+ * The habit and day of an entry opened from that habit's own context (Today's
+ * comeback banner): "🧘 Meditate · resuming today" on one read-only line, with
+ * Change for the pickers. The day is the miss the plan answers (spoken).
+ */
+function ContextLine({ habit, day, onChange }: { habit: Habit; day: DayKey; onChange(): void }) {
+	const t = useT();
+	const text = useText();
+	const today = useToday();
+	const { colors } = useTheme();
+	const styles = useStyles();
+	const name = text.habit(habit, "name");
+	return (
+		<View style={styles.context} testID="journal-context">
+			<View
+				accessible
+				accessibilityRole="text"
+				accessibilityLabel={t.x("comeback.contextA11y", {
+					habit: name,
+					about: aboutLabel(day, today, t),
+				})}
+				style={styles.contextText}
+			>
+				<Emoji>{habit.emoji}</Emoji>
+				<Text variant="small" numberOfLines={2} style={styles.grow}>
+					<Text variant="small" weight="semibold">
+						{name}
+					</Text>
+					<Text variant="small" tone="muted">
+						{` · ${t.x("comeback.resuming")}`}
+					</Text>
+				</Text>
+			</View>
+			<PressableScale
+				onPress={() => {
+					haptics.selection();
+					onChange();
+				}}
+				hitSlop={8}
+				accessibilityRole="button"
+				accessibilityLabel={t.x("comeback.changeA11y")}
+				style={styles.contextChange}
+				testID="journal-context-change"
+			>
+				<Text variant="small" weight="semibold" style={{ color: colors.accentText }}>
+					{t.x("comeback.change")}
+				</Text>
+			</PressableScale>
+		</View>
+	);
+}
+
 interface JournalEditorProps {
 	/** Edit this stored entry. */
 	entryId?: string;
@@ -516,6 +568,8 @@ interface JournalEditorProps {
 	initial?: JournalDraft;
 	/** New entries of a kind that needs a habit: switch habit before writing. */
 	onChangeHabit?(habitId: string): void;
+	/** Opened from the habit's own context: its habit and day as one line (Change shows the pickers). */
+	context?: boolean;
 }
 
 /**
@@ -527,7 +581,7 @@ interface JournalEditorProps {
  * are marked "Required". The ⋯ sheet pins, revokes a contract's signature
  * or deletes (with Undo).
  */
-export function JournalEditor({ entryId, initial, onChangeHabit }: JournalEditorProps) {
+export function JournalEditor({ entryId, initial, onChangeHabit, context }: JournalEditorProps) {
 	const t = useT();
 	const actions = useActions();
 	const styles = useStyles();
@@ -543,6 +597,7 @@ export function JournalEditor({ entryId, initial, onChangeHabit }: JournalEditor
 	const weekStartsOn = useAtomic((s) => s.settings.weekStartsOn) as Weekday;
 	const locked = kind === "contract" && draft.contract?.signedAt != null;
 	const [menu, setMenu] = useState(false);
+	const [pickers, setPickers] = useState(!context);
 	const scrollRef = useRef<ScrollView>(null);
 	const headingRef = useRef<View>(null);
 	const fields = useRef(new Map<string, TextInput>());
@@ -709,7 +764,11 @@ export function JournalEditor({ entryId, initial, onChangeHabit }: JournalEditor
 					{title}
 				</Text>
 			</View>
-			{hasLinks ? <LinkRow ctx={ctx} identity={identity} onChangeHabit={onChangeHabit} /> : null}
+			{!hasLinks ? null : !pickers && habit && !habit.deletedAt ? (
+				<ContextLine habit={habit} day={draft.date} onChange={() => setPickers(true)} />
+			) : (
+				<LinkRow ctx={ctx} identity={identity} onChangeHabit={onChangeHabit} />
+			)}
 			<Text italic variant="display" tone="muted" style={styles.lead}>
 				{t.t(journalLeadKey(kind, habit))}
 			</Text>
@@ -794,6 +853,9 @@ const useStyles = makeStyles((t) => ({
 	statusDot: { width: 6, height: 6, borderRadius: 3 },
 	heading: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 16 },
 	links: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8, marginBottom: 22 },
+	context: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 20 },
+	contextText: { flex: 1, flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 8 },
+	contextChange: { minHeight: 32, justifyContent: "center", paddingHorizontal: 2 },
 	linkWithTag: { flexDirection: "row", alignItems: "center", gap: 6, maxWidth: "100%" },
 	chip: {
 		flexDirection: "row",

@@ -39,14 +39,22 @@ function usePlans(items: readonly AgendaItem[]): Planned[] {
 	}));
 }
 
-/** The editor for an item: its plan, or a new comeback plan for the day it was missed. */
+/**
+ * The editor for an item: its plan, or a new comeback plan for the day it was
+ * missed. Either way the habit and day are known here (`context`): the editor
+ * shows them as one line instead of asking.
+ */
 function openPlan({ item, plan }: Planned) {
 	haptics.selection();
 	if (plan) {
-		router.push({ pathname: "/journal/editor", params: { id: plan.id } });
+		router.push({ pathname: "/journal/editor", params: { id: plan.id, context: "1" } });
 		return;
 	}
-	const params: Record<string, string> = { kind: "recovery", habitId: item.habit.id };
+	const params: Record<string, string> = {
+		kind: "recovery",
+		habitId: item.habit.id,
+		context: "1",
+	};
 	if (item.streak.lastMiss) params.date = item.streak.lastMiss;
 	router.push({ pathname: "/journal/editor", params });
 }

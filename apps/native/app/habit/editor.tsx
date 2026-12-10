@@ -14,13 +14,14 @@ import {
 	identityTemplateFor,
 	newIdentityLook,
 } from "@/components/editor/fields";
+import { OptionalField, OptionalGroup } from "@/components/editor/optional-field";
 import { createDraftSetupTasks } from "@/components/editor/setup-shared";
 import { SetupTaskAdder } from "@/components/editor/setup-task-adder";
 import { SetupTaskToggle } from "@/components/editor/setup-task-toggle";
 import { SetupTasksReview } from "@/components/editor/setup-tasks-review";
 import { BlueprintCard } from "@/components/habit/blueprint-card";
 import { HabitRing } from "@/components/habit/habit-ring";
-import { ArrowLeft, ArrowRight, BellRing, Check, X } from "@/components/icons";
+import { ArrowLeft, ArrowRight, BellRing, Check, ChevronDown, X } from "@/components/icons";
 import { TrackerField, draftTracker } from "@/components/trackers/tracker-picker";
 import { TrackerReviewLine } from "@/components/trackers/tracker-review-line";
 import { Button } from "@/components/ui/button";
@@ -72,7 +73,7 @@ import {
 } from "@atomic/core/react";
 import { router, useLocalSearchParams } from "expo-router";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { AccessibilityInfo, Platform, type ScrollView, View } from "react-native";
+import { AccessibilityInfo, Platform, Pressable, type ScrollView, View } from "react-native";
 import Animated, { FadeIn, FadeInRight, LinearTransition } from "react-native-reanimated";
 
 interface Draft {
@@ -303,6 +304,7 @@ export default function HabitEditorScreen() {
 	const habitCount = useAtomic((s) => Object.keys(s.data.habits).length);
 	const allHabits = useAtomic((s) => s.data.habits);
 	const styles = useStyles();
+	const { colors, habit: toneOf } = useTheme();
 	const reduceMotion = useReduceMotion();
 	const scroll = useRef<ScrollView>(null);
 	const templates = useMemo(() => habitTemplates(t.locale), [t.locale]);
@@ -366,6 +368,8 @@ export default function HabitEditorScreen() {
 	// Coming from an identity, its choice is made: start at "what" (Annex H §1.2).
 	const [step, setStep] = useState(linkedFromRoute ? WHAT_STEP : 0);
 	const [nameError, setNameError] = useState<string | null>(null);
+	const [lookOpen, setLookOpen] = useState(false);
+	const [identityOpen, setIdentityOpen] = useState(false);
 
 	const set = <K extends keyof Draft>(key: K, value: Draft[K]) => {
 		setDraft((d) => ({ ...d, [key]: value }));
@@ -531,6 +535,63 @@ export default function HabitEditorScreen() {
 	const offerEmoji =
 		draft.template?.emoji && draft.template.emoji !== draft.emoji ? draft.template.emoji : null;
 
+	/** The habit's short text fields that the editor offers as optional "+" tiles. */
+	type TextKey =
+		| "cueLocation"
+		| "stackAfter"
+		| "environment"
+		| "twoMinute"
+		| "bundle"
+		| "reward"
+		| "why";
+	const textSlot = ({
+		key,
+		label,
+		hint,
+		placeholder,
+		maxLength,
+		multiline,
+		right,
+		prefix,
+		footer,
+	}: {
+		key: TextKey;
+		label: string;
+		hint: string;
+		placeholder: string;
+		maxLength: number;
+		multiline?: boolean;
+		right?: ReactNode;
+		prefix?: string;
+		footer?: ReactNode;
+	}) => (
+		<OptionalField
+			key={key}
+			label={label}
+			hint={hint}
+			filled={draft[key].trim().length > 0}
+			onClear={() => set(key, "")}
+			footer={footer}
+			testID={`editor-${key}`}
+		>
+			{({ autoFocus }) => (
+				<SmartTextField
+					field={`habit.${key}`}
+					value={draft[key]}
+					onChangeText={(v) => set(key, v)}
+					placeholder={placeholder}
+					accessibilityLabel={label}
+					maxLength={maxLength}
+					multiline={multiline}
+					right={right}
+					prefix={prefix}
+					autoFocus={autoFocus}
+					testID={`editor-${key}-input`}
+				/>
+			)}
+		</OptionalField>
+	);
+
 	// ── Sections ──────────────────────────────────────────────
 	const identitySection = (
 		<View style={styles.section}>
@@ -542,42 +603,100 @@ export default function HabitEditorScreen() {
 		</View>
 	);
 
-	const whatSection = (
-		<View style={styles.section}>
-			{isEdit ? (
-				<Field label={t.t("form.kind")} hint={t.x("editor.kindLocked")}>
-					<KindSummary value={draft.kind} />
-				</Field>
-			) : (
-				<Field label={t.t("form.kind")}>
-					<KindToggle value={draft.kind} onChange={changeKind} />
-				</Field>
-			)}
-			<SmartTextField
-				field="habit.name"
-				label={t.t("form.name")}
-				right={
-					<AiSuggestButton
-						kind="habit.name"
-						label={t.t("form.name")}
-						input={() => ({
-							partial: draft.name.trim().slice(0, 80) || undefined,
-							identity: linked?.statement.slice(0, 120),
-							kind: draft.kind,
-						})}
-						onPick={(name) => set("name", name)}
+	const kindField = isEdit ? (
+		<Field label={t.t("form.kind")} hint={t.x("editor.kindLocked")}>
+			<KindSummary value={draft.kind} />
+		</Field>
+	) : (
+		<Field label={t.t("form.kind")}>
+			<KindToggle value={draft.kind} onChange={changeKind} />
+		</Field>
+	);
+
+	const nameField = (
+		<SmartTextField
+			field="habit.name"
+			label={t.t("form.name")}
+			right={
+				<AiSuggestButton
+					kind="habit.name"
+					label={t.t("form.name")}
+					input={() => ({
+						partial: draft.name.trim().slice(0, 80) || undefined,
+						identity: linked?.statement.slice(0, 120),
+						kind: draft.kind,
+					})}
+					onPick={(name) => set("name", name)}
+				/>
+			}
+			value={draft.name}
+			onChangeText={(name) => set("name", name)}
+			placeholder={isBreak ? t.t("form.namePlaceholderBreak") : t.t("form.namePlaceholder")}
+			error={nameError}
+			maxLength={120}
+			size="lg"
+			returnKeyType="done"
+			testID="editor-name"
+		/>
+	);
+
+	/** Daily goal (build habits; hidden for trackers measured in days or by a deadline). */
+	const goalField =
+		isBreak || goal.hidden ? null : (
+			<Field label={goal.label} hint={t.t("form.targetHint")}>
+				<View style={styles.goalRow}>
+					<Stepper
+						value={draft.target}
+						min={1}
+						max={10_000}
+						onChange={(v) => set("target", v)}
+						accessibilityLabel={goal.label}
 					/>
-				}
-				value={draft.name}
-				onChangeText={(name) => set("name", name)}
-				placeholder={isBreak ? t.t("form.namePlaceholderBreak") : t.t("form.namePlaceholder")}
-				error={nameError}
-				maxLength={120}
-				size="lg"
-				returnKeyType={mode === "guided" ? "next" : "done"}
-				onSubmitEditing={mode === "guided" ? next : undefined}
-				testID="editor-name"
-			/>
+					{goal.trackerUnit ? null : (
+						<SmartTextField
+							field="habit.unit"
+							value={draft.unit}
+							onChangeText={(v) => set("unit", v)}
+							placeholder={t.t("form.unitPlaceholder")}
+							accessibilityLabel={t.t("form.unit")}
+							maxLength={24}
+							containerStyle={{ flex: 1 }}
+						/>
+					)}
+				</View>
+			</Field>
+		);
+
+	/** How it is logged, then the goal it needs: part of saying what the habit is. */
+	const loggingFields = (
+		<>
+			<TrackerField draft={draft} update={update} />
+			{goalField}
+		</>
+	);
+
+	const lookField = (
+		<Disclosure
+			open={lookOpen}
+			onToggle={() => setLookOpen((v) => !v)}
+			title={t.x("editor.look")}
+			subtitle={
+				draft.emojiAuto && rawDraft.colorAuto
+					? look.source === "identity"
+						? t.x("editor.lookAuto")
+						: t.x("editor.lookAutoDefault")
+					: t.x("editor.lookCustom")
+			}
+			leading={
+				<View style={[styles.lookIcon, { backgroundColor: toneOf(draft.color).soft }]}>
+					<Text style={styles.lookEmoji} allowFontScaling={false}>
+						{draft.emoji}
+					</Text>
+					<View style={[styles.lookDot, { backgroundColor: toneOf(draft.color).fill }]} />
+				</View>
+			}
+			testID="editor-look"
+		>
 			<Field label={t.t("form.emoji")}>
 				<EmojiPicker
 					value={draft.emoji}
@@ -601,7 +720,7 @@ export default function HabitEditorScreen() {
 					onChange={(color) => update({ color, colorAuto: false })}
 				/>
 			</Field>
-		</View>
+		</Disclosure>
 	);
 
 	const templatesSection = isEdit ? null : (
@@ -637,50 +756,98 @@ export default function HabitEditorScreen() {
 		/>
 	);
 
-	const obviousSection = isBreak ? (
-		<View style={styles.section}>
-			<SmartTextField
-				field="habit.cueLocation"
-				label={t.t("form.trigger")}
-				value={draft.cueLocation}
-				onChangeText={(v) => set("cueLocation", v)}
-				placeholder={t.t("form.triggerPlaceholder")}
-				maxLength={120}
-			/>
-			<View style={styles.fieldGroup}>
-				<SmartTextField
-					field="habit.environment"
-					label={t.t("form.invisible")}
-					value={draft.environment}
-					onChangeText={(v) => set("environment", v)}
-					placeholder={t.t("form.invisiblePlaceholder")}
-					maxLength={280}
-					multiline
-				/>
-				<SetupTaskToggle field="environment" draft={draft} update={update} habitId={habitId} />
-			</View>
-			<SetupTaskAdder law={1} draft={draft} update={update} />
-		</View>
-	) : (
-		<View style={styles.section}>
+	/** Frequency and time of day always have a value, so they stay in view (build habits). */
+	const whenFields = isBreak ? null : (
+		<>
 			<Field label={t.t("form.schedule")}>
 				<ScheduleField value={draft.schedule} onChange={(schedule) => set("schedule", schedule)} />
 			</Field>
 			<Field label={t.t("form.timeOfDay")}>
 				<TimeOfDayField value={draft.timeOfDay} onChange={(v) => set("timeOfDay", v)} />
 			</Field>
-			<Field label={t.t("form.cueTime")}>
-				<TimeField
-					value={draft.cueTime}
-					onChange={(v) =>
-						setDraft((d) => ({ ...d, cueTime: v, reminder: v ? d.reminder : false }))
-					}
-				/>
-			</Field>
-			<SmartTextField
-				field="habit.cueLocation"
-				label={t.t("form.cueLocation")}
-				right={
+		</>
+	);
+
+	const cueTimeSlot = (
+		<OptionalField
+			label={t.t("form.cueTime")}
+			hint={t.t("blueprint.slot.cueTimeHint")}
+			filled={Boolean(draft.cueTime)}
+			onClear={() => update({ cueTime: null, reminder: false })}
+			testID="editor-cueTime"
+		>
+			{() => (
+				<View style={styles.fieldGroup}>
+					<TimeField
+						value={draft.cueTime}
+						onChange={(v) =>
+							setDraft((d) => ({ ...d, cueTime: v, reminder: v ? d.reminder : false }))
+						}
+					/>
+					{Platform.OS === "web" || !draft.cueTime ? null : (
+						<Card tone="sunken" padding={14} style={styles.reminder}>
+							<View style={{ flex: 1, gap: 2 }}>
+								<Text weight="semibold">{t.t("form.reminder")}</Text>
+								<Text variant="small" tone="muted">
+									{t.t("form.reminderHint")}
+								</Text>
+								{/* An imported or synced reminder can be on without the permission to deliver it. */}
+								{draft.reminder && permission?.granted === false ? (
+									<Button
+										label={t.x("settings.remindersEnable")}
+										icon={BellRing}
+										variant="secondary"
+										size="sm"
+										onPress={() => void requestNotifications()}
+										style={styles.allow}
+										testID="editor-allow-notifications"
+									/>
+								) : null}
+							</View>
+							<Switch
+								value={draft.reminder}
+								onValueChange={(v) => void toggleReminder(v)}
+								accessibilityLabel={t.t("form.reminder")}
+							/>
+						</Card>
+					)}
+				</View>
+			)}
+		</OptionalField>
+	);
+
+	/** Law 1's optional details (make it obvious / invisible). */
+	const obviousSlots = isBreak ? (
+		<>
+			{textSlot({
+				key: "cueLocation",
+				label: t.t("form.trigger"),
+				hint: t.t("blueprint.slot.triggerHint"),
+				placeholder: t.t("form.triggerPlaceholder"),
+				maxLength: 120,
+			})}
+			{textSlot({
+				key: "environment",
+				label: t.t("form.invisible"),
+				hint: t.t("blueprint.slot.invisibleHint"),
+				placeholder: t.t("form.invisiblePlaceholder"),
+				maxLength: 280,
+				multiline: true,
+				footer: (
+					<SetupTaskToggle field="environment" draft={draft} update={update} habitId={habitId} />
+				),
+			})}
+		</>
+	) : (
+		<>
+			{cueTimeSlot}
+			{textSlot({
+				key: "cueLocation",
+				label: t.t("form.cueLocation"),
+				hint: t.t("blueprint.slot.cueLocationHint"),
+				placeholder: t.t("form.cueLocationPlaceholder"),
+				maxLength: 120,
+				right: (
 					<AiSuggestButton
 						kind="habit.intention"
 						label={t.t("form.cueLocation")}
@@ -696,195 +863,143 @@ export default function HabitEditorScreen() {
 							})
 						}
 					/>
-				}
-				value={draft.cueLocation}
-				onChangeText={(v) => set("cueLocation", v)}
-				placeholder={t.t("form.cueLocationPlaceholder")}
-				maxLength={120}
-			/>
-			<SmartTextField
-				field="habit.stackAfter"
-				label={t.t("form.stackAfter")}
-				right={
+				),
+			})}
+			{textSlot({
+				key: "stackAfter",
+				label: t.t("form.stackAfter"),
+				hint: t.t("form.stackAfterHint"),
+				placeholder: t.t("form.stackAfterPlaceholder"),
+				prefix: t.t("form.stackAfterPrefix"),
+				maxLength: 160,
+				right: (
 					<AiSuggestButton
 						kind="habit.stack"
 						label={t.t("form.stackAfter")}
 						input={() => ({ habit: draft.name.trim(), anchors: stackAnchors })}
 						onPick={(stackAfter) => set("stackAfter", stackAfter)}
 					/>
-				}
-				hint={t.t("form.stackAfterHint")}
-				prefix={t.t("form.stackAfterPrefix")}
-				value={draft.stackAfter}
-				onChangeText={(v) => set("stackAfter", v)}
-				placeholder={t.t("form.stackAfterPlaceholder")}
-				maxLength={160}
-			/>
-			{Platform.OS === "web" ? null : (
-				<Card tone="sunken" padding={14} style={styles.reminder}>
-					<View style={{ flex: 1, gap: 2 }}>
-						<Text weight="semibold">{t.t("form.reminder")}</Text>
-						<Text variant="small" tone="muted">
-							{draft.cueTime ? t.t("form.reminderHint") : t.t("form.reminderNeedsTime")}
-						</Text>
-						{/* An imported or synced reminder can be on without the permission to deliver it. */}
-						{draft.reminder && draft.cueTime && permission?.granted === false ? (
-							<Button
-								label={t.x("settings.remindersEnable")}
-								icon={BellRing}
-								variant="secondary"
-								size="sm"
-								onPress={() => void requestNotifications()}
-								style={styles.allow}
-								testID="editor-allow-notifications"
-							/>
-						) : null}
-					</View>
-					<Switch
-						value={draft.reminder && Boolean(draft.cueTime)}
-						disabled={!draft.cueTime}
-						onValueChange={(v) => void toggleReminder(v)}
-						accessibilityLabel={t.t("form.reminder")}
-					/>
-				</Card>
-			)}
+				),
+			})}
 			{/* Law 1 includes designing the environment (D13, the book's "Motivation is overrated"). */}
-			<View style={styles.fieldGroup}>
-				<SmartTextField
-					field="habit.environment"
-					label={t.t("form.environment")}
-					value={draft.environment}
-					onChangeText={(v) => set("environment", v)}
-					placeholder={t.t("form.environmentPlaceholder")}
-					maxLength={280}
-					multiline
-					testID="editor-environment"
-				/>
-				<SetupTaskToggle field="environment" draft={draft} update={update} habitId={habitId} />
-			</View>
-			<SetupTaskAdder law={1} draft={draft} update={update} />
-		</View>
+			{textSlot({
+				key: "environment",
+				label: t.t("form.environment"),
+				hint: t.t("blueprint.slot.environmentHint"),
+				placeholder: t.t("form.environmentPlaceholder"),
+				maxLength: 280,
+				multiline: true,
+				footer: (
+					<SetupTaskToggle field="environment" draft={draft} update={update} habitId={habitId} />
+				),
+			})}
+		</>
 	);
 
-	const easySection = isBreak ? (
-		<View style={styles.section}>
-			<View style={styles.fieldGroup}>
-				<SmartTextField
-					field="habit.twoMinute"
-					label={t.t("form.difficult")}
-					value={draft.twoMinute}
-					onChangeText={(v) => set("twoMinute", v)}
-					placeholder={t.t("form.difficultPlaceholder")}
-					maxLength={160}
-					multiline
-				/>
-				<SetupTaskToggle field="twoMinute" draft={draft} update={update} habitId={habitId} />
-			</View>
-			<TrackerField draft={draft} update={update} />
-			<SetupTaskAdder law={3} draft={draft} update={update} />
-		</View>
-	) : (
-		<View style={styles.section}>
-			<SmartTextField
-				field="habit.twoMinute"
-				label={t.t("form.twoMinute")}
-				right={
+	/** Law 3's optional details (make it easy / difficult). */
+	const easySlots = isBreak
+		? textSlot({
+				key: "twoMinute",
+				label: t.t("form.difficult"),
+				hint: t.t("blueprint.slot.frictionHint"),
+				placeholder: t.t("form.difficultPlaceholder"),
+				maxLength: 160,
+				multiline: true,
+				footer: (
+					<SetupTaskToggle field="twoMinute" draft={draft} update={update} habitId={habitId} />
+				),
+			})
+		: textSlot({
+				key: "twoMinute",
+				label: t.t("form.twoMinute"),
+				hint: t.t("blueprint.slot.twoMinuteHint"),
+				placeholder: t.t("form.twoMinutePlaceholder"),
+				maxLength: 160,
+				right: (
 					<AiSuggestButton
 						kind="habit.twoMinute"
 						label={t.t("form.twoMinute")}
 						input={() => ({ habit: draft.name.trim(), kind: draft.kind })}
 						onPick={(twoMinute) => set("twoMinute", twoMinute)}
 					/>
-				}
-				value={draft.twoMinute}
-				onChangeText={(v) => set("twoMinute", v)}
-				placeholder={t.t("form.twoMinutePlaceholder")}
-				maxLength={160}
-			/>
-			<TrackerField draft={draft} update={update} />
-			{goal.hidden ? null : (
-				<Field label={goal.label} hint={t.t("form.targetHint")}>
-					<View style={styles.goalRow}>
-						<Stepper
-							value={draft.target}
-							min={1}
-							max={10_000}
-							onChange={(v) => set("target", v)}
-							accessibilityLabel={goal.label}
-						/>
-						{goal.trackerUnit ? null : (
-							<SmartTextField
-								field="habit.unit"
-								value={draft.unit}
-								onChangeText={(v) => set("unit", v)}
-								placeholder={t.t("form.unitPlaceholder")}
-								accessibilityLabel={t.t("form.unit")}
-								maxLength={24}
-								containerStyle={{ flex: 1 }}
-							/>
-						)}
-					</View>
-				</Field>
-			)}
+				),
+			});
+
+	/** Laws 2 and 4's optional details (attractive and satisfying / unattractive and unsatisfying). */
+	const satisfyingSlots = isBreak ? (
+		<>
+			{textSlot({
+				key: "bundle",
+				label: t.t("form.unattractive"),
+				hint: t.t("blueprint.slot.costHint"),
+				placeholder: t.t("form.unattractivePlaceholder"),
+				maxLength: 160,
+				multiline: true,
+			})}
+			{textSlot({
+				key: "reward",
+				label: t.t("form.unsatisfying"),
+				hint: t.t("blueprint.slot.accountabilityHint"),
+				placeholder: t.t("form.unsatisfyingPlaceholder"),
+				maxLength: 160,
+				multiline: true,
+				footer: <SetupTaskToggle field="reward" draft={draft} update={update} habitId={habitId} />,
+			})}
+		</>
+	) : (
+		<>
+			{textSlot({
+				key: "bundle",
+				label: t.t("form.bundle"),
+				hint: t.t("form.bundleHint"),
+				placeholder: t.t("form.bundlePlaceholder"),
+				maxLength: 160,
+			})}
+			{textSlot({
+				key: "reward",
+				label: t.t("form.reward"),
+				hint: t.t("form.rewardHint"),
+				placeholder: t.t("form.rewardPlaceholder"),
+				maxLength: 160,
+			})}
+			{textSlot({
+				key: "why",
+				label: t.t("form.why"),
+				hint: t.t("blueprint.slot.whyHint"),
+				placeholder: t.t("form.whyPlaceholder"),
+				maxLength: 280,
+				multiline: true,
+			})}
+		</>
+	);
+
+	const whatSection = (
+		<View style={styles.section}>
+			{kindField}
+			{nameField}
+			{loggingFields}
+			{lookField}
+		</View>
+	);
+
+	const obviousSection = (
+		<View style={styles.section}>
+			{whenFields}
+			<OptionalGroup>{obviousSlots}</OptionalGroup>
+			<SetupTaskAdder law={1} draft={draft} update={update} />
+		</View>
+	);
+
+	const easySection = (
+		<View style={styles.section}>
+			<OptionalGroup>{easySlots}</OptionalGroup>
 			<SetupTaskAdder law={3} draft={draft} update={update} />
 		</View>
 	);
 
-	const satisfyingSection = isBreak ? (
+	const satisfyingSection = (
 		<View style={styles.section}>
-			<SmartTextField
-				field="habit.bundle"
-				label={t.t("form.unattractive")}
-				value={draft.bundle}
-				onChangeText={(v) => set("bundle", v)}
-				placeholder={t.t("form.unattractivePlaceholder")}
-				maxLength={160}
-				multiline
-			/>
-			<View style={styles.fieldGroup}>
-				<SmartTextField
-					field="habit.reward"
-					label={t.t("form.unsatisfying")}
-					value={draft.reward}
-					onChangeText={(v) => set("reward", v)}
-					placeholder={t.t("form.unsatisfyingPlaceholder")}
-					maxLength={160}
-					multiline
-				/>
-				<SetupTaskToggle field="reward" draft={draft} update={update} habitId={habitId} />
-			</View>
-			<SetupTaskAdder law={2} draft={draft} update={update} />
-			<SetupTaskAdder law={4} draft={draft} update={update} />
-		</View>
-	) : (
-		<View style={styles.section}>
-			<SmartTextField
-				field="habit.bundle"
-				label={t.t("form.bundle")}
-				hint={t.t("form.bundleHint")}
-				value={draft.bundle}
-				onChangeText={(v) => set("bundle", v)}
-				placeholder={t.t("form.bundlePlaceholder")}
-				maxLength={160}
-			/>
-			<SmartTextField
-				field="habit.reward"
-				label={t.t("form.reward")}
-				hint={t.t("form.rewardHint")}
-				value={draft.reward}
-				onChangeText={(v) => set("reward", v)}
-				placeholder={t.t("form.rewardPlaceholder")}
-				maxLength={160}
-			/>
-			<SmartTextField
-				field="habit.why"
-				label={t.t("form.why")}
-				value={draft.why}
-				onChangeText={(v) => set("why", v)}
-				placeholder={t.t("form.whyPlaceholder")}
-				maxLength={280}
-				multiline
-			/>
+			<OptionalGroup>{satisfyingSlots}</OptionalGroup>
 			<SetupTaskAdder law={2} draft={draft} update={update} />
 			<SetupTaskAdder law={4} draft={draft} update={update} />
 		</View>
@@ -906,6 +1021,38 @@ export default function HabitEditorScreen() {
 			<SetupTasksReview draft={draft} update={update} habitId={habitId} />
 		</View>
 	);
+
+	/** Quick mode's identity: the current choice on one row; "Change" opens the full list. */
+	const identityCompact = (
+		<Disclosure
+			open={identityOpen}
+			onToggle={() => setIdentityOpen((v) => !v)}
+			title={identityStatement ?? t.t("form.identityNone")}
+			subtitle={t.t("form.identity")}
+			leading={
+				<View
+					style={[
+						styles.lookIcon,
+						{ backgroundColor: linked?.color ? toneOf(linked.color).soft : colors.sunken },
+					]}
+				>
+					{linked ? (
+						<Text style={styles.lookEmoji} allowFontScaling={false}>
+							{linked.emoji}
+						</Text>
+					) : (
+						<View style={[styles.noneDot, { backgroundColor: colors.borderStrong }]} />
+					)}
+				</View>
+			}
+			testID="editor-identity"
+		>
+			{identitySection}
+		</Disclosure>
+	);
+
+	/** The steps the user may skip: they say so, and offer to create the habit right away. */
+	const OPTIONAL_STEPS: StepKey[] = ["identity", "obvious", "easy", "satisfying"];
 
 	const stepMeta: Record<
 		StepKey,
@@ -958,6 +1105,7 @@ export default function HabitEditorScreen() {
 	};
 	const current = stepMeta[stepKey];
 	const isLast = step === STEPS.length - 1;
+	const optionalStep = OPTIONAL_STEPS.includes(stepKey);
 
 	// Screen readers hear the new step: its fields replaced the ones that had focus.
 	const announced = useRef(step);
@@ -1043,9 +1191,18 @@ export default function HabitEditorScreen() {
 					entering={reduceMotion ? undefined : FadeInRight.duration(220)}
 				>
 					<View style={styles.stepHeader}>
-						<Text variant="label" tone="accent">
-							{t.t("form.step", { current: step + 1, total: STEPS.length })}
-						</Text>
+						<View style={styles.stepLabelRow}>
+							<Text variant="label" tone="accent">
+								{t.t("form.step", { current: step + 1, total: STEPS.length })}
+							</Text>
+							{optionalStep ? (
+								<View style={styles.optionalPill}>
+									<Text variant="tiny" weight="semibold" tone="muted">
+										{t.x("editor.optional")}
+									</Text>
+								</View>
+							) : null}
+						</View>
 						<View style={styles.progressTrack}>
 							<Animated.View
 								layout={LinearTransition}
@@ -1063,47 +1220,57 @@ export default function HabitEditorScreen() {
 								{current.action}
 							</View>
 						) : null}
+						{optionalStep && stepKey !== "identity" ? (
+							<View style={styles.skipNote}>
+								<Text variant="small" tone="muted" style={{ flex: 1 }}>
+									{t.x("editor.optionalStep")}
+								</Text>
+								<Button
+									label={isEdit ? t.t("form.saveChanges") : t.x("editor.createNow")}
+									icon={Check}
+									variant="secondary"
+									size="sm"
+									onPress={save}
+									testID="editor-create-now"
+								/>
+							</View>
+						) : null}
 					</View>
 					{current.body}
 				</Animated.View>
 			) : (
 				<Animated.View
 					entering={reduceMotion ? undefined : FadeIn.duration(200)}
-					style={{ gap: 32 }}
+					style={{ gap: 28 }}
 				>
-					<View>
-						<SectionLabel>{t.t("form.identity")}</SectionLabel>
-						<Text variant="small" tone="muted" style={styles.quickHint}>
-							{t.t("form.step.identity")}
-						</Text>
-						{identitySection}
+					<View style={styles.section}>
+						{kindField}
+						{nameField}
+						{identityCompact}
+						{loggingFields}
+						{whenFields}
 					</View>
-					<View>
-						<SectionLabel>
-							{isBreak ? t.t("form.step.whatBreak") : t.t("form.step.what")}
-						</SectionLabel>
-						{whatSection}
-					</View>
-					<View style={{ gap: 28 }}>
+					<View style={{ gap: 20 }}>
 						<View>
-							<SectionLabel right={fillLaws}>{t.t("form.advanced")}</SectionLabel>
+							<SectionLabel right={fillLaws}>{t.x("editor.more")}</SectionLabel>
 							<Text variant="small" tone="muted" style={[styles.quickHint, { marginBottom: 0 }]}>
-								{t.t("form.advancedHint")}
+								{t.x("editor.moreHint")}
 							</Text>
 						</View>
 						<LawBlock law="1" title={t.t(isBreak ? "form.step.invisible" : "form.step.obvious")}>
-							{obviousSection}
+							<OptionalGroup compact>{obviousSlots}</OptionalGroup>
 						</LawBlock>
 						<LawBlock law="3" title={t.t(isBreak ? "form.step.difficult" : "form.step.easy")}>
-							{easySection}
+							<OptionalGroup compact>{easySlots}</OptionalGroup>
 						</LawBlock>
 						<LawBlock
 							law="2 · 4"
 							title={t.t(isBreak ? "form.step.unsatisfying" : "form.step.satisfying")}
 						>
-							{satisfyingSection}
+							<OptionalGroup compact>{satisfyingSlots}</OptionalGroup>
 						</LawBlock>
 					</View>
+					{lookField}
 					<SetupTasksReview draft={draft} update={update} habitId={habitId} />
 					{templatesSection}
 				</Animated.View>
@@ -1116,7 +1283,7 @@ export default function HabitEditorScreen() {
 function LawBlock({ law, title, children }: { law: string; title: string; children: ReactNode }) {
 	const styles = useStyles();
 	return (
-		<View>
+		<View style={{ gap: 12 }}>
 			<View style={styles.lawHeader}>
 				<View style={styles.lawBadge}>
 					<Text variant="tiny" weight="bold" tabular>
@@ -1128,6 +1295,71 @@ function LawBlock({ law, title, children }: { law: string; title: string; childr
 				</Text>
 			</View>
 			{children}
+		</View>
+	);
+}
+
+/**
+ * A folded choice that already has a value (the identity, the icon and color):
+ * one row with what is chosen and "Change"; open, the full control below it.
+ */
+function Disclosure({
+	open,
+	onToggle,
+	title,
+	subtitle,
+	leading,
+	children,
+	testID,
+}: {
+	open: boolean;
+	onToggle: () => void;
+	title: string;
+	subtitle: string;
+	leading: ReactNode;
+	children: ReactNode;
+	testID?: string;
+}) {
+	const t = useT();
+	const { colors } = useTheme();
+	const styles = useStyles();
+	return (
+		<View style={styles.disclosure}>
+			<Pressable
+				onPress={() => {
+					haptics.selection();
+					onToggle();
+				}}
+				accessibilityRole="button"
+				accessibilityState={{ expanded: open }}
+				accessibilityLabel={`${subtitle}: ${title}`}
+				style={({ pressed }) => [styles.disclosureRow, pressed && { opacity: 0.8 }]}
+				testID={testID}
+			>
+				{leading}
+				<View style={{ flex: 1, minWidth: 0, gap: 1 }}>
+					<Text variant="tiny" weight="semibold" tone="subtle">
+						{subtitle.toUpperCase()}
+					</Text>
+					<Text weight="medium" numberOfLines={2}>
+						{title}
+					</Text>
+				</View>
+				{open ? (
+					<ChevronDown
+						size={18}
+						color={colors.textMuted}
+						style={{ transform: [{ rotate: "180deg" }] }}
+					/>
+				) : (
+					<View style={styles.changePill}>
+						<Text variant="tiny" weight="semibold" tone="accent">
+							{t.x("editor.change")}
+						</Text>
+					</View>
+				)}
+			</Pressable>
+			{open ? <View style={styles.disclosureBody}>{children}</View> : null}
 		</View>
 	);
 }
@@ -1195,7 +1427,7 @@ const useStyles = makeStyles((t) => ({
 	fieldGroup: { gap: 8 },
 	hintRow: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
 	quickHint: { marginTop: -4, marginBottom: 14 },
-	lawHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 16 },
+	lawHeader: { flexDirection: "row", alignItems: "center", gap: 10 },
 	lawBadge: {
 		minWidth: 26,
 		height: 26,
@@ -1208,5 +1440,66 @@ const useStyles = makeStyles((t) => ({
 	reminder: { flexDirection: "row", alignItems: "center", gap: 12 },
 	allow: { alignSelf: "flex-start", marginTop: 8 },
 	goalRow: { flexDirection: "row", alignItems: "center", gap: 14 },
+	stepLabelRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+	optionalPill: {
+		paddingHorizontal: 8,
+		paddingVertical: 2,
+		borderRadius: 999,
+		backgroundColor: t.colors.sunken,
+	},
+	skipNote: {
+		flexDirection: "row",
+		alignItems: "center",
+		gap: 12,
+		marginTop: 4,
+		padding: 12,
+		borderRadius: t.radii.md,
+		backgroundColor: t.colors.sunken,
+	},
+	disclosure: {
+		borderRadius: t.radii.lg,
+		borderWidth: 1,
+		borderColor: t.colors.border,
+		backgroundColor: t.colors.surface,
+	},
+	disclosureRow: {
+		flexDirection: "row",
+		alignItems: "center",
+		gap: 12,
+		paddingHorizontal: 12,
+		paddingVertical: 10,
+		minHeight: 56,
+	},
+	disclosureBody: {
+		gap: 20,
+		paddingHorizontal: 12,
+		paddingBottom: 14,
+		paddingTop: 4,
+	},
+	changePill: {
+		paddingHorizontal: 10,
+		paddingVertical: 5,
+		borderRadius: 999,
+		backgroundColor: t.colors.accentSoft,
+	},
+	lookIcon: {
+		width: 40,
+		height: 40,
+		borderRadius: 20,
+		alignItems: "center",
+		justifyContent: "center",
+	},
+	lookEmoji: { fontSize: 20, lineHeight: 26 },
+	lookDot: {
+		position: "absolute",
+		right: -1,
+		bottom: -1,
+		width: 13,
+		height: 13,
+		borderRadius: 7,
+		borderWidth: 2,
+		borderColor: t.colors.surface,
+	},
+	noneDot: { width: 8, height: 8, borderRadius: 4 },
 	footerRow: { flexDirection: "row", gap: 10 },
 }));

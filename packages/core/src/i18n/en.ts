@@ -280,7 +280,7 @@ export const en = {
 	"form.schedule": "Frequency",
 	"form.schedule.daily": "Every day",
 	"form.schedule.weekdays": "Specific days",
-	"form.schedule.weekly": "Times per week",
+	"form.schedule.weekly": "Per week",
 	"form.schedule.timesPerWeek.one": "{count} time a week",
 	"form.schedule.timesPerWeek.other": "{count} times a week",
 	"form.timeOfDay": "Time of day",

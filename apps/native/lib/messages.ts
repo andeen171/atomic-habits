@@ -50,6 +50,22 @@ const en = {
 	"editor.details": "Details",
 	"editor.created": "{habit} added. Start with two minutes.",
 	"editor.kindLocked": "The type can't be changed once a habit exists.",
+	"editor.optional": "Optional",
+	"editor.optionalStep":
+		"Everything here is optional. Skip it now and fill it in later from the habit's blueprint.",
+	"editor.createNow": "Create now",
+	"editor.addField": "Add {field}",
+	"editor.remove": "Remove",
+	"editor.removeField": "Remove {field}",
+	"editor.change": "Change",
+	"editor.look": "Icon and color",
+	"editor.lookAuto": "Automatic · follows the identity",
+	"editor.lookAutoDefault": "Automatic",
+	"editor.lookCustom": "Chosen by you",
+	"editor.more": "Add more when you want",
+	"editor.moreHint":
+		"All optional. Each detail makes the habit easier to keep, and you can add it any time.",
+	"editor.required": "Required",
 
 	"tasks.showCompleted": "Show completed",
 	"tasks.hideCompleted": "Hide completed",
@@ -61,8 +77,6 @@ const en = {
 	"you.greeting": "Hi, {name}",
 	"you.thisWeek": "+{count} this week",
 	"you.settingsHint": "Profile, appearance, sync and data",
-	"you.identitiesTitle": "Your identities",
-	"you.noIdentities": "No identities yet. Decide who you want to become.",
 	"you.explore": "Explore",
 
 	"insights.dailyTitle": "Daily completion",
@@ -96,6 +110,16 @@ const en = {
 	"color.violet": "Violet",
 	"color.rose": "Rose",
 	"color.stone": "Stone",
+
+	"comeback.resuming": "resuming today",
+	"comeback.contextA11y": "Comeback plan for {habit}, {about}, resuming today",
+	"comeback.change": "Change",
+	"comeback.changeA11y": "Change the habit or the day",
+	"comeback.addAfter": "Add “Right after I…”",
+	"comeback.hardDay": "On a hard day: {twoMinute}",
+	"comeback.addTwoMinute": "Add a two-minute version to the habit",
+	"comeback.saveTwoMinute": "Add to habit",
+	"comeback.twoMinuteAdded": "Two-minute version added",
 } as const;
 
 export type AppMessageKey = keyof typeof en;
@@ -148,6 +172,21 @@ const ptBR: Record<AppMessageKey, string> = {
 	"editor.details": "Detalhes",
 	"editor.created": "{habit} adicionado. Comece com dois minutos.",
 	"editor.kindLocked": "O tipo não pode ser alterado depois que o hábito existe.",
+	"editor.optional": "Opcional",
+	"editor.optionalStep": "Tudo aqui é opcional. Pule agora e complete depois no quadro do hábito.",
+	"editor.createNow": "Criar agora",
+	"editor.addField": "Adicionar {field}",
+	"editor.remove": "Remover",
+	"editor.removeField": "Remover {field}",
+	"editor.change": "Trocar",
+	"editor.look": "Ícone e cor",
+	"editor.lookAuto": "Automático · segue a identidade",
+	"editor.lookAutoDefault": "Automático",
+	"editor.lookCustom": "Escolhidos por você",
+	"editor.more": "Adicione mais quando quiser",
+	"editor.moreHint":
+		"Tudo opcional. Cada detalhe deixa o hábito mais fácil de manter, e dá para adicionar a qualquer momento.",
+	"editor.required": "Obrigatório",
 
 	"tasks.showCompleted": "Mostrar concluídas",
 	"tasks.hideCompleted": "Ocultar concluídas",
@@ -159,8 +198,6 @@ const ptBR: Record<AppMessageKey, string> = {
 	"you.greeting": "Olá, {name}",
 	"you.thisWeek": "+{count} esta semana",
 	"you.settingsHint": "Perfil, aparência, sincronização e dados",
-	"you.identitiesTitle": "Suas identidades",
-	"you.noIdentities": "Nenhuma identidade ainda. Decida quem você quer se tornar.",
 	"you.explore": "Explorar",
 
 	"insights.dailyTitle": "Conclusão diária",
@@ -195,6 +232,16 @@ const ptBR: Record<AppMessageKey, string> = {
 	"color.violet": "Violeta",
 	"color.rose": "Rosa",
 	"color.stone": "Pedra",
+
+	"comeback.resuming": "retomando hoje",
+	"comeback.contextA11y": "Plano de retomada para {habit}, {about}, retomando hoje",
+	"comeback.change": "Trocar",
+	"comeback.changeA11y": "Trocar o hábito ou o dia",
+	"comeback.addAfter": "Adicionar “Logo depois de…”",
+	"comeback.hardDay": "Num dia difícil: {twoMinute}",
+	"comeback.addTwoMinute": "Adicionar versão de dois minutos ao hábito",
+	"comeback.saveTwoMinute": "Adicionar ao hábito",
+	"comeback.twoMinuteAdded": "Versão de dois minutos adicionada",
 };
 
 /** Passed to `<AtomicProvider messages>`; merged over the shared catalog. */

@@ -245,6 +245,19 @@ describe("drafts and editing values", () => {
 		expect(entryFormValues(h, "reading", ctxOf([done, session])).initial.bookId).toBeNull();
 	});
 
+	test("words written elsewhere start at what's left of the day's goal, else the goal", () => {
+		const h = habit({ type: "writing" }, { target: 300, unit: "words" });
+		expect(entryFormValues(h, "writing", ctxOf()).initial.words).toBe("300");
+		const morning = entry("writing", { words: 120 });
+		expect(entryFormValues(h, "writing", ctxOf([morning])).initial.words).toBe("180");
+		const yesterday = entry("writing", { words: 500 }, "2026-10-19");
+		expect(entryFormValues(h, "writing", ctxOf([yesterday])).initial.words).toBe("300");
+		const done = entry("writing", { words: 400 });
+		expect(entryFormValues(h, "writing", ctxOf([done])).initial.words).toBe("300");
+		const entries = habit({ type: "writing", measure: "entries" }, { target: 1 });
+		expect(entryFormValues(entries, "writing", ctxOf()).initial.words).toBe("");
+	});
+
 	test("session presets, workout default activity, wake and sleep targets", () => {
 		expect(
 			entryFormValues(habit({ type: "session", preset: 2 }), "session", ctxOf()).initial,

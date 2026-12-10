@@ -375,6 +375,11 @@ interface RawHabit {
 interface RawIdentity {
 	key: string;
 	statement: Localized;
+	/**
+	 * Earlier wordings of the statement, still matched (identities created
+	 * from an older template keep their ideas and translation).
+	 */
+	legacy?: string[];
 	emoji: string;
 	color: HabitColor;
 	habits: RawHabit[];
@@ -383,7 +388,8 @@ interface RawIdentity {
 const IDENTITIES: RawIdentity[] = [
 	{
 		key: "reader",
-		statement: { en: "I am a reader", pt: "Sou uma pessoa que lê todos os dias" },
+		statement: { en: "I am a reader", pt: "Uma pessoa que lê todos os dias" },
+		legacy: ["Sou uma pessoa que lê todos os dias"],
 		emoji: "📚",
 		color: "amber",
 		habits: [
@@ -411,7 +417,8 @@ const IDENTITIES: RawIdentity[] = [
 	},
 	{
 		key: "athlete",
-		statement: { en: "I am an active person", pt: "Sou uma pessoa ativa" },
+		statement: { en: "I am an active person", pt: "Uma pessoa ativa" },
+		legacy: ["Sou uma pessoa ativa"],
 		emoji: "🏃",
 		color: "ember",
 		habits: [
@@ -456,7 +463,8 @@ const IDENTITIES: RawIdentity[] = [
 	},
 	{
 		key: "mindful",
-		statement: { en: "I am calm and present", pt: "Sou uma pessoa calma e presente" },
+		statement: { en: "I am calm and present", pt: "Uma pessoa calma e presente" },
+		legacy: ["Sou uma pessoa calma e presente"],
 		emoji: "🧘",
 		color: "teal",
 		habits: [
@@ -501,7 +509,8 @@ const IDENTITIES: RawIdentity[] = [
 	},
 	{
 		key: "healthy",
-		statement: { en: "I take care of my body", pt: "Cuido bem do meu corpo" },
+		statement: { en: "I take care of my body", pt: "Uma pessoa que cuida bem do corpo" },
+		legacy: ["Cuido bem do meu corpo"],
 		emoji: "🥗",
 		color: "emerald",
 		habits: [
@@ -546,7 +555,8 @@ const IDENTITIES: RawIdentity[] = [
 	},
 	{
 		key: "writer",
-		statement: { en: "I am a writer", pt: "Sou uma pessoa que escreve" },
+		statement: { en: "I am a writer", pt: "Uma pessoa que escreve" },
+		legacy: ["Sou uma pessoa que escreve"],
 		emoji: "✍️",
 		color: "violet",
 		habits: [
@@ -570,7 +580,8 @@ const IDENTITIES: RawIdentity[] = [
 	},
 	{
 		key: "learner",
-		statement: { en: "I never stop learning", pt: "Sou uma pessoa que aprende sempre" },
+		statement: { en: "I never stop learning", pt: "Uma pessoa que aprende sempre" },
+		legacy: ["Sou uma pessoa que aprende sempre"],
 		emoji: "🧠",
 		color: "indigo",
 		habits: [
@@ -608,7 +619,8 @@ const IDENTITIES: RawIdentity[] = [
 	},
 	{
 		key: "early",
-		statement: { en: "I am an early riser", pt: "Sou uma pessoa que acorda cedo" },
+		statement: { en: "I am an early riser", pt: "Uma pessoa que acorda cedo" },
+		legacy: ["Sou uma pessoa que acorda cedo"],
 		emoji: "🌅",
 		color: "sky",
 		habits: [
@@ -632,7 +644,8 @@ const IDENTITIES: RawIdentity[] = [
 	},
 	{
 		key: "organized",
-		statement: { en: "I am organized", pt: "Sou uma pessoa organizada" },
+		statement: { en: "I am organized", pt: "Uma pessoa organizada" },
+		legacy: ["Sou uma pessoa organizada"],
 		emoji: "🗂️",
 		color: "stone",
 		habits: [
@@ -663,7 +676,8 @@ const IDENTITIES: RawIdentity[] = [
 	},
 	{
 		key: "saver",
-		statement: { en: "I am good with money", pt: "Cuido bem do meu dinheiro" },
+		statement: { en: "I am good with money", pt: "Uma pessoa que cuida bem do dinheiro" },
+		legacy: ["Cuido bem do meu dinheiro"],
 		emoji: "💰",
 		color: "lime",
 		habits: [
@@ -702,7 +716,11 @@ const IDENTITIES: RawIdentity[] = [
 	},
 	{
 		key: "present",
-		statement: { en: "I am present with the people I love", pt: "Estou presente para quem eu amo" },
+		statement: {
+			en: "I am present with the people I love",
+			pt: "Uma pessoa presente para quem ama",
+		},
+		legacy: ["Estou presente para quem eu amo"],
 		emoji: "🫶",
 		color: "rose",
 		habits: [
@@ -779,6 +797,16 @@ export function identityTemplates(locale: Locale): IdentityTemplate[] {
 	}));
 }
 
+/**
+ * Earlier Portuguese wordings of the template statements with today's
+ * English one, so identities saved before a rewording still translate.
+ */
+export function legacyIdentityStatements(): { pt: string; en: string }[] {
+	return IDENTITIES.flatMap((raw) =>
+		(raw.legacy ?? []).map((pt) => ({ pt, en: raw.statement.en })),
+	);
+}
+
 /** Case-, accent-, punctuation- and space-insensitive form of a statement. */
 function statementKey(statement: string): string {
 	return collapseSpaces(foldText(statement).replace(/[^a-z0-9\s]+/g, " "));
@@ -796,9 +824,8 @@ export function matchIdentityTemplate(identity: {
 	const key = statementKey(identity.statement ?? "");
 	if (key) {
 		for (const raw of IDENTITIES) {
-			if (statementKey(raw.statement.en) === key || statementKey(raw.statement.pt) === key) {
-				return raw.key;
-			}
+			const wordings = [raw.statement.en, raw.statement.pt, ...(raw.legacy ?? [])];
+			if (wordings.some((wording) => statementKey(wording) === key)) return raw.key;
 		}
 	}
 	const emoji = identity.emoji?.trim();
