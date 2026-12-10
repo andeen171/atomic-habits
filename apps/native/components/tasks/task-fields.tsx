@@ -1,15 +1,16 @@
 import { CalendarMonth } from "@/components/calendar-month";
-import { CalendarDays, Flag } from "@/components/icons";
+import { CalendarDays, Flag, Plus } from "@/components/icons";
 import { Sheet } from "@/components/sheet/sheet";
 import { Chip } from "@/components/ui/chip";
 import { Text } from "@/components/ui/text";
+import { Textarea } from "@/components/ui/textarea";
 import { haptics } from "@/lib/haptics";
 import { useT } from "@/lib/i18n";
 import { type Theme, makeStyles, useTheme } from "@/lib/theme";
 import { showToast } from "@/lib/ui-store";
 import { type DayKey, type TaskPriority, addDays, startOfMonth } from "@atomic/core";
 import { useToday } from "@atomic/core/react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 
 export function priorityColor(priority: TaskPriority, theme: Theme): string {
@@ -44,9 +45,25 @@ export function DateChips({
 	const [picking, setPicking] = useState(false);
 	const custom = value !== null && value !== today && value !== tomorrow;
 	const styles = useStyles();
+	const scroller = useRef<ScrollView>(null);
+	const viewport = useRef(0);
+	const pickBox = useRef<{ x: number; width: number } | null>(null);
+	// A picked date widens the last chip past the edge: scroll so its end shows.
+	const reveal = () => {
+		const box = pickBox.current;
+		if (!custom || !box || !viewport.current) return;
+		const end = box.x + box.width + 8 + bleed - viewport.current;
+		if (end > 0) scroller.current?.scrollTo({ x: end, animated: true });
+	};
+	// biome-ignore lint/correctness/useExhaustiveDependencies: re-run when the picked date changes
+	useEffect(reveal, [value]);
 	return (
 		<>
 			<ScrollView
+				ref={scroller}
+				onLayout={(event) => {
+					viewport.current = event.nativeEvent.layout.width;
+				}}
 				horizontal
 				showsHorizontalScrollIndicator={false}
 				style={bleed ? { marginHorizontal: -bleed } : undefined}
@@ -83,16 +100,29 @@ export function DateChips({
 					style={somedayDisabled ? styles.chipDisabled : undefined}
 					testID="date-chip-someday"
 				/>
-				<Chip
-					size={size}
-					icon={CalendarDays}
-					label={
-						custom && value ? t.formatDayShort(value) : size === "sm" ? "" : t.t("tasks.date.pick")
-					}
-					accessibilityLabel={custom && value ? t.formatDayLong(value) : t.t("tasks.date.pick")}
-					selected={custom}
-					onPress={() => setPicking(true)}
-				/>
+				<View
+					onLayout={(event) => {
+						const { x, width } = event.nativeEvent.layout;
+						pickBox.current = { x, width };
+						reveal();
+					}}
+				>
+					<Chip
+						size={size}
+						icon={CalendarDays}
+						label={
+							custom && value
+								? t.formatDayShort(value)
+								: size === "sm"
+									? ""
+									: t.t("tasks.date.pick")
+						}
+						accessibilityLabel={custom && value ? t.formatDayLong(value) : t.t("tasks.date.pick")}
+						selected={custom}
+						onPress={() => setPicking(true)}
+						testID="date-chip-pick"
+					/>
+				</View>
 				{trailing ? (
 					<>
 						<View style={[styles.divider, size === "sm" && styles.dividerSm]} />
@@ -169,6 +199,62 @@ export function DatePickerSheet({
 	);
 }
 
+/**
+ * The task's description, kept out of the way until wanted: "+ Add
+ * description" opens a growing multiline field (it starts open when there
+ * is text already).
+ */
+export function DescriptionField({
+	value,
+	onChange,
+	onBlur,
+	testID,
+}: {
+	value: string;
+	onChange: (value: string) => void;
+	onBlur?: () => void;
+	testID?: string;
+}) {
+	const t = useT();
+	const { colors } = useTheme();
+	const styles = useStyles();
+	const [open, setOpen] = useState(value.length > 0);
+	if (!open && !value) {
+		return (
+			<Pressable
+				onPress={() => {
+					haptics.selection();
+					setOpen(true);
+				}}
+				hitSlop={8}
+				accessibilityRole="button"
+				style={({ pressed }) => [styles.addDescription, pressed && { opacity: 0.6 }]}
+				testID={testID ? `${testID}-add` : undefined}
+			>
+				<Plus size={16} color={colors.accentText} strokeWidth={2.2} />
+				<Text variant="small" weight="semibold" color={colors.accentText}>
+					{t.x("tasks.addDescription")}
+				</Text>
+			</Pressable>
+		);
+	}
+	return (
+		<Textarea
+			label={t.x("tasks.description")}
+			value={value}
+			onChangeText={onChange}
+			onBlur={onBlur}
+			placeholder={t.t("tasks.notesPlaceholder")}
+			autoFocus={!value}
+			minRows={2}
+			maxRows={8}
+			maxLength={2000}
+			counter
+			testID={testID}
+		/>
+	);
+}
+
 /** Four flags: none / low / medium / high. */
 export function PriorityPicker({
 	value,
@@ -185,7 +271,7 @@ export function PriorityPicker({
 	const options: TaskPriority[] = [0, 1, 2, 3];
 	return (
 		<View
-			style={styles.flags}
+			style={[styles.flags, compact && styles.flagsCompact]}
 			accessibilityRole="radiogroup"
 			accessibilityLabel={t.t("tasks.priority")}
 		>
@@ -244,6 +330,7 @@ const useStyles = makeStyles((t) => ({
 		justifyContent: "center",
 	},
 	flags: { flexDirection: "row", gap: 8, flexWrap: "wrap" },
+	flagsCompact: { gap: 6, flexWrap: "nowrap" },
 	flag: {
 		flexDirection: "row",
 		alignItems: "center",
@@ -253,8 +340,15 @@ const useStyles = makeStyles((t) => ({
 		borderRadius: t.radii.md,
 		borderWidth: 1,
 	},
-	flagCompact: { width: 40, paddingHorizontal: 0, justifyContent: "center" },
+	flagCompact: { width: 36, paddingHorizontal: 0, justifyContent: "center" },
 	chipDisabled: { opacity: 0.45 },
+	addDescription: {
+		flexDirection: "row",
+		alignItems: "center",
+		alignSelf: "flex-start",
+		gap: 6,
+		minHeight: 32,
+	},
 	divider: {
 		width: 1,
 		height: 22,

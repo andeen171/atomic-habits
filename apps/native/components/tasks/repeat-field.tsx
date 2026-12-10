@@ -42,11 +42,14 @@ export function RepeatChip({
 	extra,
 	size = "md",
 	noneLabel,
+	numberOfLines = 2,
 	style,
 }: RepeatPickerProps & {
 	size?: "sm" | "md";
 	/** What the chip reads without a rule ("Once" for setup tasks); "Repeat" by default. */
 	noneLabel?: string;
+	/** Lines the label may take before it ends with an ellipsis (1 keeps a shared row's height). */
+	numberOfLines?: 1 | 2;
 	style?: StyleProp<ViewStyle>;
 }) {
 	const t = useT();
@@ -79,7 +82,13 @@ export function RepeatChip({
 				testID="repeat-chip"
 			>
 				<Repeat size={size === "sm" ? 14 : 16} color={fg} strokeWidth={2} />
-				<Text variant="small" weight="medium" color={fg} numberOfLines={2} style={styles.chipText}>
+				<Text
+					variant="small"
+					weight="medium"
+					color={fg}
+					numberOfLines={numberOfLines}
+					style={styles.chipText}
+				>
 					{label ?? noneLabel ?? t.t("repeat.label")}
 				</Text>
 			</PressableScale>

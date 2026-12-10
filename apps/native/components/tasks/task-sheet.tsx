@@ -15,7 +15,6 @@ import { Sheet } from "@/components/sheet/sheet";
 import { Button } from "@/components/ui/button";
 import { SmartTextField } from "@/components/ui/smart-text-field";
 import { Text } from "@/components/ui/text";
-import { TextField } from "@/components/ui/text-field";
 import { TimeField } from "@/components/ui/time-field";
 import { haptics } from "@/lib/haptics";
 import { useT } from "@/lib/i18n";
@@ -37,7 +36,7 @@ import { View } from "react-native";
 import { HabitLinkField } from "./habit-link-field";
 import { RepeatRow } from "./repeat-field";
 import { SeriesHistory } from "./series-history";
-import { DateChips, PriorityPicker } from "./task-fields";
+import { DateChips, DescriptionField, PriorityPicker } from "./task-fields";
 import { useOccurrenceActions } from "./use-occurrence-actions";
 
 type OccurrenceView = "open" | "done" | "skipped" | "missed" | "projected";
@@ -258,15 +257,7 @@ export function TaskSheet({ id, occurrence = null, onClosed }: TaskSheetProps) {
 					testID="task-title"
 				/>
 				<View>
-					<TextField
-						label={t.t("tasks.notes")}
-						value={notes}
-						onChangeText={setNotes}
-						onBlur={commit}
-						placeholder={t.t("tasks.notesPlaceholder")}
-						multiline
-						maxLength={2000}
-					/>
+					<DescriptionField value={notes} onChange={setNotes} onBlur={commit} testID="task-notes" />
 					<View style={styles.suggest}>
 						<AiSuggestButton
 							kind="task.firstStep"

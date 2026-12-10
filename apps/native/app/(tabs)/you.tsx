@@ -1,55 +1,114 @@
 import { AccountRow } from "@/components/account/account-row";
 import {
 	ChartColumn,
+	ChevronRight,
 	ClipboardList,
 	Cloud,
 	CloudAlert,
 	Fingerprint,
 	Flame,
+	type LucideIcon,
 	NotebookPen,
 	Settings,
 } from "@/components/icons";
 import { Card } from "@/components/ui/card";
-import { ListGroup, ListRow, ListSeparator } from "@/components/ui/list-row";
+import { ListGroup, ListRow } from "@/components/ui/list-row";
+import { PressableScale } from "@/components/ui/pressable-scale";
 import { Screen, ScreenTitle } from "@/components/ui/screen";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Text } from "@/components/ui/text";
 import { useT } from "@/lib/i18n";
 import { syncController } from "@/lib/sync";
 import { makeStyles, useTheme } from "@/lib/theme";
+import { addDays } from "@atomic/core";
 import {
 	useAllHabitStats,
 	useAllHabits,
 	useAtomic,
 	useIdentityStats,
+	useJournal,
+	useScorecard,
 	useSyncState,
+	useToday,
 } from "@atomic/core/react";
-import { router } from "expo-router";
-import { useMemo } from "react";
-import { Pressable, View } from "react-native";
+import { type Href, router } from "expo-router";
+import { type ReactNode, useMemo } from "react";
+import { View } from "react-native";
 
+/**
+ * The You hub: a compact stats strip, then the sections that don't have a
+ * tab of their own (Identity, Journal, Insights, Scorecard) as a grid of
+ * tiles with a live one-line summary each, then account and settings.
+ */
 export default function YouScreen() {
 	const t = useT();
 	const { colors, habit: toneOf } = useTheme();
 	const styles = useStyles();
+	const today = useToday();
 	const name = useAtomic((s) => s.settings.displayName.trim());
 	const habits = useAllHabits();
 	const stats = useAllHabitStats(habits);
 	const identities = useIdentityStats();
+	const journal = useJournal();
+	const scorecard = useScorecard();
 	const sync = useSyncState(syncController);
 
 	const totals = useMemo(() => {
 		let votes = 0;
 		let best = 0;
+		let rate = 0;
+		let rated = 0;
 		for (const habit of habits) {
 			const s = stats.get(habit.id);
 			if (!s) continue;
 			votes += s.votes;
+			if (habit.archivedAt) continue;
 			if (habit.kind === "build" && s.streak.unit === "days")
 				best = Math.max(best, s.streak.current);
+			if (s.last30.total > 0) {
+				rate += s.last30.rate;
+				rated++;
+			}
 		}
-		return { votes, best, active: habits.filter((h) => !h.archivedAt).length };
+		return {
+			votes,
+			best,
+			active: habits.filter((h) => !h.archivedAt).length,
+			rate: rated ? rate / rated : null,
+		};
 	}, [habits, stats]);
+
+	const weekStart = addDays(today, -6);
+	const journalWeek = useMemo(
+		() => journal.filter((entry) => entry.date >= weekStart && entry.date <= today).length,
+		[journal, weekStart, today],
+	);
+	const recentVotes = identities.reduce((sum, item) => sum + item.recentVotes, 0);
+
+	const identitySummary = identities.length
+		? [
+				t.x(identities.length === 1 ? "you.identitiesOne" : "you.identitiesOther", {
+					count: t.number(identities.length),
+				}),
+				recentVotes > 0 ? t.x("you.thisWeek", { count: t.number(recentVotes) }) : null,
+			]
+				.filter(Boolean)
+				.join(" · ")
+		: t.t("identity.subtitle");
+	const journalSummary = journalWeek
+		? t.x("you.journalWeek", { entries: t.tp("journal.results", journalWeek) })
+		: journal.length
+			? t.tp("journal.results", journal.length)
+			: t.t("journal.subtitle");
+	const insightsSummary =
+		totals.rate === null
+			? t.t("insights.subtitle")
+			: t.x("you.insightsRate", { percent: t.percent(totals.rate) });
+	const scorecardSummary = scorecard.length
+		? t.x(scorecard.length === 1 ? "you.behaviorsOne" : "you.behaviorsOther", {
+				count: t.number(scorecard.length),
+			})
+		: t.t("scorecard.subtitle");
 
 	return (
 		<Screen tab testID="you-screen">
@@ -59,148 +118,85 @@ export default function YouScreen() {
 				subtitle={t.x("you.subtitle")}
 			/>
 
-			<AccountRow style={styles.block} />
-
-			<Card padding={20} style={styles.hero}>
-				<View style={styles.heroMain}>
-					<Text variant="label">{t.t("insights.totalVotes")}</Text>
-					<Text variant="hero" tabular accessibilityLabel={t.tp("common.votes", totals.votes)}>
-						{t.number(totals.votes)}
-					</Text>
-				</View>
-				<View style={styles.heroStats}>
-					<View style={styles.heroStat}>
-						<View style={styles.inline}>
-							<Flame size={15} color={colors.accent} fill={colors.accent} />
-							<Text variant="h2" tabular>
-								{t.number(totals.best)}
-							</Text>
-						</View>
-						<Text variant="tiny" tone="muted">
-							{t.t("streak.current")}
-						</Text>
-					</View>
-					<View style={styles.heroDivider} />
-					<View style={styles.heroStat}>
-						<Text variant="h2" tabular>
-							{t.number(totals.active)}
-						</Text>
-						<Text variant="tiny" tone="muted">
-							{t.t("insights.activeHabits")}
-						</Text>
-					</View>
-				</View>
+			<Card padding={0} style={[styles.stats, styles.block]}>
+				<Stat
+					value={t.number(totals.votes)}
+					label={t.t("insights.totalVotes")}
+					a11y={t.tp("common.votes", totals.votes)}
+				/>
+				<View style={styles.statDivider} />
+				<Stat
+					value={t.number(totals.best)}
+					label={t.t("streak.current")}
+					icon={<Flame size={15} color={colors.accent} fill={colors.accent} />}
+				/>
+				<View style={styles.statDivider} />
+				<Stat value={t.number(totals.active)} label={t.t("insights.activeHabits")} />
 			</Card>
 
-			<SectionLabel
-				right={
-					identities.length ? (
-						<Pressable
-							onPress={() => router.push("/identity")}
-							hitSlop={10}
-							accessibilityRole="link"
-						>
-							<Text variant="tiny" weight="semibold" tone="accent">
-								{t.t("common.seeAll")}
-							</Text>
-						</Pressable>
-					) : null
-				}
-			>
-				{t.x("you.identitiesTitle")}
-			</SectionLabel>
-			{identities.length === 0 ? (
-				<Card tone="sunken" padding={16} style={styles.block}>
-					<Text variant="small" tone="muted">
-						{t.x("you.noIdentities")}
-					</Text>
-				</Card>
-			) : (
-				<View style={[styles.identities, styles.block]}>
-					{identities.slice(0, 4).map(({ identity, votes, recentVotes, habits: linked }) => {
-						const tone = toneOf(identity.color);
-						return (
-							<Pressable
-								key={identity.id}
-								onPress={() => router.push("/identity")}
-								accessibilityRole="button"
-								accessibilityLabel={`${identity.statement}, ${t.tp("common.votes", votes)}`}
-								style={({ pressed }) => [styles.identity, pressed && { opacity: 0.85 }]}
-							>
-								<View style={[styles.identityEmoji, { backgroundColor: tone.soft }]}>
-									<Text style={styles.emojiText} allowFontScaling={false}>
-										{identity.emoji}
-									</Text>
-								</View>
-								<View style={{ flex: 1, gap: 2 }}>
-									<Text variant="h3" numberOfLines={2}>
-										{identity.statement}
-									</Text>
-									<Text variant="small" tone="muted" numberOfLines={1}>
-										{t.tp("common.habits", linked.length)}
-									</Text>
-								</View>
-								<View style={styles.votes}>
-									<Text variant="display" tabular color={tone.text}>
-										{t.number(votes)}
-									</Text>
-									{recentVotes > 0 ? (
-										<Text variant="tiny" weight="semibold" tone="success" tabular>
-											{t.x("you.thisWeek", { count: t.number(recentVotes) })}
-										</Text>
-									) : null}
-								</View>
-							</Pressable>
-						);
-					})}
-				</View>
-			)}
-
 			<SectionLabel>{t.x("you.explore")}</SectionLabel>
-			<ListGroup style={styles.block}>
-				<ListRow
+			<View style={[styles.grid, styles.block]}>
+				<HubTile
+					href="/identity"
 					icon={Fingerprint}
-					iconColor={colors.accent}
-					iconBg={colors.accentSoft}
+					color={colors.accentText}
+					bg={colors.accentSoft}
 					title={t.t("nav.identity")}
-					subtitle={t.t("identity.subtitle")}
-					chevron
-					onPress={() => router.push("/identity")}
+					summary={identitySummary}
 					testID="link-identity"
+					corner={
+						identities.length ? (
+							<View style={styles.emojis} importantForAccessibility="no-hide-descendants">
+								{identities.slice(0, 3).map(({ identity }, index) => (
+									<View
+										key={identity.id}
+										style={[
+											styles.emoji,
+											{ backgroundColor: toneOf(identity.color).soft },
+											index > 0 && styles.emojiOverlap,
+										]}
+									>
+										<Text style={styles.emojiText} allowFontScaling={false}>
+											{identity.emoji}
+										</Text>
+									</View>
+								))}
+							</View>
+						) : null
+					}
 				/>
-				<ListSeparator />
-				<ListRow
+				<HubTile
+					href="/journal"
 					icon={NotebookPen}
-					iconColor={toneOf("violet").text}
-					iconBg={toneOf("violet").soft}
+					color={toneOf("violet").text}
+					bg={toneOf("violet").soft}
 					title={t.t("nav.journal")}
-					chevron
-					onPress={() => router.push("/journal")}
+					summary={journalSummary}
 					testID="link-journal"
 				/>
-				<ListSeparator />
-				<ListRow
+				<HubTile
+					href="/insights"
 					icon={ChartColumn}
-					iconColor={toneOf("sky").text}
-					iconBg={toneOf("sky").soft}
+					color={toneOf("sky").text}
+					bg={toneOf("sky").soft}
 					title={t.t("nav.insights")}
-					subtitle={t.t("insights.subtitle")}
-					chevron
-					onPress={() => router.push("/insights")}
+					summary={insightsSummary}
 					testID="link-insights"
 				/>
-				<ListSeparator />
-				<ListRow
+				<HubTile
+					href="/scorecard"
 					icon={ClipboardList}
-					iconColor={toneOf("emerald").text}
-					iconBg={toneOf("emerald").soft}
+					color={toneOf("emerald").text}
+					bg={toneOf("emerald").soft}
 					title={t.t("nav.scorecard")}
-					subtitle={t.t("scorecard.subtitle")}
-					chevron
-					onPress={() => router.push("/scorecard")}
+					summary={scorecardSummary}
 					testID="link-scorecard"
 				/>
-				<ListSeparator />
+			</View>
+
+			<SectionLabel>{t.t("nav.account")}</SectionLabel>
+			<AccountRow style={styles.accountRow} />
+			<ListGroup style={styles.block}>
 				<ListRow
 					icon={Settings}
 					title={t.t("nav.settings")}
@@ -224,29 +220,95 @@ export default function YouScreen() {
 	);
 }
 
+function Stat({
+	value,
+	label,
+	icon,
+	a11y,
+}: {
+	value: string;
+	label: string;
+	icon?: ReactNode;
+	a11y?: string;
+}) {
+	const styles = useStyles();
+	return (
+		<View style={styles.stat} accessible accessibilityLabel={`${label}: ${a11y ?? value}`}>
+			<View style={styles.statValue}>
+				{icon}
+				<Text variant="h2" tabular numberOfLines={1} adjustsFontSizeToFit>
+					{value}
+				</Text>
+			</View>
+			<Text variant="tiny" tone="muted" numberOfLines={2}>
+				{label}
+			</Text>
+		</View>
+	);
+}
+
+/** A first-class destination: icon, title and a live one-line summary. */
+function HubTile({
+	href,
+	icon: Icon,
+	color,
+	bg,
+	title,
+	summary,
+	corner,
+	testID,
+}: {
+	href: Href;
+	icon: LucideIcon;
+	color: string;
+	bg: string;
+	title: string;
+	summary: string;
+	/** Replaces the chevron (e.g. the identities' emojis). */
+	corner?: ReactNode;
+	testID: string;
+}) {
+	const { colors } = useTheme();
+	const styles = useStyles();
+	return (
+		<PressableScale
+			onPress={() => router.push(href)}
+			scaleTo={0.97}
+			accessibilityRole="button"
+			accessibilityLabel={`${title}, ${summary}`}
+			style={styles.tile}
+			testID={testID}
+		>
+			<View style={styles.tileTop}>
+				<View style={[styles.tileIcon, { backgroundColor: bg }]}>
+					<Icon size={20} color={color} strokeWidth={2} />
+				</View>
+				{corner ?? <ChevronRight size={18} color={colors.textSubtle} />}
+			</View>
+			<View style={styles.tileText}>
+				<Text variant="h3" numberOfLines={1}>
+					{title}
+				</Text>
+				<Text variant="small" tone="muted" numberOfLines={2}>
+					{summary}
+				</Text>
+			</View>
+		</PressableScale>
+	);
+}
+
 const useStyles = makeStyles((t) => ({
-	hero: { marginBottom: 24, gap: 16 },
-	heroMain: { gap: 2 },
-	heroStats: {
-		flexDirection: "row",
-		alignItems: "center",
-		borderTopWidth: 1,
-		borderTopColor: t.colors.border,
-		paddingTop: 14,
-	},
-	heroStat: { flex: 1, gap: 2 },
-	heroDivider: {
-		width: 1,
-		alignSelf: "stretch",
-		backgroundColor: t.colors.border,
-		marginHorizontal: 16,
-	},
-	inline: { flexDirection: "row", alignItems: "center", gap: 6 },
 	block: { marginBottom: 24 },
-	identities: { gap: 10 },
-	identity: {
-		flexDirection: "row",
-		alignItems: "center",
+	stats: { flexDirection: "row", alignItems: "stretch" },
+	stat: { flex: 1, gap: 2, paddingHorizontal: 16, paddingVertical: 14 },
+	statValue: { flexDirection: "row", alignItems: "center", gap: 6 },
+	statDivider: { width: 1, marginVertical: 14, backgroundColor: t.colors.border },
+	grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
+	tile: {
+		flexGrow: 1,
+		flexBasis: "40%",
+		minHeight: 132,
+		justifyContent: "space-between",
 		gap: 14,
 		padding: 14,
 		borderRadius: t.radii.xl - 2,
@@ -255,14 +317,27 @@ const useStyles = makeStyles((t) => ({
 		borderColor: t.colors.border,
 		...t.cardShadow,
 	},
-	identityEmoji: {
-		width: 46,
-		height: 46,
-		borderRadius: 15,
+	tileTop: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between" },
+	tileIcon: {
+		width: 40,
+		height: 40,
+		borderRadius: 13,
 		alignItems: "center",
 		justifyContent: "center",
 	},
-	emojiText: { fontSize: 22, lineHeight: 28 },
-	votes: { alignItems: "flex-end" },
+	tileText: { gap: 2 },
+	emojis: { flexDirection: "row" },
+	emoji: {
+		width: 28,
+		height: 28,
+		borderRadius: 14,
+		alignItems: "center",
+		justifyContent: "center",
+		borderWidth: 2,
+		borderColor: t.colors.surface,
+	},
+	emojiOverlap: { marginLeft: -9 },
+	emojiText: { fontSize: 13, lineHeight: 17 },
+	accountRow: { marginBottom: 10 },
 	attribution: { marginTop: 4, paddingHorizontal: 24 },
 }));

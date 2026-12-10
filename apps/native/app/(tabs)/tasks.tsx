@@ -162,6 +162,7 @@ function QuickAdd() {
 	const today = useToday();
 	const weekStartsOn = useAtomic((s) => s.settings.weekStartsOn);
 	const [title, setTitle] = useState("");
+	const [notes, setNotes] = useState("");
 	const [date, setDate] = useState<DayKey | null>(today);
 	const [priority, setPriority] = useState<TaskPriority>(0);
 	const [repeat, setRepeat] = useState<RepeatRule | null>(null);
@@ -170,9 +171,16 @@ function QuickAdd() {
 	const add = () => {
 		const value = title.trim();
 		if (!value) return;
-		actions.createTask({ title: value, date, priority, repeat });
+		actions.createTask({
+			title: value,
+			notes: notes.trim() ? notes : null,
+			date,
+			priority,
+			repeat,
+		});
 		haptics.light();
 		setTitle("");
+		setNotes("");
 		setPriority(0);
 		setRepeat(null);
 	};
@@ -221,21 +229,47 @@ function QuickAdd() {
 					style={styles.quickInput}
 				/>
 			</View>
+			{/* The description appears once there is a title to describe. */}
+			{title.trim() || notes ? (
+				<TextInput
+					testID="tasks-quick-notes"
+					value={notes}
+					onChangeText={setNotes}
+					onFocus={() => setFocused(true)}
+					onBlur={() => setFocused(false)}
+					multiline
+					placeholder={t.x("tasks.addDescription")}
+					placeholderTextColor={colors.textSubtle}
+					selectionColor={colors.accent}
+					cursorColor={colors.accent}
+					accessibilityLabel={t.x("tasks.description")}
+					maxLength={2000}
+					style={styles.quickNotes}
+				/>
+			) : null}
 			<View style={styles.quickMeta}>
 				<View style={{ flex: 1 }}>
-					<DateChips value={date} onChange={setDate} size="sm" somedayDisabled={repeat !== null} />
+					<DateChips
+						value={date}
+						onChange={setDate}
+						size="sm"
+						bleed={12}
+						somedayDisabled={repeat !== null}
+					/>
 				</View>
 			</View>
 			{/* Repeat + priority. Always rendered: collapsing on blur would shift the list under the finger. */}
 			<View style={styles.quickPriority}>
+				{/* One line that never wraps: a long rule ends with an ellipsis instead of pushing the flags down. */}
 				<RepeatChip
 					size="sm"
 					value={repeat}
 					onChange={changeRepeat}
 					start={date ?? today}
 					weekStartsOn={weekStartsOn}
+					numberOfLines={1}
+					style={styles.quickRepeat}
 				/>
-				{/* A long rule wraps the flags onto their own line instead of truncating it. */}
 				<View style={styles.quickFlags}>
 					<PriorityPicker value={priority} onChange={setPriority} compact />
 				</View>
@@ -255,7 +289,7 @@ const useStyles = makeStyles((t) => ({
 		alignSelf: "flex-start",
 		minHeight: 32,
 	},
-	quick: { marginBottom: 24, paddingBottom: 12 },
+	quick: { marginBottom: 24 },
 	quickRow: {
 		flexDirection: "row",
 		alignItems: "center",
@@ -278,15 +312,30 @@ const useStyles = makeStyles((t) => ({
 		paddingVertical: 12,
 		outlineWidth: 0,
 	},
-	quickMeta: { flexDirection: "row", alignItems: "center", paddingLeft: 12, paddingTop: 4 },
+	quickMeta: { flexDirection: "row", alignItems: "center", paddingHorizontal: 12, paddingTop: 4 },
+	quickNotes: {
+		fontFamily: fonts.regular,
+		fontSize: 14,
+		lineHeight: 20,
+		color: t.colors.textMuted,
+		marginLeft: 12 + 32 + 12,
+		marginRight: 12,
+		marginTop: -6,
+		paddingTop: 0,
+		paddingBottom: 8,
+		maxHeight: 20 * 4 + 8,
+		outlineWidth: 0,
+		// A web textarea keeps its "auto" focus ring at width 0.
+		outlineStyle: "solid",
+	},
 	quickPriority: {
 		flexDirection: "row",
-		flexWrap: "wrap",
 		alignItems: "center",
-		columnGap: 12,
-		rowGap: 10,
+		gap: 12,
 		paddingHorizontal: 12,
 		paddingTop: 12,
+		paddingBottom: 12,
 	},
-	quickFlags: { marginLeft: "auto" },
+	quickRepeat: { flexShrink: 1 },
+	quickFlags: { marginLeft: "auto", flexShrink: 0 },
 }));
