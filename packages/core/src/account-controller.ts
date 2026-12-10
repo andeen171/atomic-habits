@@ -67,6 +67,13 @@ export interface AccountController {
 	updateName(name: string): Promise<void>;
 	/** With `signOutOthers`, the server issues a new token, which replaces the stored one. */
 	changePassword(current: string, next: string, signOutOthers: boolean): Promise<void>;
+	/**
+	 * A first password for an account without one (Google-only, or a Google
+	 * sign-in removed it). Needs a sign-in in the last 10 minutes.
+	 */
+	setPassword(password: string): Promise<void>;
+	/** "Not now" on "Create a new password": the prompt stops showing on every device. */
+	dismissPasswordPrompt(): Promise<void>;
 	sessions(): Promise<SessionInfo[]>;
 	revokeSession(id: string): Promise<RevokeResult>;
 	revokeOtherSessions(): Promise<RevokeResult>;
@@ -331,6 +338,18 @@ export function createAccountController({
 			});
 			// Before anything else: the old token stopped working (Annex C §0.9).
 			if (result.token) await sync.setToken(result.token);
+		},
+		async setPassword(password) {
+			const session = requireSession();
+			await api(session).setPassword(session.token, password);
+			const providers = [...new Set([...(state.account?.providers ?? []), "credential"])].sort();
+			patchAccount(session, { hasPassword: true, passwordPrompt: false, providers });
+		},
+		async dismissPasswordPrompt() {
+			const session = requireSession();
+			// Hidden right away; the server keeps it hidden on the next refresh.
+			patchAccount(session, { passwordPrompt: false });
+			await api(session).dismissPasswordPrompt(session.token);
 		},
 		async sessions() {
 			const session = requireSession();

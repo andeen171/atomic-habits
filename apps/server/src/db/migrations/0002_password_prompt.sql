@@ -1,0 +1,1 @@
+ALTER TABLE `user` ADD `password_prompt` integer DEFAULT false NOT NULL;

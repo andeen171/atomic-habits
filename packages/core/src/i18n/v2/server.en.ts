@@ -14,6 +14,11 @@ export const serverEn = {
 	"email.reset.body":
 		"Someone asked to reset the password for {email}. The link expires in 1 hour. If it wasn't you, ignore this email.",
 	"email.reset.cta": "Choose a new password",
+	"email.googleLinked.subject": "Google sign-in added to your Atomic account",
+	"email.googleLinked.body":
+		"Someone signed in to the Atomic account for {email} with Google. Google confirmed this address, so we removed the account's old password and signed out every other device. Your habits and entries are still there. You can create a new password in Atomic, under Account → Security.",
+	"email.googleLinked.notYou":
+		"Wasn't you? Then someone else can sign in to your Google account: change your Google password and check your Google security settings now.",
 	"email.linkFallback": "If the button doesn't work, copy this link into your browser:",
 	"email.footer":
 		"You're receiving this because of your Atomic account. Atomic never asks for your password by email.",

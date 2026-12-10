@@ -52,6 +52,13 @@ export interface RemoteAccount {
 	 * token from a sign-in in the last 10 minutes.
 	 */
 	deleteUser(token: string, input?: { password?: string }): Promise<void>;
+	/**
+	 * A first password for an account without one (`account.setPassword`).
+	 * Needs a sign-in in the last 10 minutes (403, reason `reauth`).
+	 */
+	setPassword(token: string, password: string): Promise<void>;
+	/** "Not now" on "Create a new password". */
+	dismissPasswordPrompt(token: string): Promise<void>;
 	account(token: string): Promise<AccountInfo>;
 	sessions(token: string): Promise<SessionInfo[]>;
 	revokeSession(token: string, id: string): Promise<RevokeResult>;
@@ -65,6 +72,7 @@ export interface RemoteAccount {
 }
 
 const sessionListSchema = z.array(sessionInfoSchema);
+const okSchema = z.looseObject({ ok: z.literal(true) });
 
 export function createRemoteAccount(remote: RemoteClient | RemoteHttp): RemoteAccount {
 	const http: RemoteHttp = "http" in remote ? remote.http : remote;
@@ -100,6 +108,12 @@ export function createRemoteAccount(remote: RemoteClient | RemoteHttp): RemoteAc
 				token,
 			);
 		},
+		async setPassword(token, password) {
+			await http.mutation("account.setPassword", token, okSchema, { password });
+		},
+		async dismissPasswordPrompt(token) {
+			await http.mutation("account.dismissPasswordPrompt", token, okSchema);
+		},
 		account: (token) => http.query("account.get", token, accountInfoSchema),
 		sessions: (token) => http.query("account.sessions", token, sessionListSchema),
 		revokeSession: (token, id) =>
@@ -131,7 +145,9 @@ export function accountErrorKey(error: unknown): MessageKey {
 	if (code === "PASSWORD_TOO_SHORT") return "account.errors.passwordTooShort";
 	if (code === "PASSWORD_TOO_LONG") return "account.errors.passwordTooLong";
 	if (code === "PASSWORD_REQUIRED") return "account.deleteConfirmPassword";
-	if (code === "SESSION_EXPIRED") return "account.errors.reauthRequired";
+	if (code === "SESSION_EXPIRED" || error.reason === "reauth")
+		return "account.errors.reauthRequired";
+	if (error.reason === "password_set") return "account.errors.passwordAlreadySet";
 	if (error.reason === "unverified") return "account.errors.unverified";
 	if (error.status === 401) return "account.errors.sessionEnded";
 	if (error.status === 404 || error.status === 501) return "account.errors.unavailable";

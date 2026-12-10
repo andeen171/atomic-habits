@@ -21,7 +21,8 @@ import type { RateLimiter } from "./rate-limit";
  * the link or the body.
  */
 
-export type EmailTag = "verify" | "reset";
+/** `linked`: the security notice after a Google link removed the password (TTK-1230). */
+export type EmailTag = "verify" | "reset" | "linked";
 
 export interface EmailMessage {
 	to: string;
@@ -124,7 +125,9 @@ export function createEmailService(deps: EmailDeps): EmailService {
 		const day = Math.floor(now() / DAY_MS);
 		if (daily.day !== day) daily = { day, count: 0 };
 		if (daily.count >= config.dailyCap) return capped(message, "daily");
-		if (message.tag !== "reset" && daily.count >= config.dailyCap - resetReserve(config.dailyCap)) {
+		// Security mail (a reset, the "Google was linked" notice) may use the reserve.
+		const reserved = message.tag === "reset" || message.tag === "linked";
+		if (!reserved && daily.count >= config.dailyCap - resetReserve(config.dailyCap)) {
 			return capped(message, "reserved");
 		}
 		const recipient = limiter.hit(

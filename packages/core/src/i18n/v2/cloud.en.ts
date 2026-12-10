@@ -92,6 +92,7 @@ export const cloudEn = {
 	"account.errors.wrongPassword": "The password is incorrect.",
 	"account.errors.passwordTooShort": "Use at least 8 characters.",
 	"account.errors.passwordTooLong": "Use at most 128 characters.",
+	"account.errors.passwordAlreadySet": "This account already has a password.",
 	"account.errors.emailTaken": "There's already an account with this email.",
 	"account.errors.googleLinkBlocked":
 		"This email already has an account. Sign in with your password and verify your email first.",
@@ -218,7 +219,16 @@ export const cloudEn = {
 	"account.security": "Security",
 	"account.changePasswordHint": "You'll stay signed in on this device.",
 	"account.signOutOthersHint": "Recommended if someone else might know your password.",
-	"account.noPassword": "You sign in with Google, so there's no password to change.",
+	"account.noPassword":
+		"You sign in with Google. Create a password to also sign in with your email.",
+	"account.createPassword": "Create password",
+	"account.passwordCreated": "Password created",
+	"account.createPasswordReauth":
+		"For your security, sign out and sign in again with Google, then create the password within 10 minutes.",
+	"account.passwordPrompt.title": "Create a new password",
+	"account.passwordPrompt.body":
+		"You signed in with Google, so we removed this account's old password and signed out your other devices. Create a new one to also sign in with your email.",
+	"account.passwordPrompt.later": "Not now",
 	"account.sessionsHint": "Where your account is signed in.",
 	"account.revokeDevice": "Sign out {device}",
 	"account.revoked": "{device} was signed out.",

@@ -1,3 +1,4 @@
+import { PasswordPrompt } from "@/components/account/set-password-dialog";
 import { CommandPalette } from "@/components/dialogs/command-palette";
 import { FourLawsDialog } from "@/components/dialogs/four-laws-dialog";
 import { NoteDialog } from "@/components/dialogs/note-dialog";
@@ -53,6 +54,7 @@ function RootLayout() {
 			<ShortcutsDialog />
 			<FourLawsDialog />
 			<CommandPalette />
+			<PasswordPrompt />
 			<AppToaster />
 		</>
 	);

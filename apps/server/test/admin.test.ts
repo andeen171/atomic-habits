@@ -462,7 +462,7 @@ describe("restore check repairs", () => {
 			fix: false,
 			local: true,
 		});
-		expect(report.migrations).toEqual({ applied: 0, shipped: 2 });
+		expect(report.migrations).toEqual({ applied: 0, shipped: 3 });
 		expect(report.problems).toEqual([]);
 		db.$client.close();
 		rmSync(dir, { recursive: true, force: true });

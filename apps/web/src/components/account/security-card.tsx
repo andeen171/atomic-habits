@@ -12,10 +12,11 @@ import { IconButton } from "../ui/icon-button";
 import { Notice, Spinner } from "./account-ui";
 import { ChangePasswordDialog } from "./change-password-dialog";
 import { useNow } from "./format";
+import { SetPasswordDialog } from "./set-password-dialog";
 
 /**
  * Account page → Security (Annex C §1.1, §4): change password (accounts
- * with one), and the devices signed in to the account: device, "Active
+ * with one) or create one (Google-only accounts, TTK-1237), and the devices signed in to the account: device, "Active
  * {ago}", a "This device" pill, and a sign-out button named "Sign out
  * {device}" for every other one, plus "Sign out of all other devices".
  * Revoking is immediate; that device is signed out on its next sync.
@@ -25,6 +26,7 @@ export function SecurityCard() {
 	const { t } = useT();
 	const { account } = useAccountState(accountController);
 	const [changing, setChanging] = useState(false);
+	const [creating, setCreating] = useState(false);
 	const sessions = useSessions();
 
 	return (
@@ -46,7 +48,12 @@ export function SecurityCard() {
 					</Button>
 				</SettingsRow>
 			) : (
-				<SettingsRow label={t("account.changePassword")} hint={t("account.noPassword")} />
+				<SettingsRow label={t("account.createPassword")} hint={t("account.noPassword")} stack>
+					<Button variant="secondary" size="sm" onClick={() => setCreating(true)}>
+						<KeyRound />
+						{t("account.createPassword")}
+					</Button>
+				</SettingsRow>
 			)}
 			<Devices sessions={sessions} />
 			<ChangePasswordDialog
@@ -54,6 +61,7 @@ export function SecurityCard() {
 				onOpenChange={setChanging}
 				onChanged={() => void sessions.reload()}
 			/>
+			<SetPasswordDialog mode="create" open={creating} onOpenChange={setCreating} />
 		</SettingsSection>
 	);
 }

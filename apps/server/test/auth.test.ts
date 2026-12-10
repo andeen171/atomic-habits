@@ -510,17 +510,129 @@ describe("Google sign-in (ID token only, D29)", () => {
 		expect((await accountInfo(server.app, token)).hasPassword).toBe(true);
 	});
 
-	test("a verified password account links and keeps its password and devices", async () => {
+	test("a verified password account: the first Google sign-in removes the password and other devices (TTK-1230)", async () => {
 		const { email, password, token, user: owner } = await signUp(server.app, "Vera");
 		await server.db.update(user).set({ emailVerified: true }).where(eq(user.id, owner.id));
 		const response = await googleSignIn(server.app, await google.idToken({ email }));
 		expect(response.status).toBe(200);
-		const googleToken = ((await response.json()) as AuthBody).token ?? "";
-		expect(await status(server.app, token)).toBe(200);
-		const info = await accountInfo(server.app, googleToken);
-		expect(info).toMatchObject({ hasPassword: true, providers: ["credential", "google"] });
+		const googleBody = (await response.json()) as AuthBody;
+		expect(googleBody.user.id).toBe(owner.id);
+		const googleToken = googleBody.token ?? "";
+
+		// Whoever set the password is signed out everywhere and can't use it again.
+		expect(await status(server.app, token)).toBe(401);
 		const signIn = await postJson(server.app, "/api/auth/sign-in/email", { email, password });
+		expect(signIn.status).toBe(401);
+		const info = await accountInfo(server.app, googleToken);
+		expect(info).toMatchObject({ hasPassword: false, providers: ["google"], passwordPrompt: true });
+		expect(
+			server.logs.some((l) => l.line.includes("reclaimed") && l.line.includes("password")),
+		).toBe(true);
+
+		// The next Google sign-in creates nothing, so nothing more is removed.
+		const again = await googleSignIn(server.app, await google.idToken({ email }));
+		expect(again.status).toBe(200);
+		expect(await status(server.app, googleToken)).toBe(200);
+	});
+
+	test("a Google-only account is never asked for a new password", async () => {
+		const email = uniqueEmail("gaby");
+		const first = (await (
+			await googleSignIn(server.app, await google.idToken({ email }))
+		).json()) as AuthBody;
+		const again = await googleSignIn(server.app, await google.idToken({ email }));
+		expect(again.status).toBe(200);
+		expect(await status(server.app, first.token ?? "")).toBe(200);
+		const info = await accountInfo(server.app, first.token ?? "");
+		expect(info).toMatchObject({ hasPassword: false, passwordPrompt: false });
+	});
+});
+
+describe("a first password for an account without one (account.setPassword)", () => {
+	let google: FakeGoogle;
+	let server: TestServer;
+
+	beforeAll(async () => {
+		google = await createFakeGoogle();
+		const net = createFakeNet(google);
+		server = await createTestServer({ env: GOOGLE_ENV, deps: { fetch: net.fetch } });
+	});
+
+	const setPassword = (token: string, password: string) =>
+		postJson(server.app, "/trpc/account.setPassword", { password }, bearer(token));
+
+	const reasonOf = async (response: Response) =>
+		((await response.json()) as { error: { data: { atomic?: { reason?: string } } } }).error.data
+			.atomic?.reason;
+
+	/** The owner of a password account signs in with Google: the password goes, the prompt shows. */
+	async function reclaimed(name: string) {
+		const { email, user: owner } = await signUp(server.app, name);
+		await server.db.update(user).set({ emailVerified: true }).where(eq(user.id, owner.id));
+		const response = await googleSignIn(server.app, await google.idToken({ email }));
+		const token = ((await response.json()) as AuthBody).token ?? "";
+		expect((await accountInfo(server.app, token)).passwordPrompt).toBe(true);
+		return { email, token };
+	}
+
+	test("right after the Google sign-in, the new password works and the prompt goes away", async () => {
+		const { email, token } = await reclaimed("Nina");
+		const newPassword = "secret123";
+		const response = await setPassword(token, newPassword);
+		expect(await trpcData<{ ok: true }>(response)).toEqual({ ok: true });
+		const info = await accountInfo(server.app, token);
+		expect(info).toMatchObject({
+			hasPassword: true,
+			passwordPrompt: false,
+			providers: ["credential", "google"],
+		});
+		const signIn = await postJson(server.app, "/api/auth/sign-in/email", {
+			email,
+			password: newPassword,
+		});
 		expect(signIn.status).toBe(200);
+
+		// Signing in with Google again keeps the new password (nothing is linked anew).
+		expect((await googleSignIn(server.app, await google.idToken({ email }))).status).toBe(200);
+		expect((await accountInfo(server.app, token)).hasPassword).toBe(true);
+
+		// A second password is a change, not a creation.
+		const twice = await setPassword(token, "another-pass-22");
+		expect(twice.status).toBe(409);
+		expect(await reasonOf(twice)).toBe("password_set");
+	});
+
+	test("an old session can't add a password (403 reauth)", async () => {
+		const { token } = await reclaimed("Otto");
+		await server.db
+			.update(session)
+			.set({ createdAt: new Date(Date.now() - 11 * 60_000) })
+			.where(eq(session.token, token));
+		const response = await setPassword(token, "brand-new-pass-1");
+		expect(response.status).toBe(403);
+		expect(await reasonOf(response)).toBe("reauth");
+		expect((await accountInfo(server.app, token)).hasPassword).toBe(false);
+	});
+
+	test("too short a password is refused", async () => {
+		const { token } = await reclaimed("Pia");
+		expect((await setPassword(token, "short")).status).toBe(400);
+		expect((await accountInfo(server.app, token)).hasPassword).toBe(false);
+	});
+
+	test('"Not now" hides the prompt without adding a password', async () => {
+		const { token } = await reclaimed("Quinn");
+		const response = await postJson(
+			server.app,
+			"/trpc/account.dismissPasswordPrompt",
+			{},
+			bearer(token),
+		);
+		expect(await trpcData<{ ok: true }>(response)).toEqual({ ok: true });
+		expect(await accountInfo(server.app, token)).toMatchObject({
+			hasPassword: false,
+			passwordPrompt: false,
+		});
 	});
 });
 
@@ -770,6 +882,28 @@ describe("Google addresses must be proven (Google + email)", () => {
 		expect(body.token).toBeUndefined();
 		const page = await pullOk(server.app, owner.token ?? "", { cursor: 0 });
 		expect(page.records.map((r) => r.id)).toEqual(["diary"]);
+	});
+
+	test("the first Google sign-in to a password account emails the owner", async () => {
+		const { email, user: owner } = await signUp(server.app, "Rita");
+		await server.db.update(user).set({ emailVerified: true }).where(eq(user.id, owner.id));
+		const response = await googleSignIn(server.app, await google.idToken({ email }), {
+			"X-Atomic-Locale": "pt-BR",
+		});
+		expect(response.status).toBe(200);
+		await server.server.services.email?.idle();
+		const notice = net.outbox.findLast(
+			(m) => m.to.includes(email) && m.tags.some((tag) => tag.value === "linked"),
+		);
+		expect(notice?.subject).toBe("Login com Google adicionado à sua conta do Atomic");
+		expect(notice?.text).toContain(email);
+		expect(notice?.html).not.toContain("<a ");
+
+		// Signing in with Google again sends nothing.
+		const sent = net.outbox.length;
+		expect((await googleSignIn(server.app, await google.idToken({ email }))).status).toBe(200);
+		await server.server.services.email?.idle();
+		expect(net.outbox.length).toBe(sent);
 	});
 
 	test("a reset of a verified account keeps its Google sign-in", async () => {

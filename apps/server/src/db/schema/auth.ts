@@ -27,6 +27,11 @@ export const user = sqliteTable("user", {
 	/** AI consent (Better Auth `additionalFields`, `input: false`): set only by `ai.setConsent`. */
 	aiConsentAt: integer("ai_consent_at", { mode: "timestamp_ms" }),
 	aiTranslate: integer("ai_translate", { mode: "boolean" }).default(false).notNull(),
+	/**
+	 * "Create a new password" (TTK-1230): set when a Google link removed the
+	 * account's password; cleared by `account.setPassword` or "Not now".
+	 */
+	passwordPrompt: integer("password_prompt", { mode: "boolean" }).default(false).notNull(),
 });
 
 export const session = sqliteTable(

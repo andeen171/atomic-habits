@@ -1,4 +1,5 @@
 import { CloudBanners } from "@/components/account/cloud-banners";
+import { PasswordPrompt } from "@/components/account/set-password-sheet";
 import { Celebration } from "@/components/celebration";
 import { GlobalSheets } from "@/components/global-sheets";
 import { Logo } from "@/components/logo";
@@ -109,6 +110,7 @@ function AppShell({ fontsReady }: { fontsReady: boolean }) {
 				<AppNavigator />
 				<CloudBanners />
 				<GlobalSheets />
+				<PasswordPrompt />
 				<Celebration />
 			</PortalProvider>
 			<StatusBar style={barStyle} />

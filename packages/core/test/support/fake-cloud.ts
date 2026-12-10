@@ -437,6 +437,7 @@ export function fakeCloud(options: FakeCloudOptions = {}): FakeCloud {
 							createdAt: 1,
 							providers: [...user.providers].sort(),
 							hasPassword: user.password !== null,
+							passwordPrompt: false,
 							ai: {
 								consentAt: cloud.consent?.suggestions ? 1 : null,
 								translate: cloud.consent?.translate ?? false,
@@ -499,6 +500,16 @@ export function fakeCloud(options: FakeCloudOptions = {}): FakeCloud {
 							}
 						return ok({ revoked });
 					}
+					case "account.setPassword":
+						if (user.password !== null)
+							return trpcError(409, "CONFLICT", "The account already has a password", {
+								reason: "password_set",
+							});
+						user.password = body.password;
+						if (!user.providers.includes("credential")) user.providers.push("credential");
+						return ok({ ok: true });
+					case "account.dismissPasswordPrompt":
+						return ok({ ok: true });
 					case "account.exportLink":
 						return ok({
 							url: `${FAKE_URL}/account/export?t=x${++tokenSeq}`,

@@ -18,10 +18,11 @@ import Animated, { FadeOut, LinearTransition } from "react-native-reanimated";
 import { CardRow, Divider, Notice } from "./account-ui";
 import { ChangePasswordSheet } from "./change-password-sheet";
 import { useNow } from "./format";
+import { SetPasswordSheet } from "./set-password-sheet";
 
 /**
  * Account → Security (Annex C §1.1, §5): change password (accounts with
- * one), and the devices signed in to the account: device, "Active {ago}",
+ * one) or create one (Google-only accounts, TTK-1237), and the devices signed in to the account: device, "Active {ago}",
  * a "This device" pill, and a sign-out button named "Sign out {device}" for
  * every other one, plus "Sign out of all other devices". Revoking is
  * immediate; that device is signed out on its next sync. Owner: T5.
@@ -31,6 +32,7 @@ export function SecuritySection() {
 	const styles = useStyles();
 	const { account } = useAccountState(accountController);
 	const [changing, setChanging] = useState(false);
+	const [creating, setCreating] = useState(false);
 	const sessions = useSessions();
 
 	return (
@@ -54,7 +56,17 @@ export function SecuritySection() {
 						/>
 					</CardRow>
 				) : (
-					<CardRow title={t.t("account.changePassword")} hint={t.t("account.noPassword")} />
+					<CardRow title={t.t("account.createPassword")} hint={t.t("account.noPassword")}>
+						<Button
+							label={t.t("account.createPassword")}
+							icon={KeyRound}
+							variant="secondary"
+							size="sm"
+							onPress={() => setCreating(true)}
+							style={styles.start}
+							testID="security-create-password"
+						/>
+					</CardRow>
 				)}
 				<Divider />
 				<Devices sessions={sessions} />
@@ -64,6 +76,7 @@ export function SecuritySection() {
 				onClose={() => setChanging(false)}
 				onChanged={() => void sessions.reload()}
 			/>
+			<SetPasswordSheet mode="create" open={creating} onClose={() => setCreating(false)} />
 		</>
 	);
 }
