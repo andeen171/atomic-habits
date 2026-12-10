@@ -105,6 +105,9 @@ export function SegmentedControl<T extends string | number>({
 				ref={scroll}
 				horizontal
 				scrollEnabled={overflows}
+				// The parent Screen keeps taps while the keyboard is up; this scroller must too,
+				// or the first tap after typing only dismisses the keyboard.
+				keyboardShouldPersistTaps="handled"
 				showsHorizontalScrollIndicator={false}
 				onContentSizeChange={(width) => setContentWidth(width)}
 				contentContainerStyle={styles.row}

@@ -549,6 +549,8 @@ function PlanBlock({ ctx }: { ctx: JournalBlockContext }) {
 	const { habit: toneOf } = useTheme();
 	const styles = useStyles();
 	const [adding, setAdding] = useState(false);
+	// The entry's two-minute answer when the field opened, so Cancel puts it back.
+	const [openedWith, setOpenedWith] = useState("");
 	const { editor, kind, habit, shown } = ctx;
 	if (!habit || !shown) return null;
 	const tone = toneOf(habit.color);
@@ -568,6 +570,12 @@ function PlanBlock({ ctx }: { ctx: JournalBlockContext }) {
 	// habit has none yet, adding one is the plan's last, optional step.
 	const twoMinute = answers.twoMinute?.trim() || shown.twoMinute?.trim() || "";
 	const twoMinuteAction = !isBreak && (adding || (!twoMinute && live && !ctx.locked));
+	// A two-minute version saved in this entry stays editable (it wins over the habit's own).
+	const canEditTwoMinute = !isBreak && live && !ctx.locked && filled(answers.twoMinute);
+	const openTwoMinute = (open: boolean) => {
+		if (open) setOpenedWith(answers.twoMinute ?? "");
+		setAdding(open);
+	};
 
 	const apply = () => {
 		const undo = applyRecoveryPlan(store, habit.id, answers);
@@ -616,6 +624,23 @@ function PlanBlock({ ctx }: { ctx: JournalBlockContext }) {
 				<View style={[styles.planLine, styles.planExtra]} testID="journal-plan-two-minute">
 					<Feather size={16} color={tone.text} strokeWidth={2} style={styles.planIcon} />
 					<Text style={styles.grow}>{t.x("comeback.hardDay", { twoMinute })}</Text>
+					{canEditTwoMinute ? (
+						<Pressable
+							onPress={() => {
+								haptics.selection();
+								openTwoMinute(true);
+								setTimeout(() => ctx.focusField("twoMinute"), 60);
+							}}
+							hitSlop={12}
+							accessibilityRole="button"
+							accessibilityLabel={`${t.x("editor.change")}: ${t.t(journalPromptKey(kind, "twoMinute"))}`}
+							testID="journal-edit-two-minute"
+						>
+							<Text variant="small" weight="semibold" tone="accent">
+								{t.x("editor.change")}
+							</Text>
+						</Pressable>
+					) : null}
 				</View>
 			) : null}
 			{live && anyAnswered ? (
@@ -639,7 +664,13 @@ function PlanBlock({ ctx }: { ctx: JournalBlockContext }) {
 				</View>
 			) : null}
 			{twoMinuteAction ? (
-				<TwoMinuteAction ctx={ctx} habit={habit} adding={adding} onAdding={setAdding} />
+				<TwoMinuteAction
+					ctx={ctx}
+					habit={habit}
+					adding={adding}
+					onAdding={openTwoMinute}
+					openedWith={openedWith}
+				/>
 			) : null}
 		</View>
 	);
@@ -655,15 +686,19 @@ function TwoMinuteAction({
 	habit,
 	adding,
 	onAdding,
+	openedWith,
 }: {
 	ctx: JournalBlockContext;
 	habit: Habit;
 	adding: boolean;
 	onAdding(adding: boolean): void;
+	/** The entry's answer when the field opened; Cancel restores it. */
+	openedWith: string;
 }) {
 	const t = useT();
 	const text = useText();
 	const actions = useActions();
+	const store = useAtomicStore();
 	const { colors } = useTheme();
 	const styles = useStyles();
 	const { editor, kind } = ctx;
@@ -697,12 +732,19 @@ function TwoMinuteAction({
 		if (!line) return;
 		const before = habit.twoMinute;
 		actions.updateHabit(habit.id, { twoMinute: line });
+		const written = store.getState().data.habits[habit.id]?.twoMinute;
 		haptics.success();
 		onAdding(false);
 		undoToast(
 			t,
 			t.x("comeback.twoMinuteAdded"),
-			() => actions.updateHabit(habit.id, { twoMinute: before }),
+			() => {
+				// Like applyRecoveryPlan's Undo: only put it back while the habit still holds what
+				// this action wrote, so a newer edit (here or synced) is never overwritten.
+				const now = store.getState().data.habits[habit.id];
+				if (!now || now.deletedAt || now.twoMinute !== written) return;
+				actions.updateHabit(habit.id, { twoMinute: before });
+			},
 			text.habit(habit, "name"),
 		);
 	};
@@ -740,7 +782,7 @@ function TwoMinuteAction({
 					variant="ghost"
 					size="sm"
 					onPress={() => {
-						editor.setAnswer("twoMinute", "");
+						editor.setAnswer("twoMinute", openedWith);
 						onAdding(false);
 					}}
 				/>

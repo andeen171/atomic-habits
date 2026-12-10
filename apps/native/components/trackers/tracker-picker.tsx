@@ -117,6 +117,10 @@ export function TrackerField({ draft, update }: TrackerFieldProps) {
 	const config = draftTracker(draft.tracker);
 	const selected: TrackerType | "simple" = config?.type ?? "simple";
 	const current = { target: draft.target, unit: draft.unit.trim() || null };
+	// A tracker that this kind can't use (a build tracker kept after switching to Break) has no
+	// card to fold to, so the list stays open until a valid option is picked.
+	const offered = selected === "simple" || options.some((def) => def.type === selected);
+	const folded = !choosing && offered;
 
 	const choose = (type: TrackerType | "simple") => {
 		setChoosing(false);
@@ -178,9 +182,9 @@ export function TrackerField({ draft, update }: TrackerFieldProps) {
 				kind={draft.kind}
 				options={options}
 				value={selected}
-				onChange={choosing ? choose : () => setChoosing(true)}
+				onChange={folded ? () => setChoosing(true) : choose}
 				label={t.t("tracker.field")}
-				collapsed={choosing ? undefined : t.x("editor.change")}
+				collapsed={folded ? t.x("editor.change") : undefined}
 			/>
 			{config ? (
 				<View style={styles.settings}>

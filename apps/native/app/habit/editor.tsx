@@ -1259,15 +1259,19 @@ export default function HabitEditorScreen() {
 						</View>
 						<LawBlock law="1" title={t.t(isBreak ? "form.step.invisible" : "form.step.obvious")}>
 							<OptionalGroup compact>{obviousSlots}</OptionalGroup>
+							<SetupTaskAdder law={1} draft={draft} update={update} />
 						</LawBlock>
 						<LawBlock law="3" title={t.t(isBreak ? "form.step.difficult" : "form.step.easy")}>
 							<OptionalGroup compact>{easySlots}</OptionalGroup>
+							<SetupTaskAdder law={3} draft={draft} update={update} />
 						</LawBlock>
 						<LawBlock
 							law="2 · 4"
 							title={t.t(isBreak ? "form.step.unsatisfying" : "form.step.satisfying")}
 						>
 							<OptionalGroup compact>{satisfyingSlots}</OptionalGroup>
+							<SetupTaskAdder law={2} draft={draft} update={update} />
+							<SetupTaskAdder law={4} draft={draft} update={update} />
 						</LawBlock>
 					</View>
 					{lookField}
