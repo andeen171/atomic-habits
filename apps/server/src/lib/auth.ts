@@ -13,7 +13,7 @@ import type { Config } from "../config";
 import type { Database } from "../db";
 import { account, session, user, verification } from "../db/schema/auth";
 import { subscription } from "../db/schema/billing";
-import { resetEmail, verificationEmail } from "../email/templates";
+import { googleLinkedEmail, resetEmail, verificationEmail } from "../email/templates";
 import type { EmailService } from "./email";
 import type { GoogleVerifier } from "./google";
 import { requestLocale } from "./locale";
@@ -176,7 +176,14 @@ export function createAuth(config: Config, db: Database, deps: AuthDeps) {
 	const { log, email, google } = deps;
 	// Links in emails point at this server (BETTER_AUTH_URL is required with email).
 	const base = config.authUrl ?? "";
-	const linkGuard = createGoogleLinkGuard({ db, log });
+	const linkGuard = createGoogleLinkGuard({
+		db,
+		log,
+		notify: email
+			? ({ to, locale }) =>
+					email.dispatch({ to, tag: "linked", ...googleLinkedEmail(locale, { email: to }) })
+			: null,
+	});
 	const erasureLog = erasureLogPath(config.databaseUrl);
 
 	return betterAuth({
@@ -264,13 +271,16 @@ export function createAuth(config: Config, db: Database, deps: AuthDeps) {
 			accountLinking: {
 				enabled: true,
 				trustedProviders: ["google"],
-				// The link guard reclaims unverified accounts instead (D29).
+				// The link guard takes back what an unproven account or a password
+				// granted before Google proved the mailbox (D29, TTK-1230).
 				requireLocalEmailVerified: false,
 			},
 		},
 		databaseHooks: {
 			account: {
-				create: { before: (data) => linkGuard(data) },
+				create: {
+					before: (data, ctx) => linkGuard(data, ctx?.headers ?? ctx?.request?.headers ?? null),
+				},
 			},
 		},
 		hooks: {

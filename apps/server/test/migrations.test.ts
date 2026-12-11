@@ -99,7 +99,7 @@ describe("migration 0001_v2", () => {
 		await runMigrations(db, databaseUrl);
 		await runMigrations(db, databaseUrl);
 		const applied = await db.$client.execute("SELECT count(*) AS n FROM __drizzle_migrations");
-		expect(Number(applied.rows[0]?.n)).toBe(2);
+		expect(Number(applied.rows[0]?.n)).toBe(3);
 		db.$client.close();
 	});
 });

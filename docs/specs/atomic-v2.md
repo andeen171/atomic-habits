@@ -1100,13 +1100,14 @@ Annex C §6 is adopted, with the changes below. F makes one change in Phase 1A: 
   - A record that would take the user over `limits.syncBytes` is rejected with `quota`, and the client keeps it pending.
   - Tombstones are bounded too, because a tombstone keeps the full entity: a tombstone may take the user up to `syncBytes` plus 1 MiB (`TOMBSTONE_SLACK_BYTES`), and deleting a stored live document is always accepted when it grows by at most 256 bytes (the `deletedAt` stamp), so a user over quota (after a downgrade) can still delete. Any other tombstone past that is refused with `quota` and stays pending. Deleting doesn't free quota (no compaction in v2).
   - The client shows `sync.quotaFull` and the meter `sync.storageMeter`.
-- **Google link guard (New).** `auth.test.ts` checks whether 1.7.10 links a Google sign-in to an existing user with the same unverified email. If it does, `databaseHooks.account.create.before` (provider `google`) does the following when the target user has `emailVerified = false` and a `credential` account:
-  1. delete that credential account
+- **Google link guard (New; widened by TTK-1230).** `databaseHooks.account.create.before` (provider `google`) treats the first Google sign-in to an existing user like a password reset, because Google proved who owns the mailbox. It applies when the target user has `emailVerified = false`, or has a `credential` account with a password (verified or not):
+  1. delete every existing sign-in method (the password, any earlier link)
   2. revoke all of the user's sessions
-  3. mark the email verified (Google proved ownership)
-  4. continue linking
+  3. revoke export links, clear the AI consent and mark the email verified
+  4. when a password was removed: set `user.passwordPrompt` and email the owner (`linked`, no button)
+  5. continue linking
 
-  The UI shows `hasPassword: false` in Security.
+  Synced data and photos stay. A verified Google-only user is left untouched, and a later Google sign-in creates no account row, so nothing more is removed. The UI shows `hasPassword: false` in Security, and while `passwordPrompt` is set the apps open "Create a new password" (with "Not now", which clears it through `account.dismissPasswordPrompt`). `account.setPassword` adds a first password to an account without one; it needs a sign-in in the last 10 minutes (`freshAge`), answers 403 `reason: "reauth"` past that and 409 `reason: "password_set"` when one exists.
 - **Account deletion.** Users without a password must re-authenticate with a fresh Google ID token (`/sign-in/social` with `idToken`) right before `deleteUser`; `freshAge` is 10 minutes. The purge in `beforeDelete` runs in this order:
   1. Cancel the Stripe subscription; a failure aborts with 502.
   2. Delete the Stripe customer (best effort).
@@ -2195,7 +2196,7 @@ Amendments to annexes are marked **A**. Numbers 1–48 keep their previous meani
 - **Settings and storage:** synced settings and a `profile` collection (for cadence and dismissals); an account-level journal sync switch.
 - **Journal:** AI reflection aids (`journal.followUp`); photo attachments on journal entries; writing-tracker pages in the Journal timeline; web review reminders.
 - **Tasks:** per-occurrence reschedule for recurring tasks; a natural-language repeat parser ("every Monday"); curated per-template setup tasks.
-- **Accounts and billing:** change email; setting a password on a Google-only account in-app; Google sign-in on desktop (loopback OAuth); an in-app purchase billing provider (RevenueCat) for store builds; Pix subscriptions.
+- **Accounts and billing:** change email; Google sign-in on desktop (loopback OAuth); an in-app purchase billing provider (RevenueCat) for store builds; Pix subscriptions.
 - **Photos:** JSON backups that include photo bytes (the account export zip covers this).
 - **Insights and habits:** schedule-aware streaks from `goalHistory`; capping votes for plain habits with large targets; a "scale up from the two-minute version" nudge.
 - **Platform and operations:** push notifications for reviews; currency conversion; iOS builds in CI; scaling the server horizontally (Turso plus a shared limiter).
@@ -2261,7 +2262,7 @@ Deliberate departures from the text above, as built in Phases 1–3. Each one wa
 - `AI_TIMEOUT_MS` and `AI_TRANSLATE_TIMEOUT_MS` above 240 s (`AI_MAX_TIMEOUT_MS`) are a fatal config error: an AI call is silent while the model works, and Bun closes a silent request after 255 s.
 - A POST to `/api/auth/*` with a body that isn't `application/json` gets 415 `UNSUPPORTED_MEDIA_TYPE` (the Stripe webhook and empty bodies excepted). Better Auth read other bodies as a stream or a form, lost the password, and fell back to `freshAge`, so a wrong password could delete an account.
 - A third of `EMAIL_DAILY_CAP` is kept for password resets: verification emails stop at two thirds, so a wave of junk sign-ups can't use up the emails a locked-out owner needs.
-- The Google link guard reclaims any account whose email is unverified (§4.5 says one with `emailVerified=false` *and a credential account*), and the account's synced data and photos are kept; sessions, other sign-in methods, export links and the AI consent are removed. With email off every password account is unverified, and the likeliest reclaim is the owner on a new phone, for whom the server copy may be the only backup. **Product to confirm.**
+- The Google link guard reclaims any account whose email is unverified, and the account's synced data and photos are kept; sessions, other sign-in methods, export links and the AI consent are removed. With email off every password account is unverified, and the likeliest reclaim is the owner on a new phone, for whom the server copy may be the only backup. **Confirmed (TTK-1230, 2026-12-10).**
 - Google sign-in accepts only addresses Google verified (`email_verified`), for sign-up as well as linking; a password reset of an unverified account also removes every sign-in method other than the new password, because the reset proves the mailbox, not an earlier Google link.
 - Hourly maintenance also prunes expired sessions (with their device label and IP) and expired verification tokens (`auth.prune`), beyond §4.5's maintenance list.
 - Restores (§4.7, deploy/README.md §8): `restore-check --fix`, which every `restore.sh` runs, moves every account's sync cursor to a new sync epoch (2^24 sequence numbers each, numbered by the minute of the restore), and a pull with a cursor from an older epoch answers `reset`. Every device that synced before the restore starts over: it uploads everything it holds, so changes made after the restore point come back from any device that still has them, and pulls everything again. Without it, a device whose cursor was past the restore point skipped whatever others wrote at sequence numbers it had already seen, and its own lost changes were never pushed again.
@@ -2271,7 +2272,7 @@ Deliberate departures from the text above, as built in Phases 1–3. Each one wa
 - Billing answers 409 `already-subscribed` for a `past_due` user (a new checkout would charge twice once Stripe's retry succeeds; "Update your card" is in the portal) and for a trialing user on the same interval.
 - SQLite runs with `secure_delete` on every connection: an erased account's text is zeroed in the file, so whole-file copies taken after the erasure (Litestream snapshots, volume images) don't hold it. Databases written before this need a one-off `VACUUM` (deploy/README.md §7).
 - Docker Compose gives the server an allow-list of the variables it reads instead of the whole `.env`, so the Litestream keys (write access to the backups) never reach the API process.
-- The "Confirm your email" email warns, before its button, not to confirm an account you didn't create: confirming hands it to whoever signed up. Past that click the link guard can't tell a squatter's verified account from the owner's, and a later Google sign-in links into it with the squatter's password and sessions intact. **Product to decide:** (a) on the first Google link into a password account, revoke every other session and export link and tell the owner the account also has a password (with a way to remove it); or (b) refuse automatic Google linking into a password account and send the owner to "Forgot password", which proves the mailbox and revokes every session.
+- The "Confirm your email" email warns, before its button, not to confirm an account you didn't create: confirming hands it to whoever signed up. **Decided (TTK-1230, 2026-12-10):** the first Google sign-in to an account with a password counts as proof of the mailbox, verified or not. The password, every session, the export links and the AI consent go; data stays; the app asks for a new password and the owner gets an email (§4.5, link guard). A legitimate owner who already had a password signs in again on their other devices once.
 
 **Platform idioms (native)**
 

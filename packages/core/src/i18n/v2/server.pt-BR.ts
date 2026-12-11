@@ -11,6 +11,11 @@ export const serverPtBR: Record<keyof typeof serverEn, string> = {
 	"email.reset.body":
 		"Alguém pediu para redefinir a senha de {email}. O link expira em 1 hora. Se não foi você, ignore este e-mail.",
 	"email.reset.cta": "Escolher nova senha",
+	"email.googleLinked.subject": "Login com Google adicionado à sua conta do Atomic",
+	"email.googleLinked.body":
+		"Alguém entrou na conta do Atomic de {email} com o Google. O Google confirmou este endereço, então removemos a senha antiga da conta e desconectamos todos os outros aparelhos. Seus hábitos e registros continuam lá. Você pode criar uma senha nova no Atomic, em Conta → Segurança.",
+	"email.googleLinked.notYou":
+		"Não foi você? Então outra pessoa consegue entrar na sua conta do Google: troque a senha do Google e confira as configurações de segurança dele agora.",
 	"email.linkFallback": "Se o botão não funcionar, copie este link no navegador:",
 	"email.footer":
 		"Você recebeu isto por causa da sua conta no Atomic. O Atomic nunca pede sua senha por e-mail.",

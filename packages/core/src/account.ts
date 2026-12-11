@@ -134,6 +134,11 @@ export const accountInfoSchema = z.looseObject({
 	createdAt: z.number(),
 	providers: z.array(z.string()),
 	hasPassword: z.boolean(),
+	/**
+	 * "Create a new password": a Google sign-in removed the account's
+	 * password (TTK-1230). Absent on older servers.
+	 */
+	passwordPrompt: z.boolean().default(false),
 	ai: z.looseObject({ consentAt: z.number().nullable(), translate: z.boolean() }),
 	entitlements: entitlementsSchema,
 	usage: usageSchema,

@@ -7,6 +7,7 @@ import {
 	deleteErrorKey,
 } from "../src/account-controller";
 import { createRemoteClient } from "../src/remote";
+import { accountErrorKey } from "../src/remote-account";
 import { createMemoryStorage } from "../src/storage";
 import { createAtomicStore } from "../src/store";
 import { createSyncController, syncBanners } from "../src/sync-controller";
@@ -183,6 +184,7 @@ describe("account controller", () => {
 				createdAt: 1,
 				providers: ["credential"],
 				hasPassword: true,
+				passwordPrompt: false,
 				ai: { consentAt: null, translate: false },
 				entitlements: {
 					plan: "pro",
@@ -273,6 +275,36 @@ describe("account controller", () => {
 			// No sign-out request: the session died with the account.
 			expect(cloud.requests.some((r) => r.path === "/api/auth/sign-out")).toBe(false);
 		}
+	});
+
+	test("a Google-only account creates a password; a second one is refused", async () => {
+		const { cloud, sync, account } = setup();
+		await sync.signInWithGoogle(URL, "google:gus@example.com");
+		await settled(account);
+		expect(account.getState().account).toMatchObject({ hasPassword: false, passwordPrompt: false });
+
+		await account.setPassword("brand-new-pass");
+		expect(account.getState().account).toMatchObject({
+			hasPassword: true,
+			passwordPrompt: false,
+			providers: ["credential", "google"],
+		});
+		expect(cloud.requests.some((r) => r.path === "/trpc/account.setPassword")).toBe(true);
+
+		const again = await account.setPassword("another-pass").catch((e: unknown) => e);
+		expect(accountErrorKey(again)).toBe("account.errors.passwordAlreadySet");
+	});
+
+	test('"Not now" hides the new-password prompt at once', async () => {
+		const { cloud, sync, account } = setup();
+		cloud.accountPatch = { passwordPrompt: true };
+		await sync.signInWithGoogle(URL, "google:gus@example.com");
+		await settled(account);
+		expect(account.getState().account?.passwordPrompt).toBe(true);
+		cloud.accountPatch = {};
+		await account.dismissPasswordPrompt();
+		expect(account.getState().account?.passwordPrompt).toBe(false);
+		expect(cloud.requests.some((r) => r.path === "/trpc/account.dismissPasswordPrompt")).toBe(true);
 	});
 
 	test("a Google-only account deletes with a fresh Google sign-in", async () => {

@@ -87,6 +87,7 @@ export const cloudPtBR: Record<keyof typeof cloudEn, string> = {
 	"account.errors.wrongPassword": "A senha está incorreta.",
 	"account.errors.passwordTooShort": "Use pelo menos 8 caracteres.",
 	"account.errors.passwordTooLong": "Use no máximo 128 caracteres.",
+	"account.errors.passwordAlreadySet": "Esta conta já tem uma senha.",
 	"account.errors.emailTaken": "Já existe uma conta com este e-mail.",
 	"account.errors.googleLinkBlocked":
 		"Este e-mail já tem uma conta. Entre com sua senha e confirme o e-mail primeiro.",
@@ -212,7 +213,16 @@ export const cloudPtBR: Record<keyof typeof cloudEn, string> = {
 	"account.security": "Segurança",
 	"account.changePasswordHint": "Você continua conectado neste aparelho.",
 	"account.signOutOthersHint": "Recomendado se outra pessoa puder saber sua senha.",
-	"account.noPassword": "Você entra com o Google, então não há senha para alterar.",
+	"account.noPassword":
+		"Você entra com o Google. Crie uma senha para entrar também com o seu e-mail.",
+	"account.createPassword": "Criar senha",
+	"account.passwordCreated": "Senha criada",
+	"account.createPasswordReauth":
+		"Por segurança, saia e entre de novo com o Google, e crie a senha em até 10 minutos.",
+	"account.passwordPrompt.title": "Crie uma senha nova",
+	"account.passwordPrompt.body":
+		"Você entrou com o Google, então removemos a senha antiga desta conta e desconectamos seus outros aparelhos. Crie uma senha nova para entrar também com o seu e-mail.",
+	"account.passwordPrompt.later": "Agora não",
 	"account.sessionsHint": "Onde sua conta está conectada.",
 	"account.revokeDevice": "Desconectar {device}",
 	"account.revoked": "{device} foi desconectado.",
