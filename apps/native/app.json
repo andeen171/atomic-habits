@@ -65,7 +65,8 @@
 				}
 			],
 			"@react-native-google-signin/google-signin",
-			"expo-system-ui"
+			"expo-system-ui",
+			"./plugins/with-release-signing"
 		],
 		"experiments": {
 			"typedRoutes": true

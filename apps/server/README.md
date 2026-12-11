@@ -72,7 +72,7 @@ working directory automatically; the variables below are the complete list. Size
 | `BETTER_AUTH_SECRET` | random per run | **Required in production.** Signs session tokens; `openssl rand -base64 32`. Changing it signs everyone out |
 | `BETTER_AUTH_URL` | inferred per request | The public URL, e.g. `https://sync.example.com`. Required when email or billing is on (links in emails, Stripe return URLs) |
 | `CORS_ORIGINS` | any | Comma list of browser origins allowed to read responses (auth is bearer-only, so `*` is safe); native apps are unaffected |
-| `CLIENT_IP_HEADER` | TCP peer | Header your proxy sets to the caller's address (`x-forwarded-for` behind Caddy, `fly-client-ip`, `cf-connecting-ip`…), used for per-IP rate limits. For list headers the right-most entry is used. Never set it when clients connect directly: they could pick their own address |
+| `CLIENT_IP_HEADER` | TCP peer | Header your proxy sets to the caller's address (`x-forwarded-for` behind Caddy, `x-real-ip` on Railway, `fly-client-ip`, `cf-connecting-ip`…), used for per-IP rate limits. For list headers the right-most entry is used. Never set it when clients connect directly: they could pick their own address |
 | `APP_WEB_URL` | | Comma list of web app URLs: the allowed `returnTo` / `to` targets, also trusted origins |
 | `LOG_FORMAT` | `json` in production, else `pretty` | Log format; content-free either way |
 | `METRICS_TOKEN` | | Turns on `GET /internal/metrics` (bearer token); without it the route is 404 |
