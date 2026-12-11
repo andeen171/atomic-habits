@@ -82,6 +82,37 @@ jobs:
           test -f "$ANDROID_HOME/ndk/$NDK/source.properties"
           echo "NDK $NDK ready"
 
+      # The release APK is signed with the project's own key when the repository
+      # secrets below exist (apps/native/plugins/with-release-signing.js); without
+      # them it keeps the public debug key. The key's SHA-1 goes in the log: it is
+      # public and is what Google Cloud asks for in the Android OAuth client.
+      - name: Prepare release signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "No release key in the repository secrets: the release APK uses the debug key."
+            echo "APK_SIGNED_WITH=the debug keystore" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          for name in ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then echo "::error::Secret $name is missing"; exit 1; fi
+          done
+          KEYSTORE="$RUNNER_TEMP/atomic-release.jks"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
+          keytool -list -v -keystore "$KEYSTORE" -alias "$ANDROID_KEY_ALIAS" \
+            -storepass "$ANDROID_KEYSTORE_PASSWORD" | grep -E "SHA1:|SHA256:"
+          {
+            echo "ANDROID_KEYSTORE_PATH=$KEYSTORE"
+            echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD"
+            echo "ANDROID_KEY_ALIAS=$ANDROID_KEY_ALIAS"
+            echo "ANDROID_KEY_PASSWORD=$ANDROID_KEY_PASSWORD"
+            echo "APK_SIGNED_WITH=the Atomic release key"
+          } >> "$GITHUB_ENV"
+
       - name: Build release (standalone) and debug (dev client) APKs
         working-directory: apps/native/android
         run: |
@@ -119,4 +150,4 @@ jobs:
           - **atomic-${{ steps.apk.outputs.short_sha }}.apk** — standalone app, install and open (Android 7+, arm64).
           - **atomic-dev-client-${{ steps.apk.outputs.short_sha }}.apk** — development build (expo-dev-client). Run \`bun dev:native\` and open the app to connect to Metro.
 
-          Both are signed with the debug keystore — allow installs from unknown sources."
+          The standalone app is signed with ${APK_SIGNED_WITH}; the development build with the debug keystore. Allow installs from unknown sources."

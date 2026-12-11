@@ -17,6 +17,9 @@ drill once are owner actions.**
 | Domain | Any registrar | **~US$10/year** |
 | Payments (optional) | Stripe | fees per transaction |
 
+> **Managed alternative:** [railway.md](railway.md) runs the same server on Railway with Turso and
+> R2, about US$5 a month, with no VM to look after.
+
 Files here:
 
 | File | What it is |

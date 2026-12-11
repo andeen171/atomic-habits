@@ -7,7 +7,7 @@
 #   docker run -p 3000:3000 -e BETTER_AUTH_SECRET=... -v atomic-data:/data atomic-server
 #
 # Production: deploy/docker-compose.yml (TLS, local model, backups) and
-# deploy/README.md (the runbook).
+# deploy/README.md (the runbook), or Railway with deploy/railway.md.
 
 ARG BUN_VERSION=1.4.2
 
@@ -38,8 +38,11 @@ COPY packages/core/src packages/core/src
 COPY apps/server/package.json apps/server/tsconfig.json apps/server/
 COPY apps/server/src apps/server/src
 COPY apps/server/scripts apps/server/scripts
+# /data holds the SQLite file and photos on disk. Mount a volume there
+# (`-v atomic-data:/data`, the compose file, a Railway volume) when you keep
+# them in the container; with Turso and BLOB_STORAGE=s3 nothing is written
+# there. No `VOLUME` line: some hosts (Railway) refuse images that declare one.
 RUN mkdir -p /data && chown bun:bun /data
-VOLUME /data
 USER bun
 WORKDIR /app/apps/server
 EXPOSE 3000
