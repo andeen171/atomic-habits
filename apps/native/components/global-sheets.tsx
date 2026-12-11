@@ -2,7 +2,7 @@ import { HabitActionsSheet } from "@/components/habit/habit-actions-sheet";
 import { ChevronRight, ListChecks, type LucideIcon, NotebookPen, Orbit } from "@/components/icons";
 import { Sheet } from "@/components/sheet/sheet";
 import { RepeatChip } from "@/components/tasks/repeat-field";
-import { DateChips, PriorityPicker } from "@/components/tasks/task-fields";
+import { DateChips, DescriptionField, PriorityPicker } from "@/components/tasks/task-fields";
 import { DayEntriesSheet } from "@/components/trackers/day-entries-sheet";
 import { EntryComposerSheet } from "@/components/trackers/entry-composer-sheet";
 import { Button } from "@/components/ui/button";
@@ -144,6 +144,7 @@ function TaskComposerSheet() {
 	const prefill = composer.prefill;
 	const supports = useHabit(prefill?.habitId ?? undefined);
 	const [title, setTitle] = useState("");
+	const [notes, setNotes] = useState("");
 	const [date, setDate] = useState<DayKey | null>(null);
 	const [priority, setPriority] = useState<TaskPriority>(0);
 	const [repeat, setRepeat] = useState<RepeatRule | null>(null);
@@ -152,6 +153,7 @@ function TaskComposerSheet() {
 	useEffect(() => {
 		if (composer.open) {
 			setTitle(composer.prefill?.title ?? "");
+			setNotes("");
 			const rule = composer.prefill?.repeat ?? null;
 			// A series needs a start date.
 			setDate(composer.prefill?.date ?? composer.date ?? (rule ? toDayKey() : null));
@@ -172,6 +174,7 @@ function TaskComposerSheet() {
 		actions.createTask({
 			...prefill,
 			title: value,
+			notes: notes.trim() ? notes : null,
 			date,
 			priority,
 			repeat,
@@ -232,6 +235,13 @@ function TaskComposerSheet() {
 					maxLength={280}
 					accessibilityLabel={t.t("tasks.titlePlaceholder")}
 					testID="composer-title"
+				/>
+				{/* Remounted per opening so it starts collapsed again. */}
+				<DescriptionField
+					key={String(composer.open)}
+					value={notes}
+					onChange={setNotes}
+					testID="composer-notes"
 				/>
 				<View style={{ gap: 8 }}>
 					{/* A series' date is its start (Annex T §4.3), as in the task sheet. */}

@@ -1,6 +1,6 @@
 import type { TranslationWrite } from "./actions/cloud";
 import type { AiTranslateRequest, AiTranslateResponse } from "./ai";
-import { identityTemplates } from "./content";
+import { identityTemplates, legacyIdentityStatements } from "./content";
 import type { DayKey } from "./dates";
 import { demoPhrasePairs } from "./demo";
 import { FEATURES, type FeatureFlag } from "./flags";
@@ -272,6 +272,8 @@ function collectPairs(add: (from: Locale, to: Locale, a: string, b: string) => v
 			for (const field of TEMPLATE_HABIT_FIELDS) pair(habit[field], match[field]);
 		}
 	}
+	// Identities saved under an earlier Portuguese wording still translate to English.
+	for (const legacy of legacyIdentityStatements()) add("pt-BR", "en", legacy.pt, legacy.en);
 	// The sample data's own text (push-ups, task titles, scorecard labels).
 	if (first === "en" && second === "pt-BR") for (const [en, pt] of demoPhrasePairs()) pair(en, pt);
 }

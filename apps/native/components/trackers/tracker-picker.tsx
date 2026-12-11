@@ -23,7 +23,7 @@ import {
 } from "@atomic/core";
 import { useHabit } from "@atomic/core/react";
 import { useLocalSearchParams } from "expo-router";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { View } from "react-native";
 import { deviceRegion, trackerCaps } from "./caps";
 import { TrackerSettingsFields } from "./tracker-settings";
@@ -110,13 +110,20 @@ export function TrackerField({ draft, update }: TrackerFieldProps) {
 	const storedActive = !!storedConfig && storedConfig.enabled !== false;
 	const plainGoal = useRef<{ target: number; unit: string } | null>(null);
 	const openedGoal = useRef({ target: draft.target, unit: draft.unit });
+	// The list stays folded to the chosen way of logging; "Change" opens it again.
+	const [choosing, setChoosing] = useState(false);
 	if (!options.length) return null;
 
 	const config = draftTracker(draft.tracker);
 	const selected: TrackerType | "simple" = config?.type ?? "simple";
 	const current = { target: draft.target, unit: draft.unit.trim() || null };
+	// A tracker that this kind can't use (a build tracker kept after switching to Break) has no
+	// card to fold to, so the list stays open until a valid option is picked.
+	const offered = selected === "simple" || options.some((def) => def.type === selected);
+	const folded = !choosing && offered;
 
 	const choose = (type: TrackerType | "simple") => {
+		setChoosing(false);
 		if (type === selected) return;
 		if (type === "simple") {
 			// A stored tracker is switched off (kept for later); a new one is simply dropped.
@@ -175,8 +182,9 @@ export function TrackerField({ draft, update }: TrackerFieldProps) {
 				kind={draft.kind}
 				options={options}
 				value={selected}
-				onChange={choose}
+				onChange={folded ? () => setChoosing(true) : choose}
 				label={t.t("tracker.field")}
+				collapsed={folded ? t.x("editor.change") : undefined}
 			/>
 			{config ? (
 				<View style={styles.settings}>
@@ -207,6 +215,7 @@ export function TrackerOptionCards({
 	onChange,
 	label,
 	simple = true,
+	collapsed,
 }: {
 	kind: HabitKind;
 	options: readonly TrackerDef[];
@@ -214,6 +223,11 @@ export function TrackerOptionCards({
 	onChange(value: TrackerType | "simple"): void;
 	label: string;
 	simple?: boolean;
+	/**
+	 * Folded: only the chosen card, with this action label ("Change") in
+	 * place of the radio; a tap calls `onChange` with the current value.
+	 */
+	collapsed?: string;
 }) {
 	const t = useT();
 	const { colors } = useTheme();
@@ -236,9 +250,14 @@ export function TrackerOptionCards({
 			hint: trackerHint(def.type, t),
 		})),
 	];
+	const shown = collapsed ? items.filter((item) => item.value === value) : items;
 	return (
-		<View accessibilityRole="radiogroup" accessibilityLabel={label} style={styles.cards}>
-			{items.map((item) => {
+		<View
+			accessibilityRole={collapsed ? undefined : "radiogroup"}
+			accessibilityLabel={label}
+			style={styles.cards}
+		>
+			{shown.map((item) => {
 				const checked = item.value === value;
 				return (
 					<PressableScale
@@ -248,12 +267,15 @@ export function TrackerOptionCards({
 							onChange(item.value);
 						}}
 						scaleTo={0.98}
-						accessibilityRole="radio"
-						accessibilityState={{ selected: checked, checked }}
-						accessibilityLabel={`${item.title}. ${item.hint}`}
+						accessibilityRole={collapsed ? "button" : "radio"}
+						accessibilityState={collapsed ? undefined : { selected: checked, checked }}
+						accessibilityLabel={
+							collapsed ? `${label}: ${item.title}. ${collapsed}` : `${item.title}. ${item.hint}`
+						}
 						style={[
 							styles.card,
-							checked && { borderColor: colors.accent, backgroundColor: colors.accentSoft },
+							checked &&
+								!collapsed && { borderColor: colors.accent, backgroundColor: colors.accentSoft },
 						]}
 						testID={`tracker-option-${item.value}`}
 					>
@@ -270,7 +292,13 @@ export function TrackerOptionCards({
 								{item.hint}
 							</Text>
 						</View>
-						{checked ? (
+						{collapsed ? (
+							<View style={styles.change}>
+								<Text variant="tiny" weight="semibold" tone="accent">
+									{collapsed}
+								</Text>
+							</View>
+						) : checked ? (
 							<View style={[styles.check, { backgroundColor: colors.accent }]}>
 								<Check size={13} color={colors.onAccent} strokeWidth={3} />
 							</View>
@@ -317,6 +345,12 @@ const useStyles = makeStyles((t) => ({
 		justifyContent: "center",
 	},
 	checkEmpty: { borderWidth: 1.5, borderColor: t.colors.borderStrong },
+	change: {
+		paddingHorizontal: 10,
+		paddingVertical: 5,
+		borderRadius: 999,
+		backgroundColor: t.colors.accentSoft,
+	},
 	settings: {
 		gap: 18,
 		padding: 16,

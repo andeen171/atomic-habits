@@ -56,6 +56,11 @@ export type JournalEditorParams = {
 	date?: string;
 	/** Review scope: "week" | "month" | "year". */
 	scope?: string;
+	/**
+	 * "1": opened from the habit's own context (Today's comeback banner): the
+	 * habit and day show as one read-only line instead of pickers.
+	 */
+	context?: string;
 };
 
 /** The params of a new entry, validated (Annex J §4–§5). */
@@ -65,6 +70,8 @@ interface NewEntryParams {
 	habitId?: string;
 	date?: DayKey;
 	scope?: ReviewScope;
+	/** The habit and day came with the link: a context line instead of pickers. */
+	context?: boolean;
 }
 
 const SCOPES: readonly ReviewScope[] = ["week", "month", "year"];
@@ -81,6 +88,13 @@ function validate(params: JournalEditorParams): NewEntryParams {
 	if (habitId) out.habitId = habitId;
 	if (isDayKey(params.date) && params.date <= toDayKey()) out.date = params.date;
 	if (SCOPES.includes(params.scope as ReviewScope)) out.scope = params.scope as ReviewScope;
+	// A comeback plan for a given habit's given day (a banner, a slip) needs no pickers.
+	if (
+		params.context === "1" ||
+		(out.kind === "recovery" && out.habitId !== undefined && out.date !== undefined)
+	) {
+		out.context = true;
+	}
 	return out;
 }
 
@@ -93,18 +107,18 @@ function validate(params: JournalEditorParams): NewEntryParams {
 export default function JournalEditorScreen() {
 	const raw = useLocalSearchParams<JournalEditorParams>();
 	const id = idParam(raw.id);
-	if (id) return <EntryScreen key={id} id={id} />;
+	if (id) return <EntryScreen key={id} id={id} context={raw.context === "1"} />;
 	const params = validate(raw);
 	// New params (a notification, another link) start the flow over.
 	return <NewEntryFlow key={JSON.stringify(params)} params={params} />;
 }
 
-function EntryScreen({ id }: { id: string }) {
+function EntryScreen({ id, context }: { id: string; context: boolean }) {
 	const entry = useJournalEntry(id);
 	// The editor stays mounted only while its own Delete leaves the screen.
 	if (!wasDeletedHere(id, entry !== undefined) && !entry) return <JournalEntryNotFound />;
 	if (entry && !isJournalKind(entry.kind)) return <JournalReadOnly entry={entry} />;
-	return <JournalEditor entryId={id} />;
+	return <JournalEditor entryId={id} context={context} />;
 }
 
 /**
@@ -282,7 +296,7 @@ function NewEntryEditor({
 			prefill,
 		});
 	});
-	return <JournalEditor initial={initial} onChangeHabit={onChangeHabit} />;
+	return <JournalEditor initial={initial} onChangeHabit={onChangeHabit} context={params.context} />;
 }
 
 const useStyles = makeStyles(() => ({

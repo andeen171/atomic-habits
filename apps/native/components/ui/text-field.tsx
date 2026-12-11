@@ -118,7 +118,10 @@ const useStyles = makeStyles((t) => ({
 		fontSize: 15,
 		color: t.colors.text,
 		paddingVertical: 12,
+		// The field's accent border shows focus. A web input keeps its "auto" focus ring
+		// at width 0, which drew a second dark ring inside the field.
 		outlineWidth: 0,
+		outlineStyle: "solid",
 	},
 	inputLg: { fontSize: 18, fontFamily: fonts.medium },
 	inputMultiline: { minHeight: 84, textAlignVertical: "top" },

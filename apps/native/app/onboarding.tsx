@@ -13,7 +13,7 @@ import { useAuthSheet } from "@/lib/account";
 import { haptics } from "@/lib/haptics";
 import { useT } from "@/lib/i18n";
 import { useReduceMotion } from "@/lib/motion";
-import { syncController } from "@/lib/sync";
+import { officialServerUrl, syncController } from "@/lib/sync";
 import { makeStyles, useTheme } from "@/lib/theme";
 import {
 	type HabitTemplate,
@@ -51,17 +51,51 @@ export default function OnboardingScreen() {
 	const hasData = useAtomic((s) => hasAnyData(s.data));
 	const [confirmDemo, setConfirmDemo] = useState(false);
 	const openAuth = useAuthSheet((s) => s.openAuth);
-	const signedIn = useSyncState(syncController).user !== null;
+	const sync = useSyncState(syncController);
+	const signedIn = sync.user !== null;
 	const wasSignedIn = useRef(signedIn);
 	const scrollRef = useRef<ScrollView>(null);
+	/**
+	 * Signed in from the welcome step: `lastSyncedAt` at that moment. Whether this is a
+	 * new account is decided by what the account's first sync brings, not by the sheet's
+	 * tab: Google signs in and signs up through the same button.
+	 */
+	const [settlingFrom, setSettlingFrom] = useState<number | null | undefined>(undefined);
 
-	// A second device signs in from the welcome step: once signed in (after the merge
-	// question, when this device has data), the account's data is on its way, so
-	// onboarding is done (as on web).
+	// Read while signed out, so a first round that lands in the same render as the sign-in
+	// still counts as new.
+	const signedOutSyncedAt = useRef(sync.lastSyncedAt);
+	if (!signedIn) signedOutSyncedAt.current = sync.lastSyncedAt;
+
 	useEffect(() => {
-		if (signedIn && !wasSignedIn.current) actions.updateSettings({ onboarded: true });
+		if (signedIn && !wasSignedIn.current) setSettlingFrom(signedOutSyncedAt.current);
+		if (!signedIn) setSettlingFrom(undefined);
 		wasSignedIn.current = signedIn;
-	}, [signedIn, actions]);
+	}, [signedIn]);
+
+	// Once the first round lands (after the merge question, when this device has data): an
+	// account that already holds habits, tasks or a journal is a second device, so onboarding
+	// is done (as on web). An empty account keeps going: the next steps set up identities and
+	// habits. If that round fails, the sheet's tab is the best guess left.
+	useEffect(() => {
+		if (settlingFrom === undefined) return;
+		const failed = sync.status === "error";
+		const landed = sync.status === "idle" && sync.lastSyncedAt !== settlingFrom;
+		if (!landed && !failed) return;
+		setSettlingFrom(undefined);
+		const existing = failed ? useAuthSheet.getState().mode !== "signUp" : hasData;
+		if (existing) {
+			actions.updateSettings({ onboarded: true });
+			return;
+		}
+		scrollRef.current?.scrollTo({ y: 0, animated: false });
+		setStep((current) => (current === 0 ? 1 : current));
+	}, [settlingFrom, sync.status, sync.lastSyncedAt, hasData, actions]);
+	/**
+	 * With the official server configured, an account is the main way in (sign up or
+	 * sign in to bring your progress); the app still works without one.
+	 */
+	const accountFirst = officialServerUrl !== null && !signedIn;
 
 	const explore = () => {
 		haptics.success();
@@ -339,8 +373,64 @@ export default function OnboardingScreen() {
 			</ScrollView>
 
 			<View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 16) + 4 }]}>
-				<Button label={primaryLabel} size="lg" onPress={next} fullWidth testID="onboarding-next" />
-				{step === 0 ? (
+				{step === 0 && accountFirst ? (
+					<>
+						<Button
+							label={t.t("settings.signUp")}
+							size="lg"
+							onPress={() => openAuth("signUp")}
+							fullWidth
+							testID="onboarding-sign-up"
+						/>
+						<Button
+							label={t.t("settings.signIn")}
+							variant="secondary"
+							size="lg"
+							onPress={() => openAuth("signIn")}
+							fullWidth
+							testID="onboarding-sign-in"
+						/>
+						<Text variant="small" tone="muted" align="center" style={styles.accountHint}>
+							{t.x("onboarding.accountHint")}
+						</Text>
+						<View style={styles.haveAccount}>
+							<PressableScale
+								onPress={next}
+								hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
+								accessibilityRole="button"
+								style={styles.signIn}
+								testID="onboarding-next"
+							>
+								<Text variant="small" weight="semibold" tone="accent">
+									{t.x("onboarding.withoutAccount")}
+								</Text>
+							</PressableScale>
+							<Text variant="small" tone="subtle">
+								·
+							</Text>
+							<PressableScale
+								onPress={() => (hasData ? setConfirmDemo(true) : explore())}
+								hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
+								accessibilityRole="button"
+								style={styles.signIn}
+								testID="onboarding-explore"
+							>
+								<Text variant="small" weight="semibold" tone="muted">
+									{t.x("onboarding.exploreShort")}
+								</Text>
+							</PressableScale>
+						</View>
+					</>
+				) : (
+					<Button
+						label={primaryLabel}
+						size="lg"
+						onPress={next}
+						fullWidth
+						testID="onboarding-next"
+					/>
+				)}
+				{step === 0 && !accountFirst ? (
 					<>
 						<Button
 							label={t.t("onboarding.explore")}
@@ -684,4 +774,5 @@ const useStyles = makeStyles((t) => ({
 		columnGap: 6,
 	},
 	signIn: { minHeight: 36, justifyContent: "center" },
+	accountHint: { marginTop: 4, paddingHorizontal: 8 },
 }));

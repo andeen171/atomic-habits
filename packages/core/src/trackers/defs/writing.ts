@@ -148,7 +148,14 @@ export const writingDef: TrackerDef<Config> = {
 	draft(type, ctx) {
 		if (type !== "writing") return {};
 		const history = ofType(ctx.index.byHabit.get(ctx.habit.id) ?? [], "writing");
-		return { project: str(latest(history, "project")) };
+		const draft: Record<string, unknown> = { project: str(latest(history, "project")) };
+		// Words written elsewhere: what's left of the day's goal, else the goal itself.
+		if (ctx.config.measure === "words" && ctx.habit.target > 0) {
+			const day = ctx.index.byHabitDay.get(ctx.habit.id)?.get(ctx.date) ?? [];
+			const left = ctx.habit.target - sum(ofType(day, "writing"), "words");
+			draft.words = left > 0 ? left : ctx.habit.target;
+		}
+		return draft;
 	},
 
 	dayLine({ config, entries, t }) {
