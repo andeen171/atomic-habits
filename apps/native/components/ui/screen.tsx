@@ -1,9 +1,10 @@
 import { ChevronLeft } from "@/components/icons";
 import { TAB_BAR_HEIGHT } from "@/components/tab-bar";
 import { useT } from "@/lib/i18n";
+import { useReduceMotion } from "@/lib/motion";
 import { makeStyles, useTheme } from "@/lib/theme";
-import { router } from "expo-router";
-import type { ReactNode, Ref } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { type ReactNode, type Ref, useCallback } from "react";
 import {
 	KeyboardAvoidingView,
 	Platform,
@@ -13,10 +14,12 @@ import {
 	type ViewStyle,
 } from "react-native";
 import Animated, {
+	Easing,
 	interpolate,
 	useAnimatedScrollHandler,
 	useAnimatedStyle,
 	useSharedValue,
+	withTiming,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { IconButton } from "./icon-button";
@@ -132,15 +135,49 @@ export function Screen({
 		</View>
 	);
 
-	if (!keyboard) return body;
+	const screen = tab ? <TabEntrance>{body}</TabEntrance> : body;
+	if (!keyboard) return screen;
 	return (
 		// Edge-to-edge Android no longer resizes the window for the keyboard, so pad on both platforms.
 		<KeyboardAvoidingView
 			style={styles.root}
 			behavior={Platform.OS === "web" ? undefined : "padding"}
 		>
-			{body}
+			{screen}
 		</KeyboardAvoidingView>
+	);
+}
+
+/**
+ * Fades a tab screen in each time its tab gains focus. The tabs themselves
+ * switch with no animation: React Navigation's own fade sets the opacity on
+ * its scene view, and Android then fades every child separately, so the
+ * cards' elevation shadows show through their half-transparent backgrounds
+ * as grey borders. Here the opacity sits on a view drawn offscreen as one
+ * image, so the screen fades as a whole.
+ */
+function TabEntrance({ children }: { children: ReactNode }) {
+	const styles = useStyles();
+	const reduceMotion = useReduceMotion();
+	const progress = useSharedValue(1);
+	useFocusEffect(
+		useCallback(() => {
+			if (reduceMotion) {
+				progress.value = 1;
+				return;
+			}
+			progress.value = 0;
+			progress.value = withTiming(1, { duration: 240, easing: Easing.out(Easing.cubic) });
+		}, [progress, reduceMotion]),
+	);
+	const style = useAnimatedStyle(() => ({
+		opacity: progress.value,
+		transform: [{ translateY: (1 - progress.value) * 10 }],
+	}));
+	return (
+		<Animated.View style={[styles.root, style]} needsOffscreenAlphaCompositing>
+			{children}
+		</Animated.View>
 	);
 }
 
