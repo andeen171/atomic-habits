@@ -116,6 +116,12 @@ jobs:
       - name: Build release (standalone) and debug (dev client) APKs
         working-directory: apps/native/android
         run: |
+          # Prebuild's template gives Gradle 2 GB of heap, which isn't enough to merge the
+          # dex files of both builds in one run (OutOfMemoryError in mergeExtDexDebug).
+          # The runner has 16 GB, so give Gradle 6 GB.
+          sed -i 's/^org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8/' gradle.properties
+          grep -q '^org.gradle.jvmargs=-Xmx6g' gradle.properties || echo 'org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8' >> gradle.properties
+          grep '^org.gradle.jvmargs' gradle.properties
           ./gradlew assembleRelease assembleDebug \
             -PreactNativeArchitectures=arm64-v8a \
             --no-daemon --stacktrace
