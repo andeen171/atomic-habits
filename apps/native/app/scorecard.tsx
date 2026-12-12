@@ -141,6 +141,10 @@ export default function ScorecardScreen() {
 												variant="tiny"
 												weight="semibold"
 												color={selected ? c.fg : theme.colors.textSubtle}
+												numberOfLines={1}
+												adjustsFontSizeToFit
+												minimumFontScale={0.7}
+												style={styles.ratingLabel}
 											>
 												{t.t(`scorecard.rating.${rating}`)}
 											</Text>
@@ -249,15 +253,22 @@ const useStyles = makeStyles((t) => ({
 	separator: { borderTopWidth: 1, borderTopColor: t.colors.border },
 	rowTop: { flexDirection: "row", alignItems: "center", gap: 12 },
 	time: { width: 44 },
-	ratings: { flexDirection: "row", gap: 8, paddingLeft: 56 },
+	// The three ratings share the row's width, so they always fit the card, even with
+	// large system font sizes; a label that still doesn't fit shrinks instead of clipping.
+	ratings: { flexDirection: "row", gap: 6, paddingLeft: 56 },
 	rating: {
+		flex: 1,
+		minWidth: 0,
 		flexDirection: "row",
 		alignItems: "center",
+		justifyContent: "center",
 		gap: 4,
-		height: 32,
-		paddingHorizontal: 10,
+		minHeight: 32,
+		paddingHorizontal: 6,
+		paddingVertical: 4,
 		borderRadius: 999,
 		borderWidth: 1,
 	},
+	ratingLabel: { flexShrink: 1 },
 	add: { gap: 14, marginBottom: 12 },
 }));
