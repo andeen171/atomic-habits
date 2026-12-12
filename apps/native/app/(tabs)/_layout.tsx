@@ -9,7 +9,8 @@ export default function TabsLayout() {
 			tabBar={(props) => <TabBar {...props} />}
 			screenOptions={{
 				headerShown: false,
-				animation: "fade",
+				// Each tab screen fades itself in (`Screen`'s TabEntrance).
+				animation: "none",
 				sceneStyle: { backgroundColor: colors.bg },
 			}}
 		>
