@@ -253,9 +253,10 @@ const useStyles = makeStyles((t) => ({
 	separator: { borderTopWidth: 1, borderTopColor: t.colors.border },
 	rowTop: { flexDirection: "row", alignItems: "center", gap: 12 },
 	time: { width: 44 },
-	// The three ratings share the row's width, so they always fit the card, even with
-	// large system font sizes; a label that still doesn't fit shrinks instead of clipping.
-	ratings: { flexDirection: "row", gap: 6, paddingLeft: 56 },
+	// The three ratings share the row's full width (no indent under the label), so they
+	// always fit the card and "Negativo" stays whole even with large system font sizes;
+	// a label that still doesn't fit shrinks instead of clipping.
+	ratings: { flexDirection: "row", gap: 8 },
 	rating: {
 		flex: 1,
 		minWidth: 0,
