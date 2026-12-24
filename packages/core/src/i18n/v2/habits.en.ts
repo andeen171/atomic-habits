@@ -43,6 +43,7 @@ export const habitsEn = {
 	"month.toGo": "{remaining} to go",
 	"month.perDayLeft.one": "{perDay}/day on the last day",
 	"month.perDayLeft.other": "{perDay}/day over the {count} days left",
+	"month.freeDays": "needs some free days too",
 	"month.daysLeft.one": "{count} day left",
 	"month.daysLeft.other": "{count} days left",
 	"month.span": "{from} – {to}",
