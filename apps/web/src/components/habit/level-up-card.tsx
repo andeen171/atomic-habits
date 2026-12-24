@@ -20,6 +20,8 @@ export interface LevelUpCardProps {
 	className?: string;
 }
 
+// pen.dev: VnKnH "Habit/LevelUpCard"
+// pen.dev: rHFAQ "Habit/LevelUpBanner"
 /**
  * The Goldilocks rule (D8b, Annex H §1.1.6): after a strong month, offer a
  * slightly higher daily goal (or one more day a week), citing the evidence

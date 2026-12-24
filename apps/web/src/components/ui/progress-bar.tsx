@@ -28,6 +28,7 @@ const fills: Record<ProgressTone, string> = {
 	muted: "bg-ink-subtle",
 };
 
+// pen.dev: KdBW1 "UI/ProgressBar"
 /**
  * A determinate progress bar (`role="progressbar"`). Values above `max`
  * fill the bar (the text says by how much); it never relies on colour

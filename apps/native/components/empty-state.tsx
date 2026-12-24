@@ -42,6 +42,7 @@ export interface EmptyStateProps {
 	testID?: string;
 }
 
+// pen.dev: o9vy4 "Native/EmptyState"
 /** Empty states teach the philosophy: illustration, serif title, body, CTA. */
 export function EmptyState({ title, body, action, secondary, compact, testID }: EmptyStateProps) {
 	const styles = useStyles();

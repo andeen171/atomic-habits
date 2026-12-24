@@ -47,6 +47,7 @@ export function useAi(): AiContext {
 	};
 }
 
+// pen.dev: cPsDy "UI/BetaBadge"
 /** The "Beta" badge every AI surface carries while `features.ai.beta` is on (D31). */
 export function AiBadge({ className }: { className?: string }) {
 	const { t } = useT();

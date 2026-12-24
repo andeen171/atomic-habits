@@ -17,6 +17,7 @@ export interface DayNoteCardProps {
 	className?: string;
 }
 
+// pen.dev: LEgKr "Journal/DayNote"
 /**
  * A v1 day note (`HabitLog.note`) in the journal's timeline (Annex J §0):
  * "Day note · {habit}", the day and the note. It opens the existing note

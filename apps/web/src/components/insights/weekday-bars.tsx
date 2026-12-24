@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { type Weekday, orderedWeekdays } from "@atomic/core";
 import { useState } from "react";
 
+// pen.dev: jQ1kb "Insights/WeekdayBars"
 /** Completion by weekday (respects the week start); the best day is emphasised. */
 export function WeekdayBars({
 	values,

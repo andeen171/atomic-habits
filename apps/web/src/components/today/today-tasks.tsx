@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { type FormEvent, useState } from "react";
 import { TaskRow } from "../tasks/task-row";
 
+// pen.dev: C0p4i8 "Today/Tasks"
 /**
  * Tasks for the day with inline quick-add (Annex T §1.4): one-offs, the open
  * occurrence of each series (overdue ones included today), occurrences

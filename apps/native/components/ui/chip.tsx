@@ -18,6 +18,7 @@ export interface ChipProps {
 	testID?: string;
 }
 
+// pen.dev: C32fd "Native/Chip"
 /** Selectable pill. Selected chips use ink (never the accent, which is reserved). */
 export function Chip({
 	label,

@@ -28,6 +28,7 @@ const TABS: Record<string, { icon: LucideIcon; label: MessageKey }> = {
 	you: { icon: CircleUserRound, label: "nav.you" },
 };
 
+// pen.dev: H5b9z "Native/TabBar"
 /** Today | Habits | ⊕ | Tasks | You — the ⊕ opens the create sheet. */
 export function TabBar({ state, navigation, insets }: BottomTabBarProps) {
 	const t = useT();
@@ -88,6 +89,7 @@ export function TabBar({ state, navigation, insets }: BottomTabBarProps) {
 	);
 }
 
+// pen.dev: LBVyz "Native/Tab"
 function TabItem({
 	icon: Icon,
 	label,

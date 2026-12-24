@@ -79,6 +79,7 @@ function ProofLink() {
 	);
 }
 
+// pen.dev: VHhJs "Today/AllDone"
 export function AllDoneCard({ votes }: { votes: number }) {
 	const { t, tp } = useT();
 	return (
@@ -129,6 +130,7 @@ export function AllDoneCard({ votes }: { votes: number }) {
 	);
 }
 
+// pen.dev: EmNHd "Today/NothingDue"
 /** Nothing scheduled for the day; a viewed past day gets the past-tense title only. */
 export function NothingDueCard({ past }: { past?: boolean }) {
 	const { t } = useT();

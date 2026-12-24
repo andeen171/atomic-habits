@@ -6,6 +6,7 @@ import { Plus } from "lucide-react";
 import { NAV, type NavItem, YOU_ITEMS } from "./nav-items";
 import { useNavBadges } from "./use-nav-badges";
 
+// pen.dev: x6Yw5 "Nav/TabBar"
 /** Mobile tab bar (<768px) with the center ⊕ create button. */
 export function BottomTabs() {
 	const { t, at } = useT();
@@ -49,6 +50,7 @@ interface TabLinkProps {
 	forceActive?: boolean;
 }
 
+// pen.dev: KvkG9 "Nav/Tab"
 function TabLink({ item, label, badge = 0, forceActive }: TabLinkProps) {
 	const { t } = useT();
 	const Icon = item.icon;

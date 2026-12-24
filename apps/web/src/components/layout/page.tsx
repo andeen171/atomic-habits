@@ -29,6 +29,7 @@ interface PageHeaderProps {
 	className?: string;
 }
 
+// pen.dev: shHo1 "UI/PageHeader"
 export function PageHeader({ title, eyebrow, subtitle, actions, className }: PageHeaderProps) {
 	return (
 		<header className={cn("mb-6 flex items-end justify-between gap-4 md:mb-8", className)}>

@@ -55,6 +55,7 @@ export function StrongestHabits({ items, breakingFree = [] }: StrongestHabitsPro
 	);
 }
 
+// pen.dev: G8VpPU "Insights/StrengthRow"
 function StrengthRow({ habit, strength }: { habit: Habit; strength: number }) {
 	const { t } = useT();
 	const text = useText();

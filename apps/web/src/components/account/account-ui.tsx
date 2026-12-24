@@ -62,6 +62,7 @@ const toneClass: Record<NoticeTone, { box: string; icon: string }> = {
 	success: { box: "bg-success-soft", icon: "text-success" },
 };
 
+// pen.dev: Gozls "UI/Notice"
 /**
  * A banner or inline notice: icon, text, optional actions and dismiss.
  * Text is always `ink` on the soft fill (AA in both themes).

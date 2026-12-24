@@ -30,6 +30,7 @@ export const buttonVariants = cva(
 export type ButtonProps = ComponentProps<"button"> &
 	VariantProps<typeof buttonVariants> & { asChild?: boolean };
 
+// pen.dev: Uzoq4 "UI/Button"
 export function Button({ className, variant, size, asChild, type, ...props }: ButtonProps) {
 	const Comp = asChild ? Slot : "button";
 	return (

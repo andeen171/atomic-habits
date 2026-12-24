@@ -24,6 +24,7 @@ export interface MonthBarsProps {
 const H = 96;
 const PAD = { top: 6, right: 2, bottom: 20, left: 2 };
 
+// pen.dev: i51UW "Habit/MonthBars"
 /**
  * The month as bars (Annex H §4): one bar per day, or per week for weekly
  * habits. A bar rises with the reps logged, clipped at the 2× cap; the part

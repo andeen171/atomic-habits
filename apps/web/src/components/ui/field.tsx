@@ -18,6 +18,7 @@ interface FieldProps {
 	children(props: { id: string; "aria-describedby"?: string; "aria-invalid"?: boolean }): ReactNode;
 }
 
+// pen.dev: HlVMh "UI/Input"
 export function Field({ label, hint, error, optional, className, children }: FieldProps) {
 	const id = useId();
 	const hintId = `${id}-hint`;

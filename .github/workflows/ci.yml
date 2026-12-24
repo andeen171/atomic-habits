@@ -42,6 +42,12 @@ jobs:
         working-directory: apps/server
         run: bun test
 
+      - name: Design files (pen.dev, no login needed)
+        run: |
+          bun run pen:lint
+          bun run pen:inventory
+          bun test scripts
+
       - name: Build web
         working-directory: apps/web
         run: |

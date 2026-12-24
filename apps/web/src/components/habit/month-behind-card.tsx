@@ -27,6 +27,7 @@ export interface MonthBehindCardProps {
 	className?: string;
 }
 
+// pen.dev: Ym9nw "Habit/MonthBehind"
 /**
  * The Today promo in the last days of a month that can still be won (spec
  * §5.1, D35): "Read 10 pages: 64 pages to go in October", the pace that wins

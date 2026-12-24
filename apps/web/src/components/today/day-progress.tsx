@@ -10,6 +10,7 @@ interface DayProgressProps {
 	className?: string;
 }
 
+// pen.dev: Ye1Jq "Today/DayProgress"
 /** Overall ring for the day with "2 of 5 done". */
 export function DayProgress({ score, size = 60, className }: DayProgressProps) {
 	const { t } = useT();
