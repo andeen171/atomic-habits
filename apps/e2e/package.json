@@ -1,0 +1,21 @@
+{
+	"name": "e2e",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"e2e": "playwright test",
+		"e2e:native": "playwright test --config playwright.native.config.ts",
+		"e2e:ui": "playwright test --ui",
+		"capture": "playwright test --config playwright.capture.config.ts",
+		"install:browsers": "playwright install chromium",
+		"check-types": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@atomic/core": "workspace:*",
+		"@playwright/test": "1.61.1",
+		"@types/node": "^22.19.5",
+		"sharp": "^0.32.6",
+		"typescript": "~5.9.3"
+	}
+}

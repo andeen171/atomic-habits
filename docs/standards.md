@@ -22,6 +22,8 @@ both themes and both languages checked.
 ## Testing
 - `cd packages/core && bun test` — habit science, store, sync engine, HTTP client.
 - `cd apps/server && bun test` — auth, sync API, end-to-end through the core client.
+- `cd apps/e2e && bun e2e` — the main flows in a browser, and sync between two of them. See its
+  [README](../apps/e2e/README.md).
 - UI changes: build and drive the app with Playwright (Chromium is preinstalled in cloud
   sessions), screenshot light/dark, desktop/mobile, en/pt-BR.
 
