@@ -122,6 +122,7 @@ function amount(habit: Habit, value: number, t: ReturnType<typeof useT>["t"]): s
 
 // ── Shared pieces ──
 
+// pen.dev: O9KSt "Journal/RequiredTag"
 function RequiredTag({ id }: { id: string }) {
 	const { t } = useT();
 	return (
@@ -472,6 +473,7 @@ function CueTypeBlock({ ctx }: { ctx: JournalBlockContext }) {
 
 // ── The plan (recovery) ──
 
+// pen.dev: Y5XHVR "Entry comeback plan desktop"
 /** "Your plan": the live intention sentence (build) or the hide/friction lines (break), and "Make this the habit's plan". */
 function PlanBlock({ ctx }: { ctx: JournalBlockContext }) {
 	const { t } = useT();
@@ -554,6 +556,7 @@ function PlanBlock({ ctx }: { ctx: JournalBlockContext }) {
 
 // ── Goldilocks (check-in) ──
 
+// pen.dev: Q5Qab "Entry check-in desktop"
 function GoldilocksBlock({ ctx }: { ctx: JournalBlockContext }) {
 	const { t } = useT();
 	const text = useText();
@@ -791,6 +794,8 @@ async function shareText(title: string, text: string): Promise<"shared" | "copie
 	}
 }
 
+// pen.dev: c5aPE "Entry contract desktop"
+// pen.dev: e2x0U "Entry contract mobile"
 function ContractBlock({ ctx }: { ctx: JournalBlockContext }) {
 	const { t } = useT();
 	const actions = useActions();
@@ -999,6 +1004,8 @@ const STATUS_STYLE = {
 	broken: "bg-danger-soft text-danger",
 } as const;
 
+// pen.dev: n7BM3 "Entry signed contract desktop"
+// pen.dev: xSYXg "Entry signed contract mobile"
 export function ContractStatusBadge({
 	status,
 	until,
@@ -1034,6 +1041,8 @@ export function ContractStatusBadge({
 
 const SCOPES: readonly ReviewScope[] = ["week", "month", "year"];
 
+// pen.dev: KBjse "Entry review desktop"
+// pen.dev: U9a763 "Entry review mobile"
 function SnapshotBlock({ ctx }: { ctx: JournalBlockContext }) {
 	const { t } = useT();
 	const text = useText();
@@ -1190,6 +1199,7 @@ function SnapshotBlock({ ctx }: { ctx: JournalBlockContext }) {
 	);
 }
 
+// pen.dev: V0iGX "Journal/IdentityBar"
 function IdentityBar({ color, ratio }: { color: Habit["color"]; ratio: number }) {
 	const style = useHabitStyle(color);
 	return (

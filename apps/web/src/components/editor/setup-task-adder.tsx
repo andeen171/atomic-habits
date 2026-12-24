@@ -19,6 +19,7 @@ export interface SetupTaskAdderProps {
 	update: DraftUpdate;
 }
 
+// pen.dev: sLpH5 "Editor/SetupTaskAdder"
 /**
  * "+ Add setup task" at the bottom of a law step (Annex T §4.4, as amended
  * by D15: every law, both kinds). Each row is a free-form draft

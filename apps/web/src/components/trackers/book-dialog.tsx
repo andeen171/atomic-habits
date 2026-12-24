@@ -33,6 +33,7 @@ export interface BookDialogProps {
 	onSaved?(id: string): void;
 }
 
+// pen.dev: tE0di "New book desktop"
 /**
  * A book on the reading shelf (Annex K §1.8.2, §4.1): title, author, pages,
  * status, starting page and rating, and a cover photo where this build has

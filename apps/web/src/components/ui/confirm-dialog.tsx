@@ -20,6 +20,8 @@ interface ConfirmDialogProps {
 	onConfirm(): void;
 }
 
+// pen.dev: YnBwY "Delete habit desktop"
+// pen.dev: M1C3I "Delete habit mobile"
 export function ConfirmDialog({
 	open,
 	onOpenChange,

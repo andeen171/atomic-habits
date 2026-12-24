@@ -203,6 +203,8 @@ interface ComposerFieldsProps extends Omit<ComposerFormProps, "state"> {
 	entry: TrackerEntry | undefined;
 }
 
+// pen.dev: ZL9pw "Log expense desktop"
+// pen.dev: T9Q7v1 "Log expense mobile"
 function ComposerFields({
 	habit,
 	type,

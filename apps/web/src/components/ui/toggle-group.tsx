@@ -39,6 +39,7 @@ interface MultipleProps<T extends string | number> extends ToggleGroupBaseProps<
 
 export type ToggleGroupProps<T extends string | number> = SingleProps<T> | MultipleProps<T>;
 
+// pen.dev: VXtPa "UI/Toggle"
 /**
  * A row of toggle buttons (`aria-pressed`) inside a labelled fieldset: weekday
  * pickers, filter chips, kind choices. Every button is in the tab order, so

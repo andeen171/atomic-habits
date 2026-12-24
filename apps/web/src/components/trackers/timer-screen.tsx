@@ -46,6 +46,8 @@ const LENGTHS = [1, 2, 5, 10, 15, 20, 30, 45, 60];
 const BREATH_IN_MS = 4000;
 const BREATH_MS = 10_000;
 
+// pen.dev: oocxn "Timer desktop"
+// pen.dev: A9Hn85 "Timer mobile"
 /**
  * The full-screen session timer (Annex K §4.2): a countdown or stopwatch
  * ring in the habit colour with mm:ss in the display serif, topic chips, a
@@ -130,6 +132,8 @@ function useWakeLock(active: boolean) {
 	}, [active]);
 }
 
+// pen.dev: e6i5j4 "Timer running desktop"
+// pen.dev: b7010d "Timer running mobile"
 function TimerBody({
 	habit,
 	config,

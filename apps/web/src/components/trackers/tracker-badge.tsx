@@ -8,6 +8,7 @@ export interface TrackerBadgeProps {
 	className?: string;
 }
 
+// pen.dev: KOf0B "Editor/TrackerBadge"
 /**
  * "Logged in the app" (`tracker.badge`) with the tracker's emoji, on
  * template cards in the editor and onboarding (spec §5.4). Renders nothing

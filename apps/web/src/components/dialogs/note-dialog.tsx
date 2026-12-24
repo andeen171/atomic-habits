@@ -7,6 +7,7 @@ import { Button } from "../ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader } from "../ui/dialog";
 import { Textarea } from "../ui/field";
 
+// pen.dev: wwi4Y "Day note desktop"
 /** Add or edit the note on a habit's day. */
 export function NoteDialog() {
 	const state = useUI((s) => s.noteDialog);

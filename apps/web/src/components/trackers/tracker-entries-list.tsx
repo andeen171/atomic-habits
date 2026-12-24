@@ -156,6 +156,7 @@ function DayGroups({
 	);
 }
 
+// pen.dev: uq29f "Tracker/EntryRow"
 /** One entry: time, what was logged, and Edit / Delete. Shared with the day popover. */
 export function EntryRow({
 	habit,

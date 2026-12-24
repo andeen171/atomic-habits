@@ -26,6 +26,8 @@ import { useTrackerUI } from "./tracker-ui";
 
 const stop = (event: SyntheticEvent) => event.stopPropagation();
 
+// pen.dev: bRSdw "Tracker settings desktop"
+// pen.dev: D9sGH6 "Tracker settings mobile"
 /**
  * "Tracker settings" from the habit page (Annex K §4.1): the tracker's
  * settings, or picking one to attach ("Try it" on the suggestion card,

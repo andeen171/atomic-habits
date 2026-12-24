@@ -225,6 +225,7 @@ function StatGrid({ items }: { items: readonly StatItem[] }) {
 
 // ── Breakdown ─────────────────────────────────────────────────────────────
 
+// pen.dev: CVhYd "Tracker/BreakdownRow"
 function BreakdownBlock({ block }: { block: Extract<SummaryBlock, { kind: "breakdown" }> }) {
 	const { t } = useT();
 	const top = Math.max(...block.items.map((item) => item.share), 0.0001);
@@ -330,6 +331,7 @@ function ProgressBlock({
 
 // ── Lists, notes, plan ────────────────────────────────────────────────────
 
+// pen.dev: bSGPU "Tracker/ListRow"
 function ListBlock({
 	habit,
 	block,

@@ -33,6 +33,10 @@ export interface TrackerPanelProps {
 	habit: Habit;
 }
 
+// pen.dev: w2yEFw "Reading log desktop"
+// pen.dev: O9iqxJ "Reading log mobile"
+// pen.dev: xUjaj "Expense log desktop"
+// pen.dev: p1kGw "Expense log mobile"
 /**
  * Right under the habit page hero (spec §5.3 item 2): the tracker
  * suggestion card when the habit has none and one fits, otherwise the

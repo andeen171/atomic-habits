@@ -130,6 +130,7 @@ function Wrapper({
 	);
 }
 
+// pen.dev: jopLE "Tracker/ReadingCard"
 function ReadingCard({
 	book,
 	onOpen,
@@ -181,6 +182,7 @@ function ReadingCard({
 	);
 }
 
+// pen.dev: L5uE0j "Tracker/BookChip"
 function BookChip({
 	book,
 	onOpen,
@@ -197,6 +199,7 @@ function BookChip({
 	);
 }
 
+// pen.dev: TMZP2 "Tracker/FinishedRow"
 function FinishedRow({
 	book,
 	onOpen,

@@ -365,6 +365,8 @@ interface QuickFormProps {
 	onPickTemplate(template: HabitTemplate): void;
 }
 
+// pen.dev: Yw7Mj "Editor break habit desktop"
+// pen.dev: jpAtV "Editor break habit mobile"
 function QuickForm({ draft, update, nameError, habitId, onPickTemplate }: QuickFormProps) {
 	const { t } = useT();
 	const editing = habitId !== undefined;

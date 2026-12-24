@@ -24,6 +24,7 @@ import type { HabitDraft } from "./draft";
 
 export type DraftUpdate = (patch: Partial<HabitDraft>) => void;
 
+// pen.dev: iyN7K "Editor/KindOption"
 export function KindToggle({
 	value,
 	onChange,
@@ -114,6 +115,7 @@ export interface EmojiAuto {
 	onReset(): void;
 }
 
+// pen.dev: HMRb4 "Icon picker desktop"
 export function EmojiPicker({
 	value,
 	color,
@@ -230,6 +232,7 @@ function firstGrapheme(value: string): string {
 	return value.slice(0, 16);
 }
 
+// pen.dev: lPeQW "Editor/ColorSwatch"
 export function ColorPicker({
 	value,
 	onChange,
@@ -265,6 +268,7 @@ export function ColorPicker({
 	);
 }
 
+// pen.dev: DLipm "UI/Stepper"
 export function Stepper({
 	value,
 	min,

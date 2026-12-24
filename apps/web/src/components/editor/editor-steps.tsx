@@ -49,6 +49,8 @@ export interface StepProps {
 	habitId?: string;
 }
 
+// pen.dev: BF968 "Editor 2 what desktop"
+// pen.dev: VeMfc "Editor 2 what mobile"
 export function BasicsFields({
 	draft,
 	update,
@@ -317,6 +319,7 @@ function MoreIdeas({ count, children }: { count: number; children: ReactNode }) 
 	);
 }
 
+// pen.dev: xAF0q "Editor/Template"
 function TemplateButton({
 	template,
 	selected,
@@ -354,6 +357,8 @@ function TemplateButton({
 	);
 }
 
+// pen.dev: UTqRt "Editor 1 identity desktop"
+// pen.dev: hNfAH "Editor 1 identity mobile"
 /**
  * Step 1 (Annex H §1.2): an existing identity, "No identity", or a new one.
  * A suggestion chip sets the new identity's statement, icon and color; the
@@ -512,6 +517,7 @@ function IdentityChip({
 	);
 }
 
+// pen.dev: tA0zZ "Editor/IdentityOption"
 function OptionCard({
 	selected,
 	onClick,
@@ -570,6 +576,8 @@ function OptionCard({
 	);
 }
 
+// pen.dev: e3zsZV "Editor 3 obvious desktop"
+// pen.dev: jfUoO "Editor 3 obvious mobile"
 /** Law 1. Build: when, where, stacking and the environment (D13). Break: the trigger and making it invisible. */
 export function ObviousFields({ draft, update, habitId }: StepProps) {
 	const { t } = useT();
@@ -685,6 +693,8 @@ function trackerGoal(
 	return { hidden: false, label: unit ? `${label} · ${unit}` : label, trackerUnit: true };
 }
 
+// pen.dev: omIgY "Editor 4 easy desktop"
+// pen.dev: qmaHs "Editor 4 easy mobile"
 /** Law 3. Build: the two-minute version, how it is logged and the daily goal. Break: adding friction. */
 export function EasyFields({ draft, update, habitId }: StepProps) {
 	const { t } = useT();
@@ -758,6 +768,8 @@ export function EasyFields({ draft, update, habitId }: StepProps) {
 	);
 }
 
+// pen.dev: YWif7 "Editor 5 satisfying desktop"
+// pen.dev: V8QqCx "Editor 5 satisfying mobile"
 /** Laws 2 and 4. Build: bundling, reward and the reason. Break: unattractive and unsatisfying. */
 export function SatisfyingFields({ draft, update, habitId }: StepProps) {
 	const { t } = useT();

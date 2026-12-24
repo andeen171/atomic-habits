@@ -24,6 +24,7 @@ export interface SetupTaskToggleProps {
 	habitId?: string;
 }
 
+// pen.dev: ypCrk "Editor/SetupTaskToggle"
 /**
  * "Also create a task" under a convertible field (Annex T §4.4): a `Switch`
  * (`setup.toggle`) shown once the field has text; when on, a compact
