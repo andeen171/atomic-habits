@@ -1,5 +1,6 @@
 import { downloadJson } from "@/lib/download";
 import { useT } from "@/lib/messages";
+import { store } from "@/lib/store";
 import { syncController } from "@/lib/sync";
 import { useActions, useLocale, useSyncState, useToday } from "@atomic/core/react";
 import { useNavigate } from "@tanstack/react-router";
@@ -40,8 +41,13 @@ export function DataSection() {
 			return;
 		}
 		const result = actions.importData(json, "merge");
-		if (result.ok) toast.success(t.tp("settings.importSuccess", result.imported));
-		else toast.error(t("settings.importError"));
+		if (!result.ok) {
+			toast.error(t("settings.importError"));
+			return;
+		}
+		// Writes are debounced: say "imported" only once a reload can't lose it.
+		await store.flush();
+		toast.success(t.tp("settings.importSuccess", result.imported));
 	};
 
 	return (

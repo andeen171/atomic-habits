@@ -27,6 +27,7 @@ import { exportBackup, pickBackup } from "@/lib/backup";
 import { haptics } from "@/lib/haptics";
 import { useT } from "@/lib/i18n";
 import { reminderHabits, useNotificationPermission } from "@/lib/reminders";
+import { store } from "@/lib/store";
 import { syncController } from "@/lib/sync";
 import { makeStyles, useTheme } from "@/lib/theme";
 import { showToast } from "@/lib/ui-store";
@@ -95,6 +96,8 @@ export default function SettingsScreen() {
 		if (data === null) return;
 		const result = actions.importData(data, "merge");
 		if (result.ok) {
+			// Writes are debounced: say "imported" only once closing the app can't lose it.
+			await store.flush();
 			haptics.success();
 			showToast(t.tp("settings.importSuccess", result.imported), { tone: "success" });
 		} else {
