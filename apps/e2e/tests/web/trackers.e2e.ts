@@ -21,3 +21,16 @@ test("logs an expense, which completes the habit", async ({ page }) => {
 	await page.getByRole("link", { name: /^Today/ }).click();
 	await expect(page.getByText("1 of 10 done")).toBeVisible();
 });
+
+test("says that logging a habit to break is a slip", async ({ page }) => {
+	await openSample(page);
+	await page.goto("/#/habits/demo-habit-doomscroll");
+	await expect(page.getByText("Logging here counts as a slip.")).toBeVisible();
+	await expect(page.getByText("This habit is done when you log it here.")).toHaveCount(0);
+
+	await page.goto("/#/habits/new?kind=break");
+	await page.getByRole("radio", { name: "Quick" }).click();
+	await expect(page.getByRole("radio", { name: /^Simple check-off/ })).toBeVisible();
+	await expect(page.getByText("Tap only if you slip.")).toBeVisible();
+	await expect(page.getByText("Tap to mark it done.")).toHaveCount(0);
+});

@@ -1062,6 +1062,7 @@ Tracker strings live in new files, `src/i18n/trackers.en.ts` and `trackers.pt-BR
 | tracker.field | How will you log it? | Como você vai registrar? |
 | tracker.fieldHint | A simple check-off, or do the habit right here — log expenses, run a timer, write. | Uma marcação simples, ou faça o hábito aqui mesmo — anote gastos, use um timer, escreva. |
 | tracker.simple / .simpleHint | Simple check-off / Tap to mark it done. | Marcação simples / Toque para marcar como feito. |
+| tracker.simpleHintBreak | Tap only if you slip. | Toque só se tiver uma recaída. |
 | tracker.settings | Tracker settings | Ajustes do registro |
 | tracker.entries / .addEntry / .editEntry | Entries / Add entry / Edit entry | Registros / Adicionar registro / Editar registro |
 | tracker.entrySaved / .entryDeleted | Logged / Entry deleted | Registrado / Registro apagado |
@@ -1069,6 +1070,7 @@ Tracker strings live in new files, `src/i18n/trackers.en.ts` and `trackers.pt-BR
 | tracker.noEntries | Nothing logged in this period. | Nada registrado neste período. |
 | tracker.period.week / .month / .year | Week / Month / Year | Semana / Mês / Ano |
 | tracker.strictHint | This habit is done when you log it here. | Este hábito é concluído quando você registra aqui. |
+| tracker.strictHintBreak | Logging here counts as a slip. Days without one are clean. | Registrar aqui conta como recaída. Dias sem recaída são livres. |
 | tracker.startsToday | Tracking starts today. Your history so far stays as it is. | O registro começa hoje. Seu histórico até aqui continua como está. |
 | tracker.unknown | This habit uses a tracker from a newer version of Atomic. Update the app to log it. | Este hábito usa um registro de uma versão mais nova do Atomic. Atualize o app para registrar. |
 | tracker.switchToSimple | Switch to simple check-off | Mudar para marcação simples |
