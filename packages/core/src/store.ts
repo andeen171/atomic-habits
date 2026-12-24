@@ -2150,7 +2150,7 @@ export function createAtomicStore(options: CreateStoreOptions = {}): AtomicStore
 				dropSettled(settledKeys);
 				// Writes what the disk lacks (it may hold an older copy of ours), and
 				// nothing else, so the other tab gets no echo.
-				return storage.repair({ state: partialize(store.getState()), version: STORE_VERSION });
+				return storage.repair(() => partialize(store.getState()));
 			})
 			.catch((error: unknown) =>
 				console.warn("[atomic] Could not merge another tab's changes", error),
