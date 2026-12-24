@@ -5,3 +5,8 @@ node_modules
 .env
 .env.local
 coverage
+
+# Agent tools: local state only
+graphify-out/
+.claude/worktrees/
+.claude/settings.local.json

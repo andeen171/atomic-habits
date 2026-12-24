@@ -9,6 +9,6 @@
 | Desktop | Tauri 2 wrapping the web build |
 | Mobile | Expo SDK 57 (React Native 0.86, new architecture), Expo Router, Reanimated 4, Gesture Handler, react-native-svg, expo-notifications, expo-sqlite, expo-secure-store, lucide-react-native |
 | Fonts | Geist (UI) and Instrument Serif (display) via Fontsource / @expo-google-fonts |
-| Server | Hono, tRPC 11 (plain HTTP), Better Auth (email + bearer), Drizzle ORM on libSQL / Turso |
+| Server | Hono, tRPC 11 (plain HTTP), Better Auth (email, Google, bearer), Drizzle ORM on libSQL / Turso, Stripe, Resend (email), S3-compatible or disk photo storage, any OpenAI-compatible model |
 | Docs | Astro Starlight |
 | Quality | Biome, `bun test`, GitHub Actions; manual Playwright screenshots for visual QA (not a repo dependency) |

@@ -82,7 +82,7 @@ export const habitsPtBR: Record<keyof typeof habitsEn, string> = {
 	"blueprint.concept.cueTime": "Intenção de implementação · quando",
 	"blueprint.concept.cueLocation": "Intenção de implementação · onde",
 	"blueprint.concept.stackAfter": "Empilhamento de hábitos",
-	"blueprint.concept.environment": "Desenho do ambiente",
+	"blueprint.concept.environment": "Design do ambiente",
 	"blueprint.concept.bundle": "Agrupamento de tentações",
 	"blueprint.concept.why": "Reformule: “eu posso”",
 	"blueprint.concept.twoMinute": "Regra dos dois minutos",

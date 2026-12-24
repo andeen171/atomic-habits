@@ -6,12 +6,15 @@ theme context built from `@atomic/core/theme` — no CSS-in-JS runtime.
 ## Structure
 - `app/(tabs)/` — Today, Habits, Tasks, You, with a custom tab bar and a center create button.
 - `app/habit/[id].tsx`, `app/habit/editor.tsx`, `app/task/[id].tsx` (sheet), `identity`,
-  `insights`, `scorecard`, `settings`, `onboarding`.
+  `insights`, `scorecard`, `journal/`, `account`, `settings`, `onboarding`.
 - `components/` — `habit/` (animated ring, row, actions sheet, calendar), `today/`, `charts/`,
-  `sheet/` (reanimated + gesture-handler bottom sheet rendered through a portal), `ui/`.
+  `editor/`, `tasks/`, `journal/`, `trackers/`, `account/`, `ai/`, `principles/`, `sheet/`
+  (reanimated + gesture-handler bottom sheet rendered through a portal), `ui/`.
 - `lib/` — `store.ts` (expo-sqlite kv-store), `sync.ts` (SecureStore session), `reminders.ts`
   (expo-notifications), `backup.ts` (share sheet / document picker), `theme.tsx`, `haptics.ts`,
   `messages.ts`. `*.web.ts` variants keep the web export working.
+
+Traps and what to check: [AGENTS.md](../../apps/native/AGENTS.md).
 
 ## Commands
 | Command | |

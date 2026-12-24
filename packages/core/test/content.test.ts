@@ -311,7 +311,7 @@ describe("habits catalog (Annex H §7, spec §7)", () => {
 			["cueTime", "Implementation intention · when", "Intenção de implementação · quando"],
 			["cueLocation", "Implementation intention · where", "Intenção de implementação · onde"],
 			["stackAfter", "Habit stacking", "Empilhamento de hábitos"],
-			["environment", "Environment design", "Desenho do ambiente"],
+			["environment", "Environment design", "Design do ambiente"],
 			["bundle", "Temptation bundling", "Agrupamento de tentações"],
 			["twoMinute", "Two-minute rule", "Regra dos dois minutos"],
 			["reward", "Immediate reward", "Recompensa imediata"],
