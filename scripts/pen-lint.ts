@@ -12,7 +12,8 @@
  * (`$atomic:--text`), `ref`, `slot`, each segment of a `descendants` key and theme
  * axes (`"atomic:mode"`).
  * Both: every id, token, theme value and variant that is used exists; top-level
- * names are filled in and unique; nothing sits on top of anything else on a page.
+ * names are filled in and unique; nothing sits on top of anything else on a page; no
+ * `fileToken` (`pen.ts`).
  *
  * bun run pen:lint [dir]                             exits 1 on a violation
  * bun run pen:spot <file.pen> [page]                 where a new screen goes
@@ -269,6 +270,12 @@ export function lintDesign(files: PenFile[]): Violation[] {
 			for (const key of ["variables", "themes"]) {
 				if (key in file.doc) report(key, `a leaf has none: they live in ${LIB_NAME}`);
 			}
+		}
+		if ("fileToken" in file.doc) {
+			report(
+				"fileToken",
+				"pen.dev's share token, and this repo is public: `bun run pen status` drops it",
+			);
 		}
 		const own = idsOf(file.doc);
 		walk(file.doc.children, "children", {

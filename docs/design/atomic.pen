@@ -2239,6 +2239,5 @@
   ],
   "imports": {
     "atomic": "atomic.lib.pen"
-  },
-  "fileToken": "ca5b3e78-370a-4e5b-b4c0-21b18d9c93f6"
+  }
 }

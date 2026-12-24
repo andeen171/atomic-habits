@@ -74,6 +74,9 @@ absolute. The API is in the shell: `read_skill()`, `read_skill({ path: "execute.
 - Never pass `--prompt`: it calls the paid agent. `pen --export` without it does the same.
 - Not signed in, or over the plan's limit: stop the design part, say so in the PR. Never run
   `pen login`, never print a credential.
+- Every save writes a `fileToken`, which pen.dev's share API accepts, and this repo is public:
+  `bun run pen` drops it on exit and `pen:lint` fails if it is there (after a save in the app, run
+  `bun run pen status`).
 - The owner has the file open in the app: don't run the CLI on that copy. Work in your worktree.
 
 ### A new screen

@@ -128,6 +128,10 @@ describe("lintDesign, leaf", () => {
 	});
 });
 
+test("a fileToken fails in either file", () => {
+	expect(lint(libDoc({ fileToken: "x" }), { ...leafDoc(), fileToken: "x" })).toHaveLength(2);
+});
+
 describe("lintDesign, canvas", () => {
 	test("top-level names are filled in and unique", () => {
 		const nameless = box("a", 0, 0, { name: " " });
