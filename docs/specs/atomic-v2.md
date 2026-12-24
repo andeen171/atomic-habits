@@ -2120,7 +2120,7 @@ Amendments to annexes are marked **A**. Numbers 1–48 keep their previous meani
     - Habits, tasks, journal, trackers, sync and export are free forever, within a generous sync quota (free 50 MB, pro 500 MB).
     - Pro sells AI capacity, photo storage and sync headroom.
     - Billing is off when the Stripe variables are absent (`DEFAULT_PLAN=pro`).
-26. **Pricing default** (configurable in Stripe): R$ 9,90/month and R$ 79,90/year (US$ 2.99 / 24.99); no trial; cards only. **Open for the user to confirm.**
+26. **Pricing default** (configurable in Stripe): R$ 9,90/month and R$ 79,90/year (US$ 2.99 / 24.99); no trial; cards, plus Pix Automático when `STRIPE_PIX` is on (TTK-1238). **Open for the user to confirm.**
 27. Native store builds use `EXPO_PUBLIC_BILLING_UI=status` (no purchase UI). Sideloaded and preview APKs use `external`.
 28. Web hosting moves from Vercel Hobby to Cloudflare Pages before Stripe goes live in production.
 29. Google sign-in uses the ID-token flow only; no Google on desktop in v2.0. Linking to an unverified password account removes that password first (§4.5).

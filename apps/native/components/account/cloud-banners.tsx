@@ -49,7 +49,7 @@ const MAX_VISIBLE = 2;
  * (spec §5.9, §6; Annex C §1.3–1.4), most urgent first:
  * - `persistError`: this device couldn't save (blocking, "Export backup");
  * - session ended (password reset, revoked device): "Sign in again";
- * - payment grace: "Update card" (billing portal; status only in store builds);
+ * - payment grace: "Update payment" (billing portal; status only in store builds);
  * - sync storage full: "See plan";
  * - partial data: restoring from the account, or export what's here;
  * - retrying after failed rounds that lasted (backoff): "Try now";
@@ -400,7 +400,7 @@ function ExportButton() {
 	);
 }
 
-/** "Update card": the Stripe customer portal (payment grace; `external` builds only). */
+/** "Update payment": the Stripe customer portal (payment grace; `external` builds only). */
 function PortalButton() {
 	const t = useT();
 	const [opening, setOpening] = useState(false);
