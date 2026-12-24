@@ -64,7 +64,7 @@ Rules worth knowing:
 - With email on, AI is only for confirmed addresses (`AI_REQUIRE_VERIFIED_EMAIL`, Google-verified
   addresses count).
 - The complete list, with defaults and every rule, is in
-  [`apps/server/README.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/apps/server/README.md#configuration).
+  [`apps/server/README.md`](https://github.com/andeen171/atomic-habits/blob/master/apps/server/README.md#configuration).
 
 ## The zero-cost recipe (Atomic Cloud)
 
@@ -116,7 +116,7 @@ Litestream keys (which can overwrite the backups) never reach the API process.
 7. **Run the restore drill once** (`restore.sh`) and record it, then every three months.
 
 The full runbook, with commands, troubleshooting and upgrade steps, is
-[`deploy/README.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/deploy/README.md).
+[`deploy/README.md`](https://github.com/andeen171/atomic-habits/blob/master/deploy/README.md).
 
 ### Other setups
 

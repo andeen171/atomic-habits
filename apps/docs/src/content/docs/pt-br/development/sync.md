@@ -73,7 +73,7 @@ recebe um `ServerInfo`:
 O tRPC roda em HTTP simples (sem batching, sem transformer), então o cliente em
 `packages/core/src/remote.ts` é um pequeno wrapper de `fetch`, sem dependência de tRPC. A
 superfície completa do servidor (conta, cobrança, IA) está no
-[`apps/server/README.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/apps/server/README.md#api).
+[`apps/server/README.md`](https://github.com/andeen171/atomic-habits/blob/master/apps/server/README.md#api).
 
 ## Push (envio)
 

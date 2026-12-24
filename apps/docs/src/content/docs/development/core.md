@@ -7,7 +7,7 @@ sidebar:
 
 `@atomic/core` is plain TypeScript with no UI. Everything that must behave the same on the web,
 the desktop and the phone lives here, and it is covered by `bun test` in `packages/core`. The
-normative design is [`docs/specs/atomic-v2.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/docs/specs/atomic-v2.md)
+normative design is [`docs/specs/atomic-v2.md`](https://github.com/andeen171/atomic-habits/blob/master/docs/specs/atomic-v2.md)
 (§2 data model, §3 modules); this page is the map.
 
 ## Entry points

@@ -66,7 +66,7 @@ Regras que vale conhecer:
 - Com e-mail ligado, a IA é só para endereços confirmados (`AI_REQUIRE_VERIFIED_EMAIL`; endereços
   verificados pelo Google contam).
 - A lista completa, com padrões e todas as regras, está no
-  [`apps/server/README.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/apps/server/README.md#configuration).
+  [`apps/server/README.md`](https://github.com/andeen171/atomic-habits/blob/master/apps/server/README.md#configuration).
 
 ## A receita de custo zero (Atomic Cloud)
 
@@ -121,7 +121,7 @@ as chaves do Litestream (que podem sobrescrever os backups) nunca chegam ao proc
    três meses.
 
 O runbook completo, com comandos, solução de problemas e passos de atualização, está no
-[`deploy/README.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/deploy/README.md)
+[`deploy/README.md`](https://github.com/andeen171/atomic-habits/blob/master/deploy/README.md)
 (em inglês).
 
 ### Outras montagens

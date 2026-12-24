@@ -8,18 +8,18 @@ sidebar:
 
 Atomic v2 delivers twelve product requests on the web, the desktop (Tauri) and Android, plus a
 production server ("Atomic Cloud"). It builds on the rewrite merged in
-[#2](https://github.com/andeen171/atomic-habits/pull/2). Everything since that merge is on the
-branch `claude/wizardly-davinci-dcrnwc`:
+[#2](https://github.com/andeen171/atomic-habits/pull/2). The v2 work was
+merged into `master` in [#3](https://github.com/andeen171/atomic-habits/pull/3):
 
 ```bash
-git diff --stat 7055f82..HEAD          # 7055f82 = the merge of #2
+git diff --stat 7055f82..7a33f8f       # the merge of #2 .. the merge of #3
 ```
 
-It is large (about 640 files), but the size is uneven: half of it is tests and two parallel UIs.
+It is large (about 680 files), but the size is uneven: half of it is tests and two parallel UIs.
 The parts that need careful review are the data layer (persistence, sync) and the server's
 security and privacy code, and both are small next to the rest.
 
-**The design is written down.** [`docs/specs/atomic-v2.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/docs/specs/atomic-v2.md)
+**The design is written down.** [`docs/specs/atomic-v2.md`](https://github.com/andeen171/atomic-habits/blob/master/docs/specs/atomic-v2.md)
 is normative, with one annex per area (`annex-h` habits, `annex-t` tasks, `annex-j` journal,
 `annex-k` trackers, `annex-c` cloud). Its last section, *Implementation notes*, lists every
 deliberate departure the builders made; read it before flagging a mismatch.

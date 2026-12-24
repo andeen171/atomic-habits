@@ -1,6 +1,6 @@
 # Atomic v2: integrated implementation specification
 
-**Status:** design only. Base branch `claude/wizardly-davinci-dcrnwc`. This is revision 2. It folds in the completeness and engineering reviews; rejected points are listed in the last section.
+**Status:** design only. Base branch `master`. This is revision 2. It folds in the completeness and engineering reviews; rejected points are listed in the last section.
 
 **Inputs:** five area designs, called *annexes* here:
 
@@ -1326,7 +1326,7 @@ The overflow menu adds `<TrackerOverflowItems habit/>` [T4] ("Tracker settings",
 | `cueTime` | Implementation intention · when / Intenção de implementação · quando | — |
 | `cueLocation` | Implementation intention · where / Intenção de implementação · onde | (trigger) Pointing-and-calling / Aponte e nomeie |
 | `stackAfter` | Habit stacking / Empilhamento de hábitos | — |
-| `environment` | Environment design / Desenho do ambiente | Reduce exposure / Reduza a exposição |
+| `environment` | Environment design / Design do ambiente | Reduce exposure / Reduza a exposição |
 | `bundle` | Temptation bundling / Agrupamento de tentações | Reframe the benefits / Reformule os benefícios |
 | `why` | Reframe: "I get to" / Reformule: "eu posso" | — |
 | `twoMinute` | Two-minute rule / Regra dos dois minutos | Increase friction / Aumente o atrito |
@@ -2081,7 +2081,7 @@ Amendments to annexes are marked **A**. Numbers 1–48 keep their previous meani
 13. The build-habit `environment` field moves to the Law 1 step (Annexes H and T agree).
 14. **Blueprint (A):**
     - Slot title = user value.
-    - Slot subtitle = the book concept (§5.3 table, e.g. "Intenção de implementação · quando", "Empilhamento de hábitos", "Desenho do ambiente"); an empty slot uses the concept as its title.
+    - Slot subtitle = the book concept (§5.3 table, e.g. "Intenção de implementação · quando", "Empilhamento de hábitos", "Design do ambiente"); an empty slot uses the concept as its title.
     - Column header = `law.N.name · law.N.stage`, or `law.N.inverse · law.N.stage` for break habits ("Torne-o óbvio · Deixa").
     - On phones and native the law header stays visible as a sticky section header.
     - Break slots use distinct concepts (Aponte e nomeie, Reduza a exposição, Reformule os benefícios, Aumente o atrito, Contrato de hábito), so they never repeat the column header.

@@ -142,7 +142,7 @@ Pontos de entrada do pacote: `@atomic/core`, `@atomic/core/react`, `@atomic/core
 - `test/`: um servidor por suíte, com dublês locais de cada provedor.
 
 A referência completa (cada variável, endpoint e regra) está no
-[`apps/server/README.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/apps/server/README.md).
+[`apps/server/README.md`](https://github.com/andeen171/atomic-habits/blob/master/apps/server/README.md).
 
 ## `deploy/`
 

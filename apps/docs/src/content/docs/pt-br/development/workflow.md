@@ -141,7 +141,7 @@ vendido, como as regras das lojas exigem). O id e o dono do projeto Expo estão 
 | --- | --- | --- |
 | App web (`apps/web`, estático) | Vercel `atomic-habits-web` → https://atomic-habits-web.vercel.app | Vai para o Cloudflare Pages antes de o Stripe entrar em produção (o plano Hobby da Vercel proíbe uso comercial) |
 | Docs (`apps/docs`, Astro) | Vercel `atomic-habits-docs` → https://atomic-habits-docs.vercel.app | |
-| Atomic Cloud (`apps/server`) | Docker Compose numa VM, conforme o [`deploy/README.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/deploy/README.md) | Veja [Hospedar o servidor](/pt-br/guides/self-hosting/) |
+| Atomic Cloud (`apps/server`) | Docker Compose numa VM, conforme o [`deploy/README.md`](https://github.com/andeen171/atomic-habits/blob/master/deploy/README.md) | Veja [Hospedar o servidor](/pt-br/guides/self-hosting/) |
 
 - Todo branch enviado ganha deploys de prévia na Vercel. O merge no `master` atualiza a produção.
 - A Vercel pula um projeto quando o commit não mexe nele, e esses deploys aparecem como
