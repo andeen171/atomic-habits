@@ -26,6 +26,7 @@ bun install          # installs every workspace (hoisted, see bunfig.toml)
 | `cd apps/docs && bun dev` | This documentation site |
 | `bun run lint` / `bun check` | Biome lint + format check / apply fixes to the **whole repo** |
 | `bunx biome check --write <paths>` | Apply fixes to the files you changed only |
+| `bun run ui:lint` | Color and text literals, system controls and oversized files in the web and native UI. `--update` drops fixed entries from the baseline |
 | `bun check-types` | `tsc --noEmit` in core, web, native and server |
 | `bun run test` | Core and server test suites |
 | `bun run build` | Build every app |
@@ -37,11 +38,11 @@ columns, Biome's recommended rules (`biome.json`); conventions are in `docs/stan
 ## Before you push
 
 ```bash
-bun run lint && bun check-types && bun run test
+bun run lint && bun run ui:lint && bun check-types && bun run test
 ```
 
-That is exactly what CI runs first, so a green local run means a green CI run (unless a build
-breaks). For a change in the apps, also build the web app and export the native bundle:
+CI runs the same checks, plus the tests of the repo scripts (`bun test scripts`), the design files
+and the web builds. For a change in the apps, also build the web app and export the native bundle:
 
 ```bash
 cd apps/web && bunx vite build --outDir /tmp/web-check
@@ -87,14 +88,21 @@ area's `src/i18n/v2/<area>.*.ts` file. Device preferences use keys prefixed `ato
 ## CI pipelines
 
 All workflows run on pushes to `master`, `main` and `claude/**`. `ci.yml` also runs on pull
-requests.
+requests, where it skips the jobs the changed files cannot affect.
 
 | Workflow | Runs when | Does |
 | --- | --- | --- |
-| `ci.yml` (CI) | Every push and PR | Biome, `tsc` for core, server, web and native, core and server tests, web build and artifact build. Uploads `atomic-web` |
+| `ci.yml` (CI) | Every push and PR | Always: Biome, `ui:lint`, the design files and the script tests. By what changed: `tsc` and tests for core and server, `tsc` and builds for web (uploads `atomic-web`), `tsc` for native, end-to-end tests |
 | `android.yml` (Android APK) | `apps/native`, `packages/core` or `bun.lock` changed | Core checks → `expo prebuild` → Gradle `assembleRelease` + `assembleDebug` (arm64 and x86_64) → rolling `android-preview` pre-release |
 | `android-release.yml` (Android release) | By hand only (`workflow_dispatch`) | Requires the upload key secrets and `ATOMIC_SERVER_URL` → `expo prebuild` → Gradle `bundleRelease` (all ABIs, billing UI `status`) → checks the signature → `.aab` artifact for the Play Console ([`docs/play-store`](https://github.com/andeen171/atomic-habits/tree/master/docs/play-store)) |
 | `desktop.yml` (Desktop) | `apps/web`, `packages/core` or `bun.lock` changed | Tauri builds on Ubuntu, Windows and macOS → rolling `desktop-preview` pre-release |
+
+The jobs of `ci.yml` run in parallel. `scripts/ci.ts` decides which ones a pull request needs: a
+docs change runs only the checks that always run, a change in `apps/native` adds the native and
+end-to-end jobs, and `packages/core`, `bun.lock`, the root config or a path it does not know run
+everything. The last job, **Lint, typecheck, test, build**, is the one check that `master`
+requires: it passes only when every job passed or was skipped on purpose. The end-to-end tests
+do not block a merge.
 
 The two preview workflows can also be started by hand from the Actions tab (`workflow_dispatch`).
 They bake the official server URL into the build from the repository variable

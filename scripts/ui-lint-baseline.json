@@ -1,0 +1,272 @@
+{
+	"control": {
+		"apps/native/app/(tabs)/tasks.tsx": {
+			"TextInput": 1
+		},
+		"apps/native/components/journal/journal-filters.tsx": {
+			"TextInput": 1
+		},
+		"apps/native/components/today/today-tasks.tsx": {
+			"TextInput": 1
+		},
+		"apps/native/components/trackers/fields.tsx": {
+			"TextInput": 1
+		},
+		"apps/native/components/trackers/write-screen.tsx": {
+			"TextInput": 1
+		},
+		"apps/web/src/components/editor/editor-fields.tsx": {
+			"<input type=\"number\">": 1,
+			"<Input type=\"time\">": 1,
+			"<input type=\"text\">": 1
+		},
+		"apps/web/src/components/habit/blueprint-slot-editor.tsx": {
+			"<input type=\"text\">": 1
+		},
+		"apps/web/src/components/habit/habit-card.tsx": {
+			"<span title>": 1
+		},
+		"apps/web/src/components/habit/month-goal-card.tsx": {
+			"<li title>": 2
+		},
+		"apps/web/src/components/journal/entry-card.tsx": {
+			"<span title>": 2
+		},
+		"apps/web/src/components/tasks/repeat-field.tsx": {
+			"<input type=\"text\">": 1
+		},
+		"apps/web/src/components/today/principle-card.tsx": {
+			"<button title>": 1
+		},
+		"apps/web/src/components/today/today-tasks.tsx": {
+			"<input type=\"text\">": 1
+		},
+		"apps/web/src/components/trackers/field-renderers.tsx": {
+			"<input type=\"text\">": 8,
+			"<input type=\"time\">": 1
+		},
+		"apps/web/src/components/trackers/photo-field.tsx": {
+			"<button title>": 1
+		},
+		"apps/web/src/components/trackers/photo-thumb.tsx": {
+			"<button title>": 1,
+			"<span title>": 1
+		},
+		"apps/web/src/components/trackers/summary-blocks.tsx": {
+			"<dd title>": 1
+		},
+		"apps/web/src/components/trackers/timer-screen.tsx": {
+			"<input type=\"text\">": 1
+		},
+		"apps/web/src/components/trackers/tracker-settings.tsx": {
+			"<input type=\"text\">": 9
+		},
+		"apps/web/src/components/trackers/write-screen.tsx": {
+			"<input type=\"text\">": 1
+		},
+		"apps/web/src/routes/_app/scorecard.tsx": {
+			"<Input type=\"time\">": 1,
+			"<button title>": 1,
+			"<input type=\"text\">": 1
+		}
+	},
+	"large-file": {
+		"apps/native/app/habit/[id].tsx": {
+			"lines": 600
+		},
+		"apps/native/app/habit/editor.tsx": {
+			"lines": 1600
+		},
+		"apps/native/app/insights.tsx": {
+			"lines": 700
+		},
+		"apps/native/app/onboarding.tsx": {
+			"lines": 800
+		},
+		"apps/native/components/account/auth-sheet.tsx": {
+			"lines": 600
+		},
+		"apps/native/components/ai/ai-suggest-sheet.tsx": {
+			"lines": 600
+		},
+		"apps/native/components/charts/compound-chart.tsx": {
+			"lines": 700
+		},
+		"apps/native/components/editor/fields.tsx": {
+			"lines": 1200
+		},
+		"apps/native/components/habit/blueprint-board.tsx": {
+			"lines": 600
+		},
+		"apps/native/components/journal/journal-blocks.tsx": {
+			"lines": 2000
+		},
+		"apps/native/components/journal/journal-editor.tsx": {
+			"lines": 1000
+		},
+		"apps/native/components/journal/journal-filters.tsx": {
+			"lines": 700
+		},
+		"apps/native/components/tasks/repeat-sheet.tsx": {
+			"lines": 600
+		},
+		"apps/native/components/tasks/task-sheet.tsx": {
+			"lines": 600
+		},
+		"apps/native/components/trackers/entry-composer-sheet.tsx": {
+			"lines": 800
+		},
+		"apps/native/components/trackers/fields.tsx": {
+			"lines": 1200
+		},
+		"apps/native/components/trackers/photo-viewer.tsx": {
+			"lines": 1100
+		},
+		"apps/native/components/trackers/summary-blocks.tsx": {
+			"lines": 1100
+		},
+		"apps/native/components/trackers/timer-screen.tsx": {
+			"lines": 800
+		},
+		"apps/native/components/trackers/tracker-settings.tsx": {
+			"lines": 1000
+		},
+		"apps/native/components/trackers/write-screen.tsx": {
+			"lines": 700
+		},
+		"apps/web/src/components/ai/ai-suggest.tsx": {
+			"lines": 600
+		},
+		"apps/web/src/components/editor/editor-fields.tsx": {
+			"lines": 600
+		},
+		"apps/web/src/components/editor/editor-steps.tsx": {
+			"lines": 900
+		},
+		"apps/web/src/components/journal/journal-blocks.tsx": {
+			"lines": 1400
+		},
+		"apps/web/src/components/journal/journal-editor.tsx": {
+			"lines": 800
+		},
+		"apps/web/src/components/tasks/repeat-field.tsx": {
+			"lines": 700
+		},
+		"apps/web/src/components/tasks/task-dialog.tsx": {
+			"lines": 600
+		},
+		"apps/web/src/components/trackers/entry-composer.tsx": {
+			"lines": 600
+		},
+		"apps/web/src/components/trackers/field-renderers.tsx": {
+			"lines": 1000
+		},
+		"apps/web/src/components/trackers/photo-viewer.tsx": {
+			"lines": 600
+		},
+		"apps/web/src/components/trackers/summary-blocks.tsx": {
+			"lines": 700
+		},
+		"apps/web/src/components/trackers/timer-screen.tsx": {
+			"lines": 700
+		},
+		"apps/web/src/components/trackers/tracker-settings.tsx": {
+			"lines": 900
+		},
+		"apps/web/src/components/trackers/write-screen.tsx": {
+			"lines": 600
+		},
+		"apps/web/src/routes/_app/habits/$habitId.tsx": {
+			"lines": 600
+		},
+		"apps/web/src/routes/onboarding.tsx": {
+			"lines": 700
+		}
+	},
+	"color": {
+		"apps/native/components/account/google-button.tsx": {
+			"#EA4335": 1,
+			"#4285F4": 1,
+			"#FBBC05": 1,
+			"#34A853": 1
+		},
+		"apps/native/components/trackers/photo-field.tsx": {
+			"#FFFFFF": 1,
+			"rgba(0,0,0,0.62)": 1
+		},
+		"apps/native/components/trackers/photo-thumb.tsx": {
+			"rgba(255,255,255,0.1)": 1,
+			"rgba(255,255,255,0.75)": 1,
+			"rgba(255,255,255,0.12)": 1,
+			"rgba(255,255,255,0.85)": 1,
+			"rgba(0,0,0,0)": 1,
+			"rgba(0,0,0,0.62)": 1,
+			"#FFFFFF": 1
+		},
+		"apps/native/components/trackers/photo-viewer.tsx": {
+			"#FFFFFF": 7,
+			"rgba(255,255,255,0.72)": 1,
+			"#000000": 7,
+			"rgba(255,255,255,0.12)": 2,
+			"rgba(255,255,255,0.06)": 1,
+			"rgba(0,0,0,0.7)": 1,
+			"rgba(0,0,0,0.65)": 1,
+			"rgba(255,255,255,0.3)": 1
+		},
+		"apps/web/src/components/habit/heatmap.tsx": {
+			"#000": 4
+		},
+		"apps/web/src/components/trackers/photo-field.tsx": {
+			"bg-black/60": 1,
+			"text-white": 1,
+			"bg-black/80": 1
+		},
+		"apps/web/src/components/trackers/photo-thumb.tsx": {
+			"from-black/65": 1,
+			"text-white": 1
+		},
+		"apps/web/src/components/trackers/photo-viewer.tsx": {
+			"bg-black": 1,
+			"text-white": 11,
+			"text-white/85": 3,
+			"bg-white/10": 5,
+			"text-white/90": 2,
+			"text-white/70": 4,
+			"bg-white/20": 1,
+			"outline-white": 2,
+			"bg-white/5": 1,
+			"bg-black/70": 1,
+			"bg-white": 2,
+			"text-black": 1,
+			"text-white/80": 1,
+			"rgba(0,0,0,0.3)": 1,
+			"bg-black/65": 2,
+			"accent-white": 1
+		},
+		"apps/web/src/components/ui/segmented.tsx": {
+			"rgb(27_24_20/0.08)": 1,
+			"rgb(27_24_20/0.06)": 1
+		},
+		"apps/web/src/components/ui/switch.tsx": {
+			"rgb(0_0_0/0.2)": 1
+		},
+		"apps/web/src/lib/celebrate.ts": {
+			"#EE5A2F": 1
+		},
+		"apps/web/src/lib/image.ts": {
+			"#fff": 1
+		},
+		"apps/web/src/styles/index.css": {
+			"rgb(27 24 20 / 0.04)": 2,
+			"rgb(27 24 20 / 0.06)": 1,
+			"rgb(27 24 20 / 0.12)": 1,
+			"rgb(255 255 255 / 0.02)": 1,
+			"rgb(0 0 0 / 0.5)": 1
+		}
+	},
+	"text": {
+		"apps/native/components/trackers/tracker-settings.tsx": {
+			"kg": 1
+		}
+	}
+}

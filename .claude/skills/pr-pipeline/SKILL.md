@@ -14,14 +14,18 @@ Always, from the root:
 ```bash
 bunx biome check --write <files you changed>
 bunx biome ci .
+bun run ui:lint
 bun check-types
 bun run test
 ```
+
+`ui:lint` fails on two things. A **new violation**: fix it. A **fixed one that is still listed**: run `bun run ui:lint --update` and commit `scripts/ui-lint-baseline.json`. The command never adds an entry. When you rename a listed file, rename its key in the baseline by hand. An entry added by hand needs its reason in the PR.
 
 Then what your diff touches. CI does not cover the rows marked ✱.
 
 | You changed | Also run |
 |---|---|
+| `scripts` or `.github/workflows/ci.yml` | `bun test scripts` |
 | `packages/core` or `apps/web` | In `apps/web`: `bunx vite build --outDir /tmp/web-check` and `ARTIFACT_OUT_DIR=/tmp/artifact-check bun run build:artifact` |
 | `packages/core` or `apps/native` ✱ | In `apps/native`: `bunx expo export --platform android --output-dir /tmp/expo-check` |
 | `apps/docs` ✱ | In `apps/docs`: `bun run build` |
@@ -53,7 +57,7 @@ Start from `origin/master`, not from another open PR. If you depend on one, wait
 
 ## 4. CI is red
 
-`gh run view <run> --log-failed` shows the failing step. Reproduce it with the matching command of section 1, fix the cause and push. A PR that shows no CI run usually has a conflict: check `gh pr view <pr> --json mergeable`.
+`Lint, typecheck, test, build` only sums up the other jobs: open the one it names. `gh run view <run> --log-failed` shows the failing step. Reproduce it with the matching command of section 1, fix the cause and push. A PR that shows no CI run usually has a conflict: check `gh pr view <pr> --json mergeable`.
 
 A test that fails only in CI is a finding, not noise. The one known sensitive test is the core hydration budget (50 ms), on a busy machine.
 

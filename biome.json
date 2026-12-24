@@ -38,6 +38,14 @@
 			"correctness": {
 				"useExhaustiveDependencies": "info"
 			},
+			"style": {
+				"noRestrictedGlobals": {
+					"level": "error",
+					"options": {
+						"deniedGlobals": ["alert", "confirm", "prompt"]
+					}
+				}
+			},
 			"nursery": {
 				"useSortedClasses": {
 					"level": "warn",

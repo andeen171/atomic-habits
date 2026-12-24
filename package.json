@@ -19,6 +19,7 @@
 		"db:studio": "turbo -F server db:studio",
 		"db:generate": "turbo -F server db:generate",
 		"db:migrate": "turbo -F server db:migrate",
+		"ui:lint": "bun scripts/ui-lint.ts",
 		"pen": "bun scripts/pen.ts",
 		"pen:lint": "bun scripts/pen-lint.ts",
 		"pen:spot": "bun scripts/pen-lint.ts --spot",
