@@ -29,7 +29,8 @@ To add a test, create `tests/web/<flow>.e2e.ts` and start from `openEmpty` or `o
 `app.ts`. They set the clock to a fixed day (`NOW`), in English and in the São Paulo time zone.
 
 - Find elements by role, label or text. Add a `data-testid` only when there is no other way.
-- Call `reloadSaved` instead of `page.reload()`: the app takes 200 ms to write to the disk.
+- To test a change made right before the page closes, use `reloadRightAfter`: it stops the clock, so
+  the app's regular write (200 ms later) never runs.
 - The suffix is `.e2e.ts`, never `.test.ts`, so `bun test` does not pick the files up.
 - If a test finds a bug, fix the app or open an issue. Do not bend the test.
 

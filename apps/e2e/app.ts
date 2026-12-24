@@ -13,6 +13,17 @@ export async function openApp(page: Page) {
 	await page.goto("/");
 }
 
+/**
+ * Does `change` and reloads before any timer of the app can fire, so nothing that waits
+ * to be saved gets its turn.
+ */
+export async function reloadRightAfter(page: Page, change: () => Promise<void>) {
+	await page.clock.pauseAt(new Date(NOW.getTime() + 60_000));
+	await change();
+	await page.reload();
+	await page.clock.resume();
+}
+
 /** The app with nothing created: the onboarding skipped. */
 export async function openEmpty(page: Page) {
 	await openApp(page);
@@ -25,28 +36,4 @@ export async function openSample(page: Page) {
 	await openApp(page);
 	await page.getByRole("button", { name: "Explore with sample data" }).click();
 	await expect(page.getByRole("heading", { name: "Today", level: 1 })).toBeVisible();
-}
-
-/**
- * Reloads the page once `text` is on disk. The store waits 200 ms before it writes
- * to IndexedDB, and a reload inside that window loses the change.
- */
-export async function reloadSaved(page: Page, text: string) {
-	const stored = () =>
-		page.evaluate(
-			() =>
-				new Promise<string>((resolve, reject) => {
-					const opening = indexedDB.open("atomic-habits");
-					opening.onerror = () => reject(opening.error);
-					opening.onsuccess = () => {
-						const kv = opening.result.transaction("kv").objectStore("kv").getAll();
-						kv.onsuccess = () => {
-							opening.result.close();
-							resolve(kv.result.join("\n"));
-						};
-					};
-				}),
-		);
-	await expect.poll(stored).toContain(text);
-	await page.reload();
 }

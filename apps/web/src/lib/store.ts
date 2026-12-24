@@ -13,11 +13,14 @@ import { isArtifactBuild } from "./runtime";
  * - the v1 localStorage key is migrated once, and merged again if a stale
  *   v1 tab writes it later;
  * - tabs merge each other's writes over `BroadcastChannel("atomic-habits")`;
+ * - `flush()` also copies what is not on disk yet to localStorage, because a
+ *   closing page never finishes an IndexedDB write;
  * - a failed write sets `persistError` (blocking banner, `CloudBanners`).
  */
 export const store: AtomicStore = createAtomicStore({
 	storage: createIndexedDbStorage({ db: "atomic-habits", store: "kv" }),
 	crossTab: true,
+	unsaved: () => localStorage,
 });
 
 /** Runs `fn` once the persisted state has been loaded. */
@@ -64,7 +67,9 @@ const flush = () => {
 	void store.flush();
 };
 
-document.addEventListener("visibilitychange", () => {
+// On `window`, where it bubbles to: after the editors' own listeners on `document`
+// saved what was being typed. A page that closes fires it after `pagehide`.
+window.addEventListener("visibilitychange", () => {
 	if (document.visibilityState === "hidden") flush();
 });
 window.addEventListener("pagehide", flush);

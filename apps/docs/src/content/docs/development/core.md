@@ -138,6 +138,9 @@ zustand's `persist` writes through `createSplitStorage(kv, "atomic-habits")`
   re-pull. Nothing is lost.
 - **Cross-tab (web).** After a write, a tab posts the keys on `BroadcastChannel("atomic-habits")`;
   other tabs re-read them and merge per record.
+- **Closing the page (web).** A browser doesn't wait for IndexedDB when a page closes, so `flush()`
+  first copies what the disk lacks to `localStorage` (`atomic-habits:unsaved:<uuid>`, one key per
+  tab). The copy goes away when the write lands; otherwise the next session merges it per record.
 - **Failures.** A failed write sets `persistError`, and both apps show a blocking banner with
   "Export a backup". The web storage meter warns at 80% of the browser quota.
 
