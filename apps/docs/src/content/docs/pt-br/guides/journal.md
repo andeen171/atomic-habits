@@ -30,7 +30,7 @@ as mostra na mesma linha do tempo, para você ter um lugar só para reler tudo.
 
 | Tipo | Ideia do livro | O que você escreve | O que ele faz por você |
 | --- | --- | --- | --- |
-| **Evidência** | Cada ação é um voto no tipo de pessoa que você quer se tornar (cap. 2) | A prova de uma identidade: algo que você fez hoje | Conta como evidência no cartão da identidade (evidências aparecem à parte; nunca somam votos de hábito) |
+| **Evidência** | Cada ação é um voto no tipo de pessoa que você quer se tornar (cap. 2) | A prova de uma identidade: algo que você fez hoje | Conta como entrada no cartão da identidade, como qualquer entrada ligada a ela (entradas aparecem à parte; nunca somam votos de hábito) |
 | **Perceber um hábito** | O Scorecard de hábitos, apontar e nomear (cap. 4) | Um comportamento, se ajuda ou atrapalha, o que você diria em voz alta | "Adicionar ao meu Scorecard de hábitos"; se for negativo, "Abandonar este hábito" abre o editor |
 | **Plano de retomada** | Nunca falhe duas vezes (cap. 16); intenções de implementação e empilhamento de hábitos (cap. 5) | O que atrapalhou, depois quando, onde e depois do quê você vai fazer da próxima vez, e a versão de dois minutos | "Usar como plano do hábito" atualiza a deixa e o empilhamento do hábito, com Desfazer |
 | **Plano de retomada** (hábito a abandonar, depois de uma recaída) | Torne-o invisível e difícil (cap. 7 e 14) | O que provocou, qual das cinco deixas, como esconder a deixa, que atrito acrescentar | Atualiza os campos de ambiente e de atrito do hábito |

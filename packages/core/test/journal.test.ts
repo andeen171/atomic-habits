@@ -879,7 +879,7 @@ describe("lookups and stats (Annex J §3.1)", () => {
 		expect(latestIntegrity([])).toBeUndefined();
 	});
 
-	test("identityJournalStats counts evidence and entries, and keeps the newest", () => {
+	test("identityJournalStats counts entries of every kind, the newest one included", () => {
 		const a = entry({
 			kind: "evidence",
 			identityId: "i1",
@@ -893,12 +893,12 @@ describe("lookups and stats (Annex J §3.1)", () => {
 			answers: { text: "b" },
 		});
 		const c = entry({ kind: "belief", identityId: "i1", date: "2026-10-05" });
-		const d = entry({ kind: "evidence", identityId: "i2" });
+		const d = entry({ kind: "contract", identityId: "i2" });
 		const e = entry({ kind: "evidence", identityId: "i1", deletedAt: NOW });
 		const f = entry({ kind: "note" });
 		const stats = identityJournalStats([a, b, c, d, e, f]);
-		expect(stats.get("i1")).toEqual({ evidence: 2, entries: 3, latest: b });
-		expect(stats.get("i2")).toEqual({ evidence: 1, entries: 1, latest: d });
+		expect(stats.get("i1")).toEqual({ entries: 3, latest: b });
+		expect(stats.get("i2")).toEqual({ entries: 1, latest: d });
 		expect([...stats.keys()].sort()).toEqual(["i1", "i2"]);
 	});
 

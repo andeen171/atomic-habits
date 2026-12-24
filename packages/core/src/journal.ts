@@ -839,23 +839,21 @@ export function latestIntegrity(journal: JournalEntries): JournalEntry | undefin
 }
 
 export interface IdentityJournalStats {
-	evidence: number;
 	entries: number;
 	latest: JournalEntry | undefined;
 }
 
-/** Per identity id: evidence count, entry count and the newest entry. Evidence never adds votes. */
+/** Per identity id: how many entries of any kind it has, and the newest. They never add votes. */
 export function identityJournalStats(journal: JournalEntries): Map<string, IdentityJournalStats> {
 	const map = new Map<string, IdentityJournalStats>();
 	for (const e of liveList(journal)) {
 		if (!e.identityId) continue;
 		let stats = map.get(e.identityId);
 		if (!stats) {
-			stats = { evidence: 0, entries: 0, latest: undefined };
+			stats = { entries: 0, latest: undefined };
 			map.set(e.identityId, stats);
 		}
 		stats.entries++;
-		if (e.kind === "evidence") stats.evidence++;
 		if (!stats.latest || newestFirst(e, stats.latest) < 0) stats.latest = e;
 	}
 	return map;

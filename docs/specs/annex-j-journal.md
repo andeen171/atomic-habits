@@ -110,9 +110,9 @@ Example: Meditate, when=07:00, where="on the living room couch" → "I will medi
 
 **Identity screen:**
 - Under the quote: a **"Your values"** card from `latestIntegrity(journal)`, showing `answers.values` clamped to 3 lines, "From your Integrity Report, {date}" and a link to the entry. It is hidden when there is no integrity entry.
-- Each identity card shows: `{votes}` (unchanged) · "{n} pieces of evidence" (`identityJournalStats`), the latest entry preview (1 line), and links "Journal" (`/journal?identity=<id>`) and "+ Evidence".
+- Each identity card shows: `{votes}` (unchanged) · "{n} entries" of any kind (`identityJournalStats`, `journal.results`), the latest entry preview (1 line), and links "Journal" (`/journal?identity=<id>`) and "+ Evidence".
 - On web, "+ Evidence" is an inline one-line input (Enter saves, Esc clears). It creates an `evidence` entry with `answers.text`, `date=today`, and shows the toast "Evidence saved. Proof adds up." with Undo. On native, the "+ Evidence" chip opens the editor.
-- Evidence **does not add votes**. Votes stay reps from habit logs, and evidence is shown as a separate count.
+- Evidence **does not add votes**. Votes stay reps from habit logs, and journal entries are shown as a separate count.
 - New section "Journal" below the identities: the 5 most recent entries, "New entry" and "See all".
 
 **Habit detail:** the "Notes" section is replaced by **"Journal & notes"**:
@@ -393,7 +393,7 @@ export function recoveryFor(journal: readonly JournalEntry[], habitId: string, d
 export function latestIntegrity(journal: readonly JournalEntry[]): JournalEntry | undefined;
 /** For item 11 (dynamic habits): live entries linked to a habit on a day. */
 export function journalEntriesOn(journal: readonly JournalEntry[], q: { habitId: string; date: DayKey }): JournalEntry[];
-export interface IdentityJournalStats { evidence: number; entries: number; latest: JournalEntry | undefined }
+export interface IdentityJournalStats { entries: number; latest: JournalEntry | undefined }
 export function identityJournalStats(journal: readonly JournalEntry[]): Map<string, IdentityJournalStats>;
 
 export type JournalTimelineKind = JournalKind | "dayNote";
@@ -581,7 +581,7 @@ useJournalEditor(o: { entryId?: string; initial?: JournalDraft; debounceMs?: num
 - `components/today/status-cards.tsx`: `AllDoneCard` gets the "Write down the proof" link.
 - `routes/_app/habits/$habitId.tsx`: replace `NotesSection` with `<HabitJournalSection habit />`.
 - `routes/_app/identity.tsx`: `ValuesCard` under the quote, a "Journal" header action, the `IdentityJournalPreview` section.
-- `components/identity/identity-card.tsx`: evidence count, latest preview, `QuickEvidence`, "Journal" link.
+- `components/identity/identity-card.tsx`: entry count, latest preview, `QuickEvidence`, "Journal" link.
 - `routes/_app/settings.tsx` (`PreferencesSection`): `SettingsRow` "Reflection prompts" with a Weekly/Monthly/Off `SegmentedControl` and hint.
 - `components/layout/nav-items.ts`: `NavKey | "journal"`, `NAV.journal = {to: "/journal", icon: NotebookPen}`, inserted after `"identity"` in `SIDEBAR_ITEMS` and `YOU_ITEMS`.
 - `components/dialogs/command-palette.tsx`: `GO_TO` adds `"journal"`; action "New journal entry" (shortcut `J`).
@@ -615,7 +615,7 @@ useJournalEditor(o: { entryId?: string; initial?: JournalDraft; debounceMs?: num
   - `app/habit/[id].tsx`: replace the Notes section with `HabitJournalSection`.
   - `app/identity.tsx`:
     - `ValuesCard` under the quote
-    - per-card evidence count, latest preview and an "+ Evidence" chip that opens the editor
+    - per-card entry count, latest preview and an "+ Evidence" chip that opens the editor
     - a "Journal" section with 3 recent entries plus "See all"
     - "Write evidence" added to the card's action sheet
   - `app/(tabs)/you.tsx`: `ListRow` "Journal" (`NotebookPen`, tone `violet`) after Identity.
@@ -792,7 +792,6 @@ journal.proof.cta                   Write down the proof | Anotar a prova
 journal.checkin.strong.title|body   Still the right size? | {habit} is getting automatic. Habits that are too easy get boring. Check in. || Ainda está na medida? | {habit} está ficando automático. Hábitos fáceis demais ficam chatos. Faça um check-in.
 journal.checkin.struggling.title|body   Is {habit} too hard right now? | Scaling it down is not quitting. Check in and adjust. || {habit} está difícil demais agora? | Reduzir não é desistir. Faça um check-in e ajuste.
 journal.checkin.cta                 Check in | Fazer check-in
-journal.evidence.count.one|other    {count} piece of evidence|{count} pieces of evidence | {count} evidência|{count} evidências
 journal.evidence.quickPlaceholder   What did you do today that proves it? | O que você fez hoje que prova isso?
 journal.evidence.added              Evidence saved. Proof adds up. | Evidência salva. As provas se acumulam.
 journal.evidence.add                Evidence | Evidência
