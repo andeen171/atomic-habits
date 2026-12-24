@@ -9,20 +9,20 @@
 
 | Frame ID | Canvas Name | Route / State | File | Notes |
 |---|---|---|---|---|
-| `HiGu9` | Today desktop | `/`, from 1280px | `routes/_app/index.tsx` | Page Web / Today |
-| `CnvAj` | Today mobile | `/`, below 768px | `routes/_app/index.tsx` | Page Mobile / Today |
-| `YdW0c` | Habits desktop | `/habits`, from 1280px | `routes/_app/habits/index.tsx` | Page Web / Habits |
-| `HgIMw` | Habits mobile | `/habits`, below 768px | `routes/_app/habits/index.tsx` | Page Mobile / Habits |
-| `Op146` | Habit detail desktop | `/habits/$habitId`, from 1280px | `routes/_app/habits/$habitId.tsx` | Page Web / Habits. A counted habit without a tracker |
-| `X7WQy` | Habit detail mobile | `/habits/$habitId`, below 768px | `routes/_app/habits/$habitId.tsx` | Page Mobile / Habits. A counted habit without a tracker |
+| `HiGu9` | Today desktop | `/`, from 1280px | `routes/_app/index.tsx` | Page Web / Today. A past day has a link back in place of the greeting, and no banners. The last week of the month adds Habit/MonthBehind, a habit ready to grow adds Habit/LevelUpBanner, and logging shows UI/Toast |
+| `CnvAj` | Today mobile | `/`, below 768px | `routes/_app/index.tsx` | Page Mobile / Today. A past day has a link back in place of the greeting, and no banners. The last week of the month adds Habit/MonthBehind, a habit ready to grow adds Habit/LevelUpBanner, and logging shows UI/Toast |
+| `YdW0c` | Habits desktop | `/habits`, from 1280px | `routes/_app/habits/index.tsx` | Page Web / Habits. A filter only hides cards |
+| `HgIMw` | Habits mobile | `/habits`, below 768px | `routes/_app/habits/index.tsx` | Page Mobile / Habits. A filter only hides cards |
+| `Op146` | Habit detail desktop | `/habits/$habitId`, from 1280px | `routes/_app/habits/$habitId.tsx` | Page Web / Habits. A counted habit without a tracker. With one, its panel comes first and the hero has a single button to log. A habit to break has I slipped in the hero, the laws inverted in the blueprint, and Habit/CleanMonth |
+| `X7WQy` | Habit detail mobile | `/habits/$habitId`, below 768px | `routes/_app/habits/$habitId.tsx` | Page Mobile / Habits. A counted habit without a tracker. With one, its panel comes first and the hero has a single button to log. A habit to break has I slipped in the hero, the laws inverted in the blueprint, and Habit/CleanMonth |
 | `JEIIK` | Tasks desktop | `/tasks`, from 1280px | `routes/_app/tasks.tsx` | Page Web / Tasks |
 | `Kl39e` | Tasks mobile | `/tasks`, below 768px | `routes/_app/tasks.tsx` | Page Mobile / Tasks |
 | `B0OWXp` | Identity desktop | `/identity`, from 1280px | `routes/_app/identity.tsx` | Page Web / Identity |
 | `CuXZW` | Identity mobile | `/identity`, below 768px | `routes/_app/identity.tsx` | Page Mobile / You |
 | `Upafc` | Journal desktop | `/journal`, from 1280px | `routes/_app/journal/index.tsx` | Page Web / Journal |
 | `NCZSn` | Journal mobile | `/journal`, below 768px | `routes/_app/journal/index.tsx` | Page Mobile / You |
-| `hWX06` | Insights desktop | `/insights`, from 1280px | `routes/_app/insights.tsx` | Page Web / Insights. Last 30 days |
-| `IW12E` | Insights mobile | `/insights`, below 768px | `routes/_app/insights.tsx` | Page Mobile / You. Last 30 days |
+| `hWX06` | Insights desktop | `/insights`, from 1280px | `routes/_app/insights.tsx` | Page Web / Insights. Last 30 days. Year draws the daily completion as an area |
+| `IW12E` | Insights mobile | `/insights`, below 768px | `routes/_app/insights.tsx` | Page Mobile / You. Last 30 days. Year draws the daily completion as an area |
 | `Z8OZxK` | Scorecard desktop | `/scorecard`, from 1280px | `routes/_app/scorecard.tsx` | Page Web / Scorecard |
 | `jnfVR` | Scorecard mobile | `/scorecard`, below 768px | `routes/_app/scorecard.tsx` | Page Mobile / You |
 
@@ -131,27 +131,114 @@ has the same content: a dialog becomes a sheet, a panel takes the width of the p
 | `n7BM3` | Entry signed contract desktop | `/journal/$entryId`, a signed contract | `components/journal/journal-blocks.tsx` | |
 | `xSYXg` | Entry signed contract mobile | `/journal/$entryId`, a signed contract | `components/journal/journal-blocks.tsx` | |
 
-### Not drawn yet
-
-`apps/e2e/screens/` has their captures. Page: `Web / <context>`, and `Mobile / <tab>` for the phone.
+### You, settings and account
 
 | Frame ID | Canvas Name | Route / State | File | Notes |
 |---|---|---|---|---|
-| — | — | `/you` | `routes/_app/you.tsx` | Phones only |
-| — | — | `/settings` | `routes/_app/settings.tsx` | |
-| — | — | `/account` | `routes/_app/account.tsx` | |
-| — | — | `/onboarding` | `routes/onboarding.tsx` | |
-| — | — | Task editor: new, edit, series, repeat | `components/tasks/task-dialog.tsx` | |
-| — | — | Identity dialog | `components/identity/identity-dialog.tsx` | |
-| — | — | The four laws, shortcuts | `components/dialogs/four-laws-dialog.tsx` | |
-| — | — | Command palette | `components/dialogs/command-palette.tsx` | |
-| — | — | Date picker | `components/ui/date-picker.tsx` | |
+| `qK5lI` | You mobile | `/you`, phones only | `routes/_app/you.tsx` | Without a name the title is You, and without habits the numbers are gone |
+| `AuzHn` | Settings desktop | `/settings`, signed out | `routes/_app/settings.tsx` | Reset all data asks with the dialog of Delete habit |
+| `JoUi9` | Settings mobile | `/settings`, signed out | `routes/_app/settings.tsx` | |
+| `RwS9s` | Settings account section desktop | `/settings`, signed in | `components/account/account-section.tsx` | The only section that changes |
+| `mPS7W` | Account desktop | `/account`, signed in, a server without plans | `routes/_app/account.tsx` | |
+| `D5JZn` | Account mobile | `/account`, signed in, a server without plans | `routes/_app/account.tsx` | |
+| `g0LrgU` | Account signed out desktop | `/account`, signed out | `routes/_app/account.tsx` | |
+| `XVj1M` | Account signed out mobile | `/account`, signed out | `routes/_app/account.tsx` | |
+
+### Account dialogs
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `EEet9` | Sign in desktop | Sign in | `components/account/auth-dialog.tsx` | A wrong password shows a line with the error above the button |
+| `nLV9D` | Sign in mobile | Sign in | `components/account/auth-dialog.tsx` | |
+| `JkGMX` | Create account desktop | Create account | `components/account/auth-dialog.tsx` | |
+| `ZbvUT` | Create account mobile | Create account | `components/account/auth-dialog.tsx` | |
+| `BBF3U` | Sign in to another server desktop | Sign in, server open | `components/account/auth-dialog.tsx` | The app opens it with the focus on the address |
+| `VtOW9` | Merge data desktop | Sign in, with data on the device | `components/account/merge-dialog.tsx` | |
+| `iNteW` | Merge data mobile | Sign in, with data on the device | `components/account/merge-dialog.tsx` | |
+| `OSWWi` | Change password desktop | `/account`, change password | `components/account/change-password-dialog.tsx` | At rest the button is off until both fields are filled |
+| `hON4V` | Delete account desktop | `/account`, delete account | `components/account/delete-account-dialog.tsx` | |
+| `QgDgf` | Delete account mobile | `/account`, delete account | `components/account/delete-account-dialog.tsx` | |
+| `u75J9s` | AI consent desktop | The first use of AI | `components/ai/ai-consent-dialog.tsx` | The translation switch shows only when the server translates |
+| `GfgMz` | AI consent mobile | The first use of AI | `components/ai/ai-consent-dialog.tsx` | |
+
+### Onboarding screens
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `g9TWr` | Onboarding 1 welcome desktop | `/onboarding`, step 1 | `routes/onboarding.tsx` | |
+| `JFKR7` | Onboarding 1 welcome mobile | `/onboarding`, step 1 | `routes/onboarding.tsx` | |
+| `Sol2d` | Onboarding 2 compound desktop | `/onboarding`, step 2 | `routes/onboarding.tsx` | |
+| `IiKDO` | Onboarding 2 compound mobile | `/onboarding`, step 2 | `routes/onboarding.tsx` | |
+| `LiwnZ` | Onboarding 3 systems desktop | `/onboarding`, step 3 | `routes/onboarding.tsx` | |
+| `L3A0J` | Onboarding 3 systems mobile | `/onboarding`, step 3 | `routes/onboarding.tsx` | |
+| `WCuiH` | Onboarding 4 name desktop | `/onboarding`, step 4 | `routes/onboarding.tsx` | |
+| `M45F2` | Onboarding 4 name mobile | `/onboarding`, step 4 | `routes/onboarding.tsx` | |
+| `HZI4A` | Onboarding 5 identities desktop | `/onboarding`, step 5 | `routes/onboarding.tsx` | Up to three. With three chosen, the others are off |
+| `LdFSX` | Onboarding 5 identities mobile | `/onboarding`, step 5 | `routes/onboarding.tsx` | |
+| `LZ6u4` | Onboarding 6 habits desktop | `/onboarding`, step 6 | `routes/onboarding.tsx` | Up to three |
+| `GiQuJ` | Onboarding 6 habits mobile | `/onboarding`, step 6 | `routes/onboarding.tsx` | |
+| `hHxuK` | Onboarding 7 ready desktop | `/onboarding`, step 7 | `routes/onboarding.tsx` | |
+| `N11lt` | Onboarding 7 ready mobile | `/onboarding`, step 7 | `routes/onboarding.tsx` | |
+
+### Task and identity dialogs
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `kJOQ0` | New task desktop | New task | `components/tasks/task-dialog.tsx` | Editing changes the title, fills the fields, adds Delete and says Save |
+| `NU9Fj` | New task mobile | New task | `components/tasks/task-dialog.tsx` | |
+| `Oiss3` | Task series desktop | Edit, a task that repeats | `components/tasks/task-dialog.tsx` | |
+| `XzTsc` | Task series mobile | Edit, a task that repeats | `components/tasks/task-dialog.tsx` | |
+| `J3n14` | Repeat menu desktop | Repeat, open | `components/tasks/repeat-field.tsx` | The same in the quick add, and on phones |
+| `s3Y55K` | Custom repeat desktop | Repeat, custom | `components/tasks/repeat-field.tsx` | By weeks. By days has no weekdays, and by months has a day of the month in their place |
+| `mXhhp` | Custom repeat mobile | Repeat, custom | `components/tasks/repeat-field.tsx` | |
+| `UBqr9` | Date picker desktop | Pick a date | `components/ui/date-picker.tsx` | The same on phones |
+| `x3lqFv` | Edit identity desktop | `/identity`, edit | `components/identity/identity-dialog.tsx` | Delete asks with the dialog of Delete habit |
+
+### Dialogs of the whole app
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `L23B1z` | Command palette desktop | Ctrl K | `components/dialogs/command-palette.tsx` | Toggle theme has a sun in dark |
+| `hLYUS` | Keyboard shortcuts desktop | `?` | `components/dialogs/shortcuts-dialog.tsx` | The same list is in Settings |
+| `CwMHo` | Four laws desktop | The four laws | `components/dialogs/four-laws-dialog.tsx` | |
+| `jUkYS` | Four laws mobile | The four laws | `components/dialogs/four-laws-dialog.tsx` | |
+| `IKWr0` | Create sheet mobile | The + of the tab bar, phones only | `components/layout/create-sheet.tsx` | |
+
+### Empty states
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `rHeyJ` | Today empty desktop | `/`, no habits | `routes/_app/index.tsx` | Explore with sample data shows only when there is no data at all. Insights, Journal and Identity use the same block with their own copy, on their own page; Identity has no button |
+| `FKURT` | Today empty mobile | `/`, no habits | `routes/_app/index.tsx` | |
+| `nxsuy` | Habits empty desktop | `/habits`, no habits | `routes/_app/habits/index.tsx` | The Archived filter uses the compact block, with the title only |
+| `B7Ls8w` | Tasks empty desktop | `/tasks`, no tasks | `routes/_app/tasks.tsx` | The compact block. Scorecard, and a new journal entry without habits, use it too |
+| `A6vPTS` | Journal no results desktop | `/journal`, a filter without matches | `routes/_app/journal/index.tsx` | The compact block with a button |
+| `sk5hr` | Not found desktop | Any unknown address | `components/layout/fallback-screens.tsx` | The same on phones. A habit or an entry that is gone uses the empty state, inside the app |
+
+### Not drawn yet
+
+These states have no capture in `apps/e2e/screens/`. Take a print of the running app before drawing one.
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| — | — | Error screen | `components/layout/fallback-screens.tsx` | |
+| — | — | `/`, every habit archived | `routes/_app/index.tsx` | Today empty with other copy and a link to the archive |
+| — | — | Timer paused, and after Finish | `components/trackers/timer-screen.tsx` | |
+| — | — | Bedtime log, wake-up check-in | `components/trackers/tracker-panel.tsx` | |
+| — | — | Task series paused, ended or finished | `components/tasks/task-dialog.tsx` | A notice above the fields |
+| — | — | Reset password, and the Google button | `components/account/auth-dialog.tsx` | |
+| — | — | Set password | `components/account/set-password-dialog.tsx` | An account made with Google |
+| — | — | Email not verified | `components/account/verify-banner.tsx` | |
+| — | — | Free, paid, trial and ending plans | `components/account/plan-card.tsx` | |
+| — | — | Cloud banners | `components/account/cloud-banners.tsx` | |
+| — | — | AI suggestions | `components/ai/ai-suggest.tsx` | The popover of the button |
+| — | — | Suggestions while typing | `components/ui/smart-input.tsx` | |
 
 ## Brand
 
 | Frame ID | Canvas Name | Route / State | File | Notes |
 |---|---|---|---|---|
-| `fXu3q` (lib) | Brand/LogoMark | size: 28, 32, 96 | `components/brand/logo.tsx` | |
+| `fXu3q` (lib) | Brand/LogoMark | size: 28, 32, 40, 48, 64, 96 | `components/brand/logo.tsx` | |
 | `wmLGo` (lib) | Brand/Wordmark | | `components/brand/logo.tsx` | |
 | `RI8fp` (lib) | Brand/AppIcon | | — | Art in `assets/brand/app-icon.svg` |
 
@@ -197,6 +284,11 @@ has the same content: a dialog becomes a sheet, a panel takes the width of the p
 | `ImBeQ` (lib) | UI/ChoiceChip | state: selected, idle | `components/trackers/field-renderers.tsx` | Also the choices of the journal |
 | `uGpwT` (lib) | UI/QuickChip | | `components/trackers/field-renderers.tsx` | |
 | `DLipm` (lib) | UI/Stepper | | `components/editor/editor-fields.tsx` | |
+| `jtzTA` (lib) | UI/EmptyStateCompact | | `components/ui/empty-state.tsx` | `compact` |
+| `xUpxs` (lib) | UI/PasswordField | state: empty, filled | `components/account/password-input.tsx` | |
+| `wLWVp` (lib) | UI/MenuRadioItem | state: selected, idle | `components/tasks/repeat-field.tsx` | |
+| `Tk7JB` (lib) | UI/RadioCard | state: selected, idle | `components/account/delete-account-dialog.tsx` | |
+| `XOCAc` (lib) | UI/ShortcutRow | | `components/dialogs/shortcuts-dialog.tsx` | One line |
 
 ## Principles
 
@@ -206,6 +298,7 @@ has the same content: a dialog becomes a sheet, a panel takes the width of the p
 | `v2F8I0` (lib) | Principle/Hero | layout: desktop, mobile, collapsed | `components/today/principle-card.tsx` | |
 | `kAtWd` (lib) | Principle/Quote | | `components/principles/principle-quote.tsx` | `variant="card"` |
 | `w9aY2c` (lib) | Principle/Inline | | `components/principles/principle-quote.tsx` | `variant="inline"` |
+| `OyW7M` (lib) | Principle/LawCard | | `components/dialogs/four-laws-dialog.tsx` | One law of the dialog |
 
 ## Habits
 
@@ -222,7 +315,8 @@ has the same content: a dialog becomes a sheet, a panel takes the width of the p
 | `m0U5j` (lib) | Habit/MonthStatus | status: won, onTrack, ahead, behind, outOfReach, missed | `components/habit/month-goal-card.tsx` | |
 | `i51UW` (lib) | Habit/MonthBars | | `components/habit/month-bars.tsx` | |
 | `fgS8N` (lib) | Habit/CalendarDay | state: done, partial, clean, today, missed, slipped, skipped, future | `components/habit/month-calendar.tsx` | One day of the calendar |
-| `Whify` (lib) | Habit/MonthGoal | | `components/habit/month-goal-card.tsx` | Build habits. The clean month of break habits is not drawn |
+| `Whify` (lib) | Habit/MonthGoal | | `components/habit/month-goal-card.tsx` | A habit to build |
+| `smqm9` (lib) | Habit/CleanMonth | | `components/habit/month-goal-card.tsx` | The same card for a habit to break |
 | `RVx6V` (lib) | Habit/MonthCalendar | | `components/habit/month-calendar.tsx` | |
 | `d2HphJ` (lib) | Habit/Heatmap | | `components/habit/heatmap.tsx` | |
 | `yUeYs` (lib) | Habit/HeatmapView | view: detail, detailMobile, yearMobile | `components/habit/heatmap.tsx` | The same heatmap at the sizes of the screens |
@@ -280,6 +374,10 @@ has the same content: a dialog becomes a sheet, a panel takes the width of the p
 | `uxp2m` (lib) | Task/List | | `routes/_app/tasks.tsx` | |
 | `RNze5` (lib) | Task/QuickAdd | layout: desktop, mobile | `components/tasks/task-quick-add.tsx` | |
 | `BKcfl` (lib) | Task/CompletedHeader | | `routes/_app/tasks.tsx` | Closed |
+| `bH5Su` (lib) | Task/PickerDay | state: day, today, outside | `components/ui/date-picker.tsx` | One day |
+| `pVvX8` (lib) | Task/WeekdayToggle | state: selected, idle | `components/tasks/repeat-field.tsx` | One weekday of the repeat editor |
+| `wZ1xr` (lib) | Task/Occurrence | | `components/tasks/task-dialog.tsx` | |
+| `jJ4DQ` (lib) | Task/SeriesHistory | | `components/tasks/series-history.tsx` | |
 
 ## Identity and journal
 
@@ -335,3 +433,32 @@ has the same content: a dialog becomes a sheet, a panel takes the width of the p
 | `x6Yw5` (lib) | Nav/TabBar | | `components/layout/bottom-tabs.tsx` | Below 768px |
 | `WZH3L` (lib) | Nav/CreateOption | | `components/layout/create-sheet.tsx` | |
 | `T1k2wI` (lib) | Nav/CreateSheet | | `components/layout/create-sheet.tsx` | |
+| `adSi5` (lib) | Nav/SyncStatus | | `components/layout/sync-indicator.tsx` | |
+| `kVdcU` (lib) | Nav/PaletteItem | state: selected, idle | `components/dialogs/command-palette.tsx` | |
+| `DwG6r` (lib) | Nav/YouRow | | `routes/_app/you.tsx` | One line of the menu |
+
+## Settings and account
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `XJCFz` (lib) | Settings/Section | | `components/settings/settings-section.tsx` | |
+| `kIYRg` (lib) | Settings/Row | layout: inline, stacked | `components/settings/settings-section.tsx` | |
+| `vketU` (lib) | Account/Avatar | size: md, lg | `components/account/account-ui.tsx` | |
+| `E8J7kg` (lib) | Account/PlanBadge | size: sm, md | `components/account/account-ui.tsx` | |
+| `u2JqQg` (lib) | Account/YouRow | | `components/account/account-row.tsx` | |
+| `kis3V` (lib) | Account/SignedOut | | `components/account/signed-out-panel.tsx` | |
+| `aiY0P` (lib) | Account/Summary | | `components/account/account-section.tsx` | |
+| `GSzSD` (lib) | Account/UsageMeter | | `components/account/usage-meter.tsx` | |
+| `VXxGh` (lib) | Account/DeviceRow | | `components/account/security-card.tsx` | One device of the list |
+| `i4pOO` (lib) | Account/Server | state: closed, open | `components/account/auth-dialog.tsx` | |
+| `Ape82` (lib) | Account/MergeChoice | tone: default, danger | `components/account/merge-dialog.tsx` | |
+| `o6AKnM` (lib) | Account/ConsentPoint | | `components/ai/ai-consent-dialog.tsx` | |
+
+## Onboarding
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `BrlFb` (lib) | Onboarding/Steps | | `routes/onboarding.tsx` | Progress of the steps |
+| `rPdP1` (lib) | Onboarding/HabitPill | | `routes/onboarding.tsx` | A habit of the last step |
+| `wlIqF` (lib) | Onboarding/IdentityOption | state: selected, idle | `routes/onboarding.tsx` | |
+| `Wpk5A` (lib) | Onboarding/HabitOption | | `routes/onboarding.tsx` | |

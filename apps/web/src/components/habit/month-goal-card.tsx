@@ -191,6 +191,7 @@ function BuildMonth({ habit, goal }: { habit: Habit; goal: MonthGoal }) {
 	);
 }
 
+// pen.dev: smqm9 "Habit/CleanMonth"
 /** Break habits: "17 of 19 days clean", the slips, and a dot per day of the month. */
 function BreakMonth({ habit, month }: { habit: Habit; month: MonthClean }) {
 	const { t } = useT();

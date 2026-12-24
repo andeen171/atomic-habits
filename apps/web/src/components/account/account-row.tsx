@@ -8,6 +8,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight, CloudUpload } from "lucide-react";
 import { Avatar, PlanBadge } from "./account-ui";
 
+// pen.dev: u2JqQg "Account/YouRow"
 /**
  * The first row of the You screen (Annex C §4): signed in, the avatar,
  * email and plan; signed out, "Back up & sync". It links to `/account`.

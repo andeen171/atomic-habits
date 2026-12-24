@@ -13,6 +13,8 @@ import { Spinner } from "./account-ui";
 import { GoogleButton } from "./google-button";
 import { PasswordInput } from "./password-input";
 
+// pen.dev: hON4V "Delete account desktop"
+// pen.dev: QgDgf "Delete account mobile"
 /**
  * Delete account (Annex C §1.1; D55): an alert dialog that lists what goes,
  * asks what happens on this device ("Keep my data on this device", the
@@ -224,6 +226,7 @@ function DeleteForm({
 	);
 }
 
+// pen.dev: Tk7JB "UI/RadioCard"
 function RadioCard({
 	name,
 	checked,

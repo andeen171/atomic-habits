@@ -39,6 +39,8 @@ interface CustomIdentity {
 	statement: string;
 }
 
+// pen.dev: g9TWr "Onboarding 1 welcome desktop"
+// pen.dev: JFKR7 "Onboarding 1 welcome mobile"
 function OnboardingScreen() {
 	const { t, at } = useT();
 	const locale = useLocale();
@@ -506,6 +508,7 @@ function SelectCheck({ selected }: { selected: boolean }) {
 	);
 }
 
+// pen.dev: wlIqF "Onboarding/IdentityOption"
 function IdentityOption({
 	template,
 	selected,
@@ -543,6 +546,7 @@ function IdentityOption({
 	);
 }
 
+// pen.dev: Wpk5A "Onboarding/HabitOption"
 function HabitOption({
 	habit,
 	emoji,

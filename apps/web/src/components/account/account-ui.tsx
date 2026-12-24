@@ -12,6 +12,7 @@ import { initialsOf } from "./format";
  * status line. Owner: T5.
  */
 
+// pen.dev: vketU "Account/Avatar"
 export function Avatar({
 	name,
 	email,
@@ -37,6 +38,7 @@ export function Avatar({
 	);
 }
 
+// pen.dev: E8J7kg "Account/PlanBadge"
 export function PlanBadge({ plan, className }: { plan: Plan; className?: string }) {
 	const { t } = useT();
 	return (

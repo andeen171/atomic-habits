@@ -4,6 +4,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 import { Input } from "../ui/field";
 
+// pen.dev: xUpxs "UI/PasswordField"
 /**
  * A password field with a show/hide toggle (Annex C §4): the toggle is a
  * pressed-state button named "Show password", so its name never flips.

@@ -6,6 +6,8 @@ import { type ReactNode, type Ref, useRef } from "react";
 import { Button } from "../ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader } from "../ui/dialog";
 
+// pen.dev: VtOW9 "Merge data desktop"
+// pen.dev: iNteW "Merge data mobile"
 /**
  * First sign-in on a device with data, when the account has data too (D37,
  * Annex C §1.2): "Merge both" (focused first), "Use only the account's
@@ -62,6 +64,7 @@ export function MergeDialog() {
 	);
 }
 
+// pen.dev: Ape82 "Account/MergeChoice"
 function Choice({
 	ref,
 	tone = "default",

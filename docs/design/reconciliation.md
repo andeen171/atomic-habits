@@ -42,7 +42,10 @@ Don't chase these:
   phone's tab bar is at the end of the frame.
 - No backdrop blur behind the tab bar or a dialog. A dialog is drawn on a plain scrim, without the page.
 - An icon the app fills with `fill-current`, like the square of Finish, draws as an outline.
-- The native select and time fields and the resize handle of a textarea belong to the browser.
+- The native select, radio and time fields and the resize handle of a textarea belong to the browser.
+- A tall dialog stops at a share of the window's height, so its size depends on the window of the print.
+  The captures grow the window until it fits: use the size of the PNG, or the two end a few pixels
+  apart.
 
 ## Known differences
 

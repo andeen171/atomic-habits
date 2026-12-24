@@ -12,6 +12,7 @@ import { SignedOutPanel } from "./signed-out-panel";
 import { SyncSwitchRows } from "./sync-rows";
 import { VerifyBanner } from "./verify-banner";
 
+// pen.dev: RwS9s "Settings account section desktop"
 /**
  * Settings → "Account & sync" (Annex C §4): signed out, Google / Sign in /
  * Create account with the "Atomic Cloud" server line; signed in, the
@@ -34,6 +35,7 @@ export function AccountSection() {
 	);
 }
 
+// pen.dev: aiY0P "Account/Summary"
 function SignedInSummary() {
 	const { t } = useT();
 	const sync = useSyncState(syncController);

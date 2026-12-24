@@ -8,6 +8,7 @@ import { Cloud, CloudAlert, CloudCheck, RefreshCw } from "lucide-react";
 import { useNow } from "../account/format";
 import { Tip } from "../ui/tooltip";
 
+// pen.dev: adSi5 "Nav/SyncStatus"
 /**
  * Discreet cloud status in the sidebar (Annex C §4); hidden while signed
  * out. The label says what's waiting ("3 changes waiting to sync"), that a

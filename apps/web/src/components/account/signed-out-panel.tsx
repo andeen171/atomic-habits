@@ -12,6 +12,7 @@ import { serverName } from "./format";
 import { GoogleButton, googleAvailable } from "./google-button";
 import { useServerInfo } from "./use-server-info";
 
+// pen.dev: kis3V "Account/SignedOut"
 /**
  * Signed out (Annex C §4): Continue with Google (where the server offers
  * it here), Sign in and Create account, and the server line "Server:

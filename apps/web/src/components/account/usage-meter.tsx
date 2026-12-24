@@ -2,6 +2,7 @@ import { useT } from "@/lib/messages";
 import { cn } from "@/lib/utils";
 import { useId } from "react";
 
+// pen.dev: GSzSD "Account/UsageMeter"
 /**
  * One usage meter of the plan card (Annex C §4): `role="meter"` with its
  * range, and the same "23 MB of 100 MB" as visible text, so the fill colour

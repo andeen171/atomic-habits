@@ -31,11 +31,13 @@ below it is dark and shows instances of every variant.
 | Editor | `Editor/*`: the options, templates and setup tasks of the habit editor |
 | Trackers | `Tracker/*`: shelf, log rows, photo picker |
 | Insights and scorecard | `Insights/*`, `Scorecard/*` |
-| Navigation | `Nav/*`: sidebar, rail, tab bar, create sheet |
+| Navigation | `Nav/*`: sidebar, rail, tab bar, create sheet, palette and You rows |
+| Settings and account | `Settings/*`, `Account/*`: sections and rows, plan, usage, server, consent |
+| Onboarding | `Onboarding/*`: progress and the options to choose |
 | Native | `Native/*`: only what the native app draws differently |
 
-Not drawn yet: onboarding, the clean month of break habits, AI, account and settings, command
-palette, date picker. The charts of the trackers are drawn inside their panels, not as components.
+Not drawn yet: the AI suggestions and the banners of the account.
+The charts of the trackers are drawn inside their panels, not as components.
 
 ### Tokens
 
@@ -62,8 +64,10 @@ names of the web app. `pen:lint` fails when they differ.
 Drawn, at 1440 and at 390: Today, Habits, Habit detail, Tasks, Identity, Journal, Insights and
 Scorecard. The habit editor, the timer, the writing pad, the journal editor and the dialogs of a habit
 and of a log are drawn at 1440, and at 390 where the phone changes more than the width. The tracker
-panels stand alone. The web map lists the variations of each and what is missing. Settings and
-account and Onboarding are empty pages.
+panels stand alone. You, settings, account and its dialogs, onboarding, the task and identity dialogs,
+the command palette and the empty states follow the same rule. An empty state has one frame per
+pattern. The web map lists the variations of each, and the states that have no capture and are not
+drawn.
 
 - The first row of a page has its screens, left to right in the order of the flow. Each row below it
   is one group: the editor, the trackers, the dialogs. Nothing overlaps.

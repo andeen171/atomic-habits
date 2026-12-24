@@ -22,6 +22,7 @@ interface DatePickerProps {
 	align?: "start" | "center" | "end";
 }
 
+// pen.dev: UBqr9 "Date picker desktop"
 /** A compact month calendar in a popover. */
 export function DatePicker({ value, onChange, children, align = "start" }: DatePickerProps) {
 	const [open, setOpen] = useState(false);
@@ -56,6 +57,7 @@ export function DatePicker({ value, onChange, children, align = "start" }: DateP
 	);
 }
 
+// pen.dev: bH5Su "Task/PickerDay"
 function CalendarGrid({ value, onChange }: { value: DayKey | null; onChange(day: DayKey): void }) {
 	const { t, at } = useT();
 	const today = useToday();

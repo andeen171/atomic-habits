@@ -4,6 +4,7 @@ import { LogoMark } from "../brand/logo";
 import { Button } from "../ui/button";
 import { OrbitIllustration } from "../ui/empty-state";
 
+// pen.dev: sk5hr "Not found desktop"
 export function NotFoundScreen() {
 	const { t } = useT();
 	return (

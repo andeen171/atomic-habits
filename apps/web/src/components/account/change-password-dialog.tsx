@@ -12,6 +12,7 @@ import { Switch } from "../ui/switch";
 import { Spinner } from "./account-ui";
 import { PasswordInput } from "./password-input";
 
+// pen.dev: OSWWi "Change password desktop"
 /**
  * Change password (Annex C §1.1): current and new password, and "Sign out
  * of other devices" (on by default). With it on, the server ends every

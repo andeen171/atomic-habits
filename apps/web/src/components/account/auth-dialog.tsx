@@ -23,6 +23,8 @@ import { GoogleButton, googleAvailable } from "./google-button";
 import { PasswordInput } from "./password-input";
 import { useServerInfo, validServerUrl } from "./use-server-info";
 
+// pen.dev: EEet9 "Sign in desktop"
+// pen.dev: nLV9D "Sign in mobile"
 /**
  * Sign in / create account / reset password (Annex C §1.1, §4; spec §5.9):
  * - Google at the top when the server offers it here, then "or" and the
@@ -91,6 +93,8 @@ export function AuthDialog() {
 	);
 }
 
+// pen.dev: JkGMX "Create account desktop"
+// pen.dev: ZbvUT "Create account mobile"
 function AuthForm({
 	mode,
 	startAdvanced,
@@ -416,6 +420,7 @@ function ModeSwitch({
 	);
 }
 
+// pen.dev: i4pOO "Account/Server"
 /** "Server: Atomic Cloud" with the collapsed "Advanced · self-hosting" URL field. */
 function ServerSection({
 	urlRequired,

@@ -24,6 +24,8 @@ export const Route = createFileRoute("/_app/settings")({
 	component: SettingsScreen,
 });
 
+// pen.dev: AuzHn "Settings desktop"
+// pen.dev: JoUi9 "Settings mobile"
 function SettingsScreen() {
 	const { t } = useT();
 	return (

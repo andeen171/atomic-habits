@@ -15,6 +15,7 @@ interface IdentityDialogProps {
 	identity: Identity;
 }
 
+// pen.dev: x3lqFv "Edit identity desktop"
 export function IdentityDialog({ open, onOpenChange, identity }: IdentityDialogProps) {
 	const { at } = useT();
 	return (
