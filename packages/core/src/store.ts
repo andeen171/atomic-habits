@@ -77,6 +77,7 @@ import {
 } from "./trackers/meta";
 import { plannedLogs, reconcilePlan, reconcileWindow } from "./trackers/reconcile";
 import type { AnyTrackerConfig, TrackerConfigInput } from "./trackers/schema";
+import type { SyncStorage } from "./unsaved";
 import { upgradeRecord } from "./upgrade";
 
 type Editable<T> = Omit<T, "id" | "createdAt" | "updatedAt" | "deletedAt">;
@@ -319,6 +320,12 @@ export interface CreateStoreOptions {
 	 * legacy localStorage key; tests pass a channel. Off by default.
 	 */
 	crossTab?: boolean | CrossTabChannel;
+	/**
+	 * Web: `() => localStorage`. `flush()` copies there, synchronously, what the
+	 * disk doesn't have yet, so a page that closes loses nothing (spec §2.6.5).
+	 * A function, because reading `localStorage` can throw.
+	 */
+	unsaved?: () => SyncStorage;
 	/**
 	 * The device's preferred languages, for the "system" locale. Defaults to
 	 * `navigator.languages ?? []`; native passes expo-localization's tags.
@@ -629,6 +636,8 @@ export function createAtomicStore(options: CreateStoreOptions = {}): AtomicStore
 	let announce: (keys: string[]) => void = () => {};
 	/** Merges what other tabs announced while this one was hydrating (set up below). */
 	let drainEarly: () => void = () => {};
+	/** Merges the changes closed tabs could not write; true when there were any. */
+	let mergeUnsaved: () => boolean = () => false;
 
 	/**
 	 * Versions this tab replaced with a version the sync order ranks lower
@@ -685,6 +694,7 @@ export function createAtomicStore(options: CreateStoreOptions = {}): AtomicStore
 	const storage = createSplitStorage(kv, name, {
 		debounceMs: options.debounceMs,
 		version: STORE_VERSION,
+		unsaved: options.unsaved,
 		onError: (error) => {
 			const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
 			console.warn("[atomic] Could not save on this device", error);
@@ -709,6 +719,8 @@ export function createAtomicStore(options: CreateStoreOptions = {}): AtomicStore
 				markHydrated = () => {
 					// First: their re-reads queue ahead of this tab's first write.
 					drainEarly();
+					// Their copies are gone now: saved again, as this tab's own, until written.
+					if (mergeUnsaved()) void storage.flush();
 					set({ hydrated: true });
 					// App start (spec §3.1): recent entry-driven days follow their entries
 					// again (catches v1 clients toggling tracker habits). A no-op while
@@ -861,6 +873,23 @@ export function createAtomicStore(options: CreateStoreOptions = {}): AtomicStore
 							...(joined ? { partial: true } : {}),
 						};
 					});
+				};
+
+				mergeUnsaved = () => {
+					const taken = storage.takeUnsaved();
+					for (const { changes, tracking, settings } of taken) {
+						const { settings: current, sync } = get();
+						const kept: Record<string, unknown> = {};
+						for (const [key, [before, value]] of Object.entries(settings)) {
+							const mine = (current as Record<string, unknown>)[key];
+							if (canonicalJson(mine) === canonicalJson(before)) kept[key] = value;
+						}
+						mergeExternal(
+							{ ...changes, pending: sync.tracking ? changes.pending : {}, settings: kept },
+							{ markAdopted: !tracking },
+						);
+					}
+					return taken.length > 0;
 				};
 
 				/** Write entities and mark them for sync. */
@@ -2193,6 +2222,13 @@ export function createAtomicStore(options: CreateStoreOptions = {}): AtomicStore
 			.catch((error: unknown) => console.warn("[atomic] Could not merge legacy data", error));
 	};
 	const onStorage = (event: { key?: unknown }) => {
+		// A tab that closed (or was hidden) with changes not written yet. This tab saves
+		// them on its regular write; a copy of its own would come back as an event to it.
+		// While hydrating, `markHydrated` takes them.
+		if (typeof event.key === "string" && storage.isUnsavedKey(event.key)) {
+			if (store.getState().hydrated) mergeUnsaved();
+			return;
+		}
 		if (event.key !== name) return;
 		if (!store.getState().hydrated) legacyEarly = true;
 		else mergeLegacy();

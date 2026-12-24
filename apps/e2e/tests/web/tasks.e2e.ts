@@ -1,13 +1,16 @@
 import { expect, test } from "@playwright/test";
-import { openEmpty, reloadSaved } from "../../app";
+import { openEmpty } from "../../app";
 
 test("a daily task done today comes back tomorrow", async ({ page }) => {
 	await openEmpty(page);
 	await page.getByRole("link", { name: "Tasks", exact: true }).click();
 	const quickAdd = page.getByPlaceholder("Add a task…");
 	await quickAdd.fill("Water the ferns");
-	await page.getByRole("button", { name: /^Repeat:/ }).click();
+	const repeat = page.getByRole("button", { name: /^Repeat:/ });
+	await repeat.click();
 	await page.getByRole("menuitemradio", { name: "Every day" }).click();
+	// The menu gives the focus back when it closes; an earlier Enter would open it again.
+	await expect(repeat).toBeFocused();
 	await quickAdd.press("Enter");
 
 	const task = { name: "Water the ferns, Every day" };
@@ -23,6 +26,6 @@ test("a daily task done today comes back tomorrow", async ({ page }) => {
 	await expect(today.getByRole("checkbox", task)).not.toBeChecked();
 	await expect(tomorrow).toBeHidden();
 
-	await reloadSaved(page, '"status":"done"');
+	await page.reload();
 	await expect(today.getByRole("checkbox", task)).not.toBeChecked();
 });

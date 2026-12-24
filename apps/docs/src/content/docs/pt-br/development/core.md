@@ -143,6 +143,10 @@ O `persist` do zustand escreve por meio de `createSplitStorage(kv, "atomic-habit
 - **Entre abas (web).** Depois de uma escrita, a aba publica as chaves em
   `BroadcastChannel("atomic-habits")`; as outras abas releem essas chaves e mesclam registro a
   registro.
+- **Ao fechar a página (web).** O navegador não espera o IndexedDB quando a página fecha, então o
+  `flush()` antes copia para o `localStorage` o que falta no disco (`atomic-habits:unsaved:<uuid>`,
+  uma chave por aba). A cópia some quando a escrita termina; se não terminar, a próxima sessão a
+  mescla registro a registro.
 - **Falhas.** Uma escrita que falha preenche `persistError`, e os dois apps mostram um aviso
   bloqueante com "Exportar um backup". O medidor de armazenamento da web avisa aos 80% da cota do
   navegador.

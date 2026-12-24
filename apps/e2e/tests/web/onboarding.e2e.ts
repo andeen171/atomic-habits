@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { openApp, openSample, reloadSaved } from "../../app";
+import { openApp, openSample } from "../../app";
 
 test("explores the sample data, which survives a reload", async ({ page }) => {
 	await openSample(page);
 	await expect(page.getByText("1 of 10 done")).toBeVisible();
 
-	await reloadSaved(page, "demo-habit-meditate");
+	await page.reload();
 	await expect(page.getByText("1 of 10 done")).toBeVisible();
 	await expect(page.getByRole("checkbox", { name: "Call the dentist" })).toBeVisible();
 });

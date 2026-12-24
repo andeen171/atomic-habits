@@ -1,7 +1,8 @@
-import { expect, test } from "@playwright/test";
-import { openEmpty, reloadSaved } from "../../app";
+import { type Page, expect, test } from "@playwright/test";
+import { openEmpty, reloadRightAfter } from "../../app";
 
-test("creates a habit with the guided editor and marks it done", async ({ page }) => {
+/** Creates "Stretch" with the guided editor and goes back to Today. */
+async function createStretch(page: Page) {
 	await openEmpty(page);
 	await page.getByRole("link", { name: "Create your first habit" }).click();
 
@@ -26,13 +27,23 @@ test("creates a habit with the guided editor and marks it done", async ({ page }
 
 	await page.getByRole("link", { name: /^Today/ }).click();
 	await expect(page.getByText("0 of 1 done")).toBeVisible();
-	const stretch = page.getByRole("checkbox", { name: /^Stretch/ });
+	return page.getByRole("checkbox", { name: /^Stretch/ });
+}
+
+test("creates a habit with the guided editor and marks it done", async ({ page }) => {
+	const stretch = await createStretch(page);
 	await stretch.click();
 	await expect(stretch).toBeChecked();
 	await expect(page.getByText("Perfect day")).toBeVisible();
 
-	await reloadSaved(page, ":2026-10-14");
-	await expect(page.getByRole("checkbox", { name: /^Stretch/ })).toBeChecked();
-	await page.getByRole("checkbox", { name: /^Stretch/ }).click();
+	await page.reload();
+	await expect(stretch).toBeChecked();
+	await stretch.click();
 	await expect(page.getByText("0 of 1 done")).toBeVisible();
+});
+
+test("keeps a habit marked right before a reload", async ({ page }) => {
+	const stretch = await createStretch(page);
+	await reloadRightAfter(page, () => stretch.click());
+	await expect(stretch).toBeChecked();
 });

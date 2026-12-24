@@ -12,6 +12,7 @@ import {
 } from "./model";
 import { type FlushablePersistStorage, type KeyValueStorage, isMigratingStorage } from "./storage";
 import { canonicalJson as canonical, compareVersions } from "./sync";
+import { type SyncStorage, type UnsavedChanges, createUnsavedCopies } from "./unsaved";
 import { upgradeRecord } from "./upgrade";
 
 /**
@@ -847,6 +848,19 @@ export interface SplitStorageOptions {
 	 * re-pull).
 	 */
 	onIncomplete?: (info: HydrationGaps) => void;
+	/**
+	 * Web: where `flush()` keeps a synchronous copy of what the disk lacks
+	 * until the write lands (`unsaved.ts`). Called on every use.
+	 */
+	unsaved?: () => SyncStorage;
+}
+
+/** Changes a closed tab left behind (`SplitPersistStorage.takeUnsaved`). */
+export interface TakenChanges {
+	changes: ExternalChanges;
+	tracking: boolean;
+	/** `[value on disk then, new value]`: apply one only over the value it replaced. */
+	settings: UnsavedChanges["settings"];
 }
 
 /** What hydration could not read (`SplitStorageOptions.onIncomplete`). */
@@ -880,7 +894,17 @@ export interface SplitPersistStorage extends FlushablePersistStorage<PersistedSt
 	 * removed after the next successful write.
 	 */
 	readLegacy(): Promise<ExternalChanges | null>;
-	/** Deletes every layout key: main, meta, every `c:*` slice (known or not) and the legacy key. */
+	/** Does this localStorage key hold changes a tab could not write (`unsaved`)? */
+	isUnsavedKey(key: string): boolean;
+	/**
+	 * Removes and returns the changes closed tabs left behind, normalized. The
+	 * caller merges them at once. Empty while read-only: the next session takes them.
+	 */
+	takeUnsaved(): TakenChanges[];
+	/**
+	 * Deletes every layout key: main, meta, every `c:*` slice (known or not) and
+	 * the legacy key. Every tab's unsaved copy goes first, synchronously.
+	 */
 	purge(): Promise<void>;
 	/**
 	 * Removes the corrupt keys hydration found (each was backed up under
@@ -1179,6 +1203,60 @@ export function createSplitStorage(
 	} | null = null;
 	/** Attempt the next write even if nothing changed (once; a failure doesn't re-arm it). */
 	let force = false;
+
+	const copies = options.unsaved ? createUnsavedCopies(options.unsaved, name) : null;
+	/** The last state handed over, and purges not done yet (nothing to copy meanwhile). */
+	let latest: PersistedState | null = null;
+	let purging = 0;
+
+	/** What `state` has and the disk, as far as this tab knows, doesn't; null when nothing. */
+	const unsavedChanges = (state: PersistedState): UnsavedChanges | null => {
+		const out: UnsavedChanges = {
+			data: {},
+			pending: {},
+			tracking: state.sync.tracking,
+			settings: {},
+		};
+		let any = false;
+		for (const collection of COLLECTIONS) {
+			const kind = layoutOf(collection);
+			const map = state.data[collection] as Json;
+			const snap = collections.get(collection);
+			if (map === (kind === "main" ? diskMain?.maps.get(collection) : snap?.map)) continue;
+			for (const id in map) {
+				const record = map[id];
+				const disk =
+					kind === "main"
+						? diskMain?.records.get(collection)
+						: snap?.buckets.get(bucketOf(kind, record));
+				if (disk?.records[id] === record) continue;
+				out.data[collection] ??= {};
+				(out.data[collection] as Json)[id] = record;
+				const key = `${collection}/${id}`;
+				if (state.sync.pending[key]) out.pending[key] = true;
+				any = true;
+			}
+		}
+		if (settingsJson(state.settings) !== diskMain?.settings) {
+			const before: Json = {
+				...DEFAULT_SETTINGS,
+				...(isRecord(diskMain?.rawSettings) ? diskMain.rawSettings : {}),
+			};
+			for (const [key, value] of Object.entries(state.settings)) {
+				if (canonical(value) === canonical(before[key])) continue;
+				out.settings[key] = [before[key], value];
+				any = true;
+			}
+		}
+		if (state.sync.recovering) out.recovering = state.sync.recovering;
+		return any ? out : null;
+	};
+
+	/** Brings this tab's copy in line with what the disk still lacks. */
+	const copyUnsaved = () => {
+		if (!copies || !latest || !ready || readOnly || purging) return;
+		copies.save(unsavedChanges(latest));
+	};
 
 	// One disk operation at a time, in call order; an idle queue starts the
 	// task synchronously. Counted from enqueue to completion: a task chained
@@ -1771,6 +1849,8 @@ export function createSplitStorage(
 	 */
 	const execute = async (state: PersistedState, mode: WriteMode): Promise<void> => {
 		const saved = (keys: string[]) => {
+			// Removes the copy, unless a newer change is waiting.
+			if (copies?.saved()) copyUnsaved();
 			try {
 				options.onSaved?.(keys);
 			} catch {
@@ -1952,8 +2032,11 @@ export function createSplitStorage(
 		}
 	};
 
-	const purge = (): Promise<void> =>
-		enqueue(async () => {
+	const purge = (): Promise<void> => {
+		copies?.take();
+		latest = null;
+		purging++;
+		return enqueue(async () => {
 			const keys = new Set<string>([layout.main, layout.meta, ...diskSlices, ...otherSlices]);
 			if (kv.keys) {
 				const found = await kv.keys(layout.slicePrefix).catch(() => [] as string[]);
@@ -1975,7 +2058,10 @@ export function createSplitStorage(
 			if (failure) reportError(failure.reason);
 			legacyRemoval = null;
 			resetSnapshot();
+		}).finally(() => {
+			purging--;
 		});
+	};
 
 	const changesFrom = (state: JoinedState): ExternalChanges => {
 		const changes: ExternalChanges = { data: {}, foreign: {}, pending: {} };
@@ -2011,6 +2097,7 @@ export function createSplitStorage(
 
 		setItem(_name, value) {
 			pendingValue = value;
+			latest = value.state;
 			if (!ready || readOnly) return;
 			if (debounceMs <= 0) {
 				void write();
@@ -2027,6 +2114,8 @@ export function createSplitStorage(
 		removeItem: () => purge(),
 
 		flush() {
+			// First: a page that is closing runs nothing after this call.
+			copyUnsaved();
 			if (timer || pendingValue) return write();
 			return enqueue(async () => {});
 		},
@@ -2120,6 +2209,33 @@ export function createSplitStorage(
 				force = true;
 				return changesFrom(normalizeJoined(joinLayout(legacy.read)));
 			});
+		},
+
+		isUnsavedKey: (key) => copies?.owns(key) ?? false,
+
+		takeUnsaved() {
+			if (!copies || !ready || readOnly) return [];
+			const out: TakenChanges[] = [];
+			for (const copy of copies.take()) {
+				const { data, pending, recovering } = copy;
+				// Read like a main key an older build wrote: records upgraded, unknown collections kept.
+				const main = { state: { data, sync: { pending, recovering } } };
+				const settings: UnsavedChanges["settings"] = {};
+				for (const [key, change] of Object.entries(isRecord(copy.settings) ? copy.settings : {})) {
+					if (Array.isArray(change)) settings[key] = [change[0], change[1]];
+				}
+				try {
+					out.push({
+						changes: changesFrom(normalizeJoined(joinLayout({ ...emptyRead(), main }))),
+						tracking: copy.tracking === true,
+						settings,
+					});
+				} catch (error) {
+					// A damaged copy must not stop the app from starting.
+					console.warn("[atomic] Dropped a damaged copy of unsaved changes", error);
+				}
+			}
+			return out;
 		},
 
 		purge,

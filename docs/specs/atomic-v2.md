@@ -458,6 +458,11 @@ const emptySync = () => ({ cursor: 0, pending: {}, lastSyncedAt: null, schemaRev
 #### 2.6.5 Writes, tabs and failures
 
 - **Cross-tab (web).** After a write, the tab posts `{ keys }` on `BroadcastChannel("atomic-habits")`. Other tabs re-read those keys and merge them per record by `updatedAt`, union pending keys, and adopt the settings.
+- **A page that closes (web, `unsaved.ts`).** The browser stops the page before an IndexedDB write commits, so `flush()` first copies to `localStorage`, synchronously, what the disk lacks.
+  - One key per tab, `atomic-habits:unsaved:<uuid>`: the changed records, their pending keys, and each changed setting as `[value on disk, new value]`.
+  - The tab removes its copy when the write lands. Otherwise the next session, or another open tab (`storage` event), removes it and merges it like another tab's write. A setting is applied only over the value it replaced.
+  - `resetAll` and `clearLocalData` remove every copy synchronously, before anything else.
+  - Without room or without `localStorage` there is no copy, and the regular write is all there is.
 - **Failure.**
   - Any failed write sets `persistError`. Both apps show a blocking banner (`sync.persistError`) with "Export a backup".
   - The web storage meter (T5) uses `navigator.storage.estimate()` and warns at 80% of quota (`sync.storageAlmostFull`).
