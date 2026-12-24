@@ -10,6 +10,7 @@ backup, billing and the AI beta.
 │   ├── web/          React 19 + Vite + TanStack Router + Tailwind v4 (web, PWA, Tauri desktop)
 │   ├── native/       Expo SDK 57 + Expo Router (Android, iOS)
 │   ├── server/       Bun + Hono + tRPC + Drizzle + Better Auth (optional: sync, accounts, billing, AI)
+│   ├── e2e/          Playwright (end-to-end tests, versioned screenshots of the web app)
 │   └── docs/         Astro Starlight (public documentation, en + pt-BR)
 ├── packages/
 │   └── core/         @atomic/core — shared engine (see below)
@@ -62,7 +63,7 @@ Key rules encoded in core:
 | Command | Scope |
 | --- | --- |
 | `bun dev` / `bun run build` | all apps (turbo) |
-| `bun check-types` | `tsc --noEmit` in core, web, native and server |
+| `bun check-types` | `tsc --noEmit` in core, web, native, server and e2e |
 | `bun run test` | `bun test` in core and server |
 | `bun check` | Biome with fixes, on the whole repo |
 | `bunx turbo -F <app> <task>` | one app |

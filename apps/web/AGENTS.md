@@ -33,4 +33,4 @@ CI does not build Tauri on a PR. The `desktop.yml` workflow does, after the merg
 
 ## Before you call a UI change done
 
-There are no automated UI tests. Open the changed screen in light and dark, at desktop and phone width, in English and Portuguese, with the keyboard. Then do the same change in `apps/native`.
+Run `bun e2e` in [apps/e2e](../e2e/README.md): it covers the main flows, not every screen and not the look. Then open the changed screen in light and dark, at desktop and phone width, in English and Portuguese, with the keyboard. After that, do the same change in `apps/native`.

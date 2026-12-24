@@ -7,7 +7,7 @@ bun check-types
 bunx expo export --platform android --output-dir /tmp/expo-check   # does it bundle?
 ```
 
-CI type-checks this app on a PR but does not bundle it, so run the export yourself. Local builds (`bun android`, `bun ios`) need the Android SDK or Xcode.
+CI type-checks this app on a PR and bundles only its web export, so run the export yourself. Local builds (`bun android`, `bun ios`) need the Android SDK or Xcode.
 
 ## Traps
 
@@ -25,4 +25,4 @@ CI type-checks this app on a PR but does not bundle it, so run the export yourse
 
 ## Before you call a UI change done
 
-There are no automated UI tests. Check the changed screen in light and dark, in English and Portuguese, with the keyboard open and with reduced motion. The web export (`bunx expo export --platform web`) is enough for layout. Gestures, notifications, haptics and the keyboard need a device or an emulator; say in the PR which one you used. Then do the same change in `apps/web`.
+The only automated UI test is `bun e2e:native` in [apps/e2e](../e2e/README.md), which creates a habit in the web export. Check the changed screen in light and dark, in English and Portuguese, with the keyboard open and with reduced motion. The web export (`bunx expo export --platform web`) is enough for layout. Gestures, notifications, haptics and the keyboard need a device or an emulator; say in the PR which one you used. Then do the same change in `apps/web`.
