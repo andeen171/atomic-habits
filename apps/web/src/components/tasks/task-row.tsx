@@ -22,6 +22,7 @@ interface TaskRowProps {
 	hideHabit?: boolean;
 }
 
+// pen.dev: Sx95f "Task/Row"
 /**
  * One task or occurrence (Annex T §4.1). The checkbox toggles a one-off;
  * on a series it completes the occurrence (with "Done · next …" and Undo),

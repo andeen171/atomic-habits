@@ -13,6 +13,8 @@ import { NAV, type NavItem, SIDEBAR_ITEMS } from "./nav-items";
 import { SyncIndicator } from "./sync-indicator";
 import { useNavBadges } from "./use-nav-badges";
 
+// pen.dev: o4uOPv "Nav/Sidebar"
+// pen.dev: u2I86a "Nav/Rail"
 /** Desktop sidebar (≥1024px) that collapses to an icon rail at 768–1023px. */
 export function Sidebar() {
 	const { t, at } = useT();
@@ -113,6 +115,8 @@ interface SidebarLinkProps {
 	badge?: number;
 }
 
+// pen.dev: RgbE1 "Nav/SidebarItem"
+// pen.dev: NVQuO "Nav/RailItem"
 function SidebarLink({ item, label, expanded, badge = 0 }: SidebarLinkProps) {
 	const { t } = useT();
 	const Icon = item.icon;

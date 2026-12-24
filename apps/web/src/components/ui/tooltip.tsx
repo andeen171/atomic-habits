@@ -11,6 +11,7 @@ interface TipProps {
 	className?: string;
 }
 
+// pen.dev: xhTJc "UI/Tooltip"
 export function Tip({ label, children, side = "top", className }: TipProps) {
 	return (
 		<TooltipPrimitive.Root>

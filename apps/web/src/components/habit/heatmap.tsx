@@ -36,6 +36,7 @@ const GAP = 3;
 /** Width of the fade on a scrolling grid's clipped edge. */
 const EDGE_FADE = 28;
 
+// pen.dev: d2HphJ "Habit/Heatmap"
 /** GitHub-style grid: columns are weeks, rows weekdays, months on top. */
 export function Heatmap({
 	end,
@@ -189,6 +190,7 @@ export function Heatmap({
 	);
 }
 
+// pen.dev: UTvQd "Habit/HeatLegend"
 export function HeatLegend({
 	color,
 	className,

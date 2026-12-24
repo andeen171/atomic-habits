@@ -48,6 +48,7 @@ export interface HabitRingProps {
 	testID?: string;
 }
 
+// pen.dev: R5Pa0S "Native/HabitRing"
 /** Circular progress ring in the habit color; tap logs, long-press opens actions. */
 export function HabitRing({
 	habit,

@@ -61,6 +61,7 @@ function tickCandidates(maxY: number): number[] {
 	return values.filter((v) => v <= maxY);
 }
 
+// pen.dev: ywTwr "Insights/CompoundChart"
 /**
  * 1.01ⁿ vs 1.0 vs 0.99ⁿ — the compounding of tiny gains. Hand-built SVG drawn
  * at the container's real width so labels keep their size on phones. Long
@@ -446,6 +447,7 @@ function LineSwatch({ series }: { series: SeriesKey }) {
 	);
 }
 
+// pen.dev: SH7fN "Insights/CompoundLegend"
 export function CompoundLegend({ className }: { className?: string }) {
 	const { t } = useT();
 	return (

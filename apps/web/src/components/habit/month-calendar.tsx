@@ -59,6 +59,7 @@ const stateClass: Record<DayState, string> = {
 	slipped: "text-danger font-semibold ring-[1.5px] ring-danger",
 };
 
+// pen.dev: RVx6V "Habit/MonthCalendar"
 /** Month grid; tap a past day to toggle it (count habits open a stepper). */
 export function MonthCalendar({ habit, logs }: MonthCalendarProps) {
 	const { t, at } = useT();

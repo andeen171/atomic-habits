@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 
+// pen.dev: fXu3q "Brand/LogoMark"
 /** The Atomic mark: two orbits around an ember nucleus. */
 export function LogoMark({ className }: { className?: string }) {
 	return (
@@ -34,6 +35,7 @@ export function LogoMark({ className }: { className?: string }) {
 	);
 }
 
+// pen.dev: wmLGo "Brand/Wordmark"
 export function Wordmark({ className, label }: { className?: string; label: string }) {
 	return (
 		<span className={cn("inline-flex items-center gap-2.5", className)}>

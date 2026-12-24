@@ -32,6 +32,7 @@ const KEY_DELTA: Record<string, number> = {
 	ArrowUp: -1,
 };
 
+// pen.dev: J3b0p "UI/SegmentedControl"
 /**
  * One row of pill segments. When the options don't fit the available width
  * (long labels, pt-BR, phones) it becomes a two-column grid of segments

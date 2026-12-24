@@ -11,4 +11,4 @@
 | Fonts | Geist (UI) and Instrument Serif (display) via Fontsource / @expo-google-fonts |
 | Server | Hono, tRPC 11 (plain HTTP), Better Auth (email, Google, bearer), Drizzle ORM on libSQL / Turso, Stripe, Resend (email), S3-compatible or disk photo storage, any OpenAI-compatible model |
 | Docs | Astro Starlight |
-| Quality | Biome, `bun test`, GitHub Actions; manual Playwright screenshots for visual QA (not a repo dependency) |
+| Quality | Biome, `bun test`, GitHub Actions; Playwright in `apps/e2e` for end-to-end tests and screenshots |

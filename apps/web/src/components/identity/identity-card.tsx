@@ -13,6 +13,7 @@ import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "../ui/m
 import { AtomField } from "./atom-field";
 import { IdentityDialog } from "./identity-dialog";
 
+// pen.dev: t3ipoA "Identity/Card"
 export function IdentityCard({
 	stats,
 	journal,

@@ -15,6 +15,7 @@ export interface StatTileProps {
 	style?: StyleProp<ViewStyle>;
 }
 
+// pen.dev: f23GDK "Native/StatTile"
 /** Tiny uppercase label, big value (serif or tabular Geist), optional hint. */
 export function StatTile({
 	label,

@@ -5,6 +5,7 @@ interface ChipProps extends ComponentProps<"button"> {
 	selected?: boolean;
 }
 
+// pen.dev: osmi7 "UI/Chip"
 export function Chip({ selected, className, type, ...props }: ChipProps) {
 	return (
 		<button
@@ -22,6 +23,7 @@ export function Chip({ selected, className, type, ...props }: ChipProps) {
 	);
 }
 
+// pen.dev: BBxfJ "UI/Tag"
 export function Tag({ className, ...props }: ComponentProps<"span">) {
 	return (
 		<span

@@ -32,6 +32,7 @@ interface HabitCardProps {
 	identity?: Identity;
 }
 
+// pen.dev: qMTOB "Habit/Card"
 /** Grid card on the Habits screen. */
 export function HabitCard({ habit, stats, identity }: HabitCardProps) {
 	const { t, at } = useT();

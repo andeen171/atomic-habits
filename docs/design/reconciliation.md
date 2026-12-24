@@ -1,0 +1,72 @@
+# Reconciling design and code
+
+Read this before changing a frame to match the app, or the other way around.
+
+## Getting the print
+
+There are no versioned captures yet (TTK-1231). Take your own:
+
+1. `bun dev:web`, then "Explore with sample data" on the empty Today screen.
+2. Fix the clock (the drawn screens use Wednesday, 2026-10-14, 09:30): the sample data depends on
+   the date.
+3. Full page, 2x, at 1440 or 390, in light and dark.
+
+Put the frame's export and the print side by side, at the same scale.
+
+## Which side wins
+
+| The difference is in… | Then |
+|---|---|
+| Structure, style or fixed copy | The app wins: fix the frame |
+| Sample data (names, numbers, how many rows) | Keep the frame, if it still makes sense |
+| A state (hover, focus, open menu) | Neither: a screen is drawn at rest, states are variants |
+| `docs/design.md` against the app | Draw the app, and list it below or open an issue |
+| Web against native | Both are right about themselves: the component gets a `Native/` twin |
+
+Numbers in a frame must add up. "1 of 10 done" means ten habits due, one of them checked.
+
+## What pen.dev can't match
+
+Don't chase these:
+
+- Arcs end flat; the app's are round.
+- Text metrics differ a little, so a line can wrap one word earlier.
+- A CSS border takes 1px of layout and a stroke takes none: a card can be 2px shorter.
+- Fixed and sticky elements sit at a chosen place: the sidebar is one viewport high (900) and the
+  phone's tab bar is at the end of the frame.
+- No backdrop blur behind the tab bar.
+
+## Known differences
+
+The design draws what each app does today. These are for the owner to decide, not to fix in a
+reconciliation.
+
+### Web and native
+
+| What | Web | Native |
+|---|---|---|
+| Button heights | 48, 40, 32, medium weight | 54, 46, 36, semibold |
+| Soft button | Accent tint | `sunken`; also has an ink variant |
+| Chip | 32, muted text when off | 36 or 30, full text |
+| Switch | 40×24 | 50×30 |
+| Segmented control | Pill, width of the label | Radius `md`, equal widths |
+| Text field | 44, with a border | 48, border only on focus or error |
+| Habit ring | 44, plain inside, no badge on break habits | 46, tinted inside, shield badge on break habits |
+| Missed day in the ring | Faded | Not faded |
+| Streak chip | 24, dark text, flame tinted at 25% | 26, colored bold text, solid flame |
+| Week strip | Inside a card, selected day sunken | No card, selected day on `surface` with a dot |
+| Principle of the day | Hidden with a crossed eye | Folded with a chevron |
+| Banner | Radius `xl`, 36 disc | Radius `lg`, 32 disc |
+| Toast | `surface` | Inverted |
+| Sheet grabber | 40×4 | 38×5 |
+| Tab bar | 64, accent icon, count badges | 62, ink icon and a dot, no badges |
+| Large text sizes | Mostly `typeScale` | 48, 36, 26, 20 and 16, outside `typeScale` |
+
+### `docs/design.md` and the apps
+
+| The spec says | The apps do |
+|---|---|
+| Dialogs up to 560px | The web has three widths: 420, 560 and 720 |
+| The principle's eyebrow is "From the book" | Today says "Principle of the day"; "From the book" is on the quote cards |
+| Break habits use a shield in the ring | Only native draws one; the web tells them apart by fill and outline |
+| Display sizes come from `typeScale` | The web also sets 24, 26, 28, 30, 36 and 48 by hand |

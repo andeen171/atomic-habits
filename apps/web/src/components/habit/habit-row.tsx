@@ -42,6 +42,7 @@ interface HabitRowProps {
 
 const LONG_PRESS_MS = 480;
 
+// pen.dev: OEKyS "Habit/Row"
 export function HabitRow({ item, day, dimmed }: HabitRowProps) {
 	const { habit, count, progress, state, streak, log, week } = item;
 	const { t, at } = useT();

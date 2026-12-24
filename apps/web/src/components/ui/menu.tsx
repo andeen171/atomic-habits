@@ -5,6 +5,7 @@ import type { ComponentProps, ReactNode } from "react";
 export const Menu = MenuPrimitive.Root;
 export const MenuTrigger = MenuPrimitive.Trigger;
 
+// pen.dev: HIoiE "UI/Menu"
 export function MenuContent({
 	className,
 	align = "end",
@@ -33,6 +34,7 @@ interface MenuItemProps extends ComponentProps<typeof MenuPrimitive.Item> {
 	shortcut?: ReactNode;
 }
 
+// pen.dev: bWN7v "UI/MenuItem"
 export function MenuItem({
 	className,
 	icon,

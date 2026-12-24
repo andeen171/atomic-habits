@@ -1,0 +1,2627 @@
+{
+	"sets": {
+		"desktop-en-light": {
+			"viewport": {
+				"width": 1440,
+				"height": 900
+			},
+			"locale": "en",
+			"theme": "light"
+		},
+		"mobile-pt-BR-dark": {
+			"viewport": {
+				"width": 390,
+				"height": 844
+			},
+			"locale": "pt-BR",
+			"theme": "dark"
+		},
+		"desktop-pt-BR-dark": {
+			"viewport": {
+				"width": 1440,
+				"height": 900
+			},
+			"locale": "pt-BR",
+			"theme": "dark"
+		},
+		"mobile-en-light": {
+			"viewport": {
+				"width": 390,
+				"height": 844
+			},
+			"locale": "en",
+			"theme": "light"
+		}
+	},
+	"screens": [
+		{
+			"id": "onboarding-1-welcome",
+			"route": "/onboarding",
+			"state": "First launch",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/onboarding-1-welcome.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/onboarding-1-welcome.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/onboarding-1-welcome.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/onboarding-1-welcome.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "onboarding-2-compound",
+			"route": "/onboarding",
+			"state": "1% better every day",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/onboarding-2-compound.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/onboarding-2-compound.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "onboarding-3-systems",
+			"route": "/onboarding",
+			"state": "Systems, not goals",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/onboarding-3-systems.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/onboarding-3-systems.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "onboarding-4-name",
+			"route": "/onboarding",
+			"state": "The person's name",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/onboarding-4-name.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/onboarding-4-name.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "onboarding-5-identities",
+			"route": "/onboarding",
+			"state": "Identities, two of them picked",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/onboarding-5-identities.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/onboarding-5-identities.png",
+					"width": 390,
+					"height": 1219
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/onboarding-5-identities.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/onboarding-5-identities.png",
+					"width": 390,
+					"height": 1219
+				}
+			]
+		},
+		{
+			"id": "onboarding-6-habits",
+			"route": "/onboarding",
+			"state": "Starter habits of the identity",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/onboarding-6-habits.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/onboarding-6-habits.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "onboarding-7-ready",
+			"route": "/onboarding",
+			"state": "Summary before starting",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/onboarding-7-ready.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/onboarding-7-ready.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "today-empty",
+			"route": "/",
+			"state": "No habits",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/today-empty.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/today-empty.png",
+					"width": 390,
+					"height": 1014
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/today-empty.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/today-empty.png",
+					"width": 390,
+					"height": 978
+				}
+			]
+		},
+		{
+			"id": "habits-empty",
+			"route": "/habits",
+			"state": "No habits",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habits-empty.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habits-empty.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "tasks-empty",
+			"route": "/tasks",
+			"state": "No tasks",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/tasks-empty.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/tasks-empty.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "journal-empty",
+			"route": "/journal",
+			"state": "No entries",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-empty.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-empty.png",
+					"width": 390,
+					"height": 1061
+				}
+			]
+		},
+		{
+			"id": "identity-empty",
+			"route": "/identity",
+			"state": "No identities",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/identity-empty.png",
+					"width": 1440,
+					"height": 1242
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/identity-empty.png",
+					"width": 390,
+					"height": 1650
+				}
+			]
+		},
+		{
+			"id": "insights-empty",
+			"route": "/insights",
+			"state": "Nothing to chart",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/insights-empty.png",
+					"width": 1440,
+					"height": 1087
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/insights-empty.png",
+					"width": 390,
+					"height": 1381
+				}
+			]
+		},
+		{
+			"id": "scorecard-empty",
+			"route": "/scorecard",
+			"state": "No behaviors",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/scorecard-empty.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/scorecard-empty.png",
+					"width": 390,
+					"height": 872
+				}
+			]
+		},
+		{
+			"id": "you-empty",
+			"route": "/you",
+			"state": "No name, no data",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/you-empty.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "today",
+			"route": "/",
+			"state": "A day in progress",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/today.png",
+					"width": 1440,
+					"height": 1938
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/today.png",
+					"width": 390,
+					"height": 3027
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/today.png",
+					"width": 1440,
+					"height": 1966
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/today.png",
+					"width": 390,
+					"height": 2920
+				}
+			]
+		},
+		{
+			"id": "today-past-day",
+			"route": "/?day=2026-10-13",
+			"state": "Yesterday, opened from the week strip",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/today-past-day.png",
+					"width": 1440,
+					"height": 1611
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/today-past-day.png",
+					"width": 390,
+					"height": 1997
+				}
+			]
+		},
+		{
+			"id": "today-level-up",
+			"route": "/",
+			"state": "First days of a month: suggestion to raise a goal",
+			"data": "sample",
+			"now": "2026-11-03T10:00:00-03:00",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/today-level-up.png",
+					"width": 1440,
+					"height": 1889
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/today-level-up.png",
+					"width": 390,
+					"height": 2737
+				}
+			]
+		},
+		{
+			"id": "today-month-behind",
+			"route": "/",
+			"state": "Last days of a month: goal at risk",
+			"data": "sample",
+			"now": "2026-10-28T10:00:00-03:00",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/today-month-behind.png",
+					"width": 1440,
+					"height": 2107
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/today-month-behind.png",
+					"width": 390,
+					"height": 3316
+				}
+			]
+		},
+		{
+			"id": "today-habit-menu",
+			"route": "/",
+			"state": "Actions of a habit",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/today-habit-menu.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/today-habit-menu.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "today-toast",
+			"route": "/",
+			"state": "A habit just done, with the undo toast",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/today-toast.png",
+					"width": 1440,
+					"height": 1938
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/today-toast.png",
+					"width": 390,
+					"height": 3013
+				}
+			]
+		},
+		{
+			"id": "log-expense",
+			"route": "/",
+			"state": "Expense composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/log-expense.png",
+					"width": 1440,
+					"height": 905
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/log-expense.png",
+					"width": 390,
+					"height": 999
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/log-expense.png",
+					"width": 1440,
+					"height": 905
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/log-expense.png",
+					"width": 390,
+					"height": 999
+				}
+			]
+		},
+		{
+			"id": "log-reading",
+			"route": "/",
+			"state": "Reading composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/log-reading.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/log-reading.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-workout",
+			"route": "/",
+			"state": "Workout composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/log-workout.png",
+					"width": 1440,
+					"height": 940
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/log-workout.png",
+					"width": 390,
+					"height": 952
+				}
+			]
+		},
+		{
+			"id": "log-amount",
+			"route": "/",
+			"state": "Amount composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/log-amount.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/log-amount.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-photo",
+			"route": "/",
+			"state": "Photo or note composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/log-photo.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/log-photo.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-plan",
+			"route": "/",
+			"state": "Plan for tomorrow",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/log-plan.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/log-plan.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-connection",
+			"route": "/",
+			"state": "Connection composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/log-connection.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/log-connection.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-sleep",
+			"route": "/",
+			"state": "Sleep composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/log-sleep.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/log-sleep.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-slip",
+			"route": "/",
+			"state": "Slip composer of a habit to break",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/log-slip.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/log-slip.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habits",
+			"route": "/habits",
+			"state": "All habits",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habits.png",
+					"width": 1440,
+					"height": 1441
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habits.png",
+					"width": 390,
+					"height": 3735
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/habits.png",
+					"width": 1440,
+					"height": 1472
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/habits.png",
+					"width": 390,
+					"height": 3733
+				}
+			]
+		},
+		{
+			"id": "habits-break",
+			"route": "/habits?filter=break",
+			"state": "Filter: habits to break",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habits-break.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habits-break.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habits-archived-empty",
+			"route": "/habits?filter=archived",
+			"state": "Filter with no result",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habits-archived-empty.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habits-archived-empty.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-read",
+			"route": "/habits/demo-habit-read",
+			"state": "Reading tracker with a shelf",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-read.png",
+					"width": 1440,
+					"height": 4263
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-read.png",
+					"width": 390,
+					"height": 6282
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/habit-read.png",
+					"width": 1440,
+					"height": 4280
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/habit-read.png",
+					"width": 390,
+					"height": 6179
+				}
+			]
+		},
+		{
+			"id": "habit-meditate",
+			"route": "/habits/demo-habit-meditate",
+			"state": "Timer tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-meditate.png",
+					"width": 1440,
+					"height": 3329
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-meditate.png",
+					"width": 390,
+					"height": 5091
+				}
+			]
+		},
+		{
+			"id": "habit-journal",
+			"route": "/habits/demo-habit-journal",
+			"state": "Writing tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-journal.png",
+					"width": 1440,
+					"height": 3704
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-journal.png",
+					"width": 390,
+					"height": 5674
+				}
+			]
+		},
+		{
+			"id": "habit-expenses",
+			"route": "/habits/demo-habit-expenses",
+			"state": "Expense tracker with a budget",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-expenses.png",
+					"width": 1440,
+					"height": 3835
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-expenses.png",
+					"width": 390,
+					"height": 5794
+				}
+			]
+		},
+		{
+			"id": "habit-workout",
+			"route": "/habits/demo-habit-workout",
+			"state": "Workout tracker, weekly habit",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-workout.png",
+					"width": 1440,
+					"height": 3643
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-workout.png",
+					"width": 390,
+					"height": 5638
+				}
+			]
+		},
+		{
+			"id": "habit-pushups",
+			"route": "/habits/demo-habit-pushUps",
+			"state": "Amount tracker, missed twice",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-pushups.png",
+					"width": 1440,
+					"height": 3309
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-pushups.png",
+					"width": 390,
+					"height": 4976
+				}
+			]
+		},
+		{
+			"id": "habit-vegetables",
+			"route": "/habits/demo-habit-vegetables",
+			"state": "Photo tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-vegetables.png",
+					"width": 1440,
+					"height": 3386
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-vegetables.png",
+					"width": 390,
+					"height": 5021
+				}
+			]
+		},
+		{
+			"id": "habit-plan",
+			"route": "/habits/demo-habit-plan",
+			"state": "Planning tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-plan.png",
+					"width": 1440,
+					"height": 3595
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-plan.png",
+					"width": 390,
+					"height": 5267
+				}
+			]
+		},
+		{
+			"id": "habit-call",
+			"route": "/habits/demo-habit-call",
+			"state": "Connection tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-call.png",
+					"width": 1440,
+					"height": 3726
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-call.png",
+					"width": 390,
+					"height": 5615
+				}
+			]
+		},
+		{
+			"id": "habit-sleep",
+			"route": "/habits/demo-habit-sleep",
+			"state": "Sleep tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-sleep.png",
+					"width": 1440,
+					"height": 3592
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-sleep.png",
+					"width": 390,
+					"height": 5227
+				}
+			]
+		},
+		{
+			"id": "habit-water",
+			"route": "/habits/demo-habit-water",
+			"state": "Counted habit without a tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-water.png",
+					"width": 1440,
+					"height": 2499
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-water.png",
+					"width": 390,
+					"height": 4178
+				}
+			]
+		},
+		{
+			"id": "habit-doomscroll",
+			"route": "/habits/demo-habit-doomscroll",
+			"state": "Habit to break",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-doomscroll.png",
+					"width": 1440,
+					"height": 3107
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-doomscroll.png",
+					"width": 390,
+					"height": 4565
+				}
+			]
+		},
+		{
+			"id": "habit-menu",
+			"route": "/habits/demo-habit-read",
+			"state": "Actions of the habit page",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-menu.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-menu.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-book",
+			"route": "/habits/demo-habit-read",
+			"state": "Adding a book to the shelf",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-book.png",
+					"width": 1440,
+					"height": 1006
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-book.png",
+					"width": 390,
+					"height": 1001
+				}
+			]
+		},
+		{
+			"id": "habit-blueprint-slot",
+			"route": "/habits/demo-habit-water",
+			"state": "Editing one slot of the blueprint",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-blueprint-slot.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-blueprint-slot.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-tracker-settings",
+			"route": "/habits/demo-habit-expenses",
+			"state": "Tracker settings",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-tracker-settings.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-tracker-settings.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-attach-tracker",
+			"route": "/habits/demo-habit-water",
+			"state": "Choosing how to log a plain habit",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-attach-tracker.png",
+					"width": 1440,
+					"height": 1420
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-attach-tracker.png",
+					"width": 390,
+					"height": 1882
+				}
+			]
+		},
+		{
+			"id": "habit-log-amount",
+			"route": "/habits/demo-habit-water",
+			"state": "Setting the count of the day",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-log-amount.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-log-amount.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-delete",
+			"route": "/habits/demo-habit-read",
+			"state": "Confirming the deletion",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-delete.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-delete.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-note",
+			"route": "/",
+			"state": "Note of a habit's day",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-note.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-note.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "timer",
+			"route": "/habits/demo-habit-meditate/timer",
+			"state": "Before starting",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/timer.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/timer.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "timer-running",
+			"route": "/habits/demo-habit-meditate/timer",
+			"state": "30 seconds in",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/timer-running.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/timer-running.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "write",
+			"route": "/habits/demo-habit-journal/write",
+			"state": "Writing screen with some text",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/write.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/write.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-new-1-identity",
+			"route": "/habits/new?template=read",
+			"state": "Guided editor, step 1 of 6",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-new-1-identity.png",
+					"width": 1440,
+					"height": 1006
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-new-1-identity.png",
+					"width": 390,
+					"height": 1116
+				}
+			]
+		},
+		{
+			"id": "habit-new-2-what",
+			"route": "/habits/new?template=read",
+			"state": "Guided editor, step 2 of 6",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-new-2-what.png",
+					"width": 1440,
+					"height": 1534
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-new-2-what.png",
+					"width": 390,
+					"height": 2440
+				}
+			]
+		},
+		{
+			"id": "habit-new-3-obvious",
+			"route": "/habits/new?template=read",
+			"state": "Guided editor, step 3 of 6",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-new-3-obvious.png",
+					"width": 1440,
+					"height": 918
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-new-3-obvious.png",
+					"width": 390,
+					"height": 1094
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/habit-new-3-obvious.png",
+					"width": 1440,
+					"height": 918
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/habit-new-3-obvious.png",
+					"width": 390,
+					"height": 1094
+				}
+			]
+		},
+		{
+			"id": "habit-new-4-easy",
+			"route": "/habits/new?template=read",
+			"state": "Guided editor, step 4 of 6",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-new-4-easy.png",
+					"width": 1440,
+					"height": 1296
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-new-4-easy.png",
+					"width": 390,
+					"height": 1844
+				}
+			]
+		},
+		{
+			"id": "habit-new-5-satisfying",
+			"route": "/habits/new?template=read",
+			"state": "Guided editor, step 5 of 6",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-new-5-satisfying.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-new-5-satisfying.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-new-6-review",
+			"route": "/habits/new?template=read",
+			"state": "Guided editor, step 6 of 6",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-new-6-review.png",
+					"width": 1440,
+					"height": 923
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-new-6-review.png",
+					"width": 390,
+					"height": 1035
+				}
+			]
+		},
+		{
+			"id": "habit-new-error",
+			"route": "/habits/new",
+			"state": "Step 2 without a name",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-new-error.png",
+					"width": 1440,
+					"height": 1558
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-new-error.png",
+					"width": 390,
+					"height": 2464
+				}
+			]
+		},
+		{
+			"id": "habit-new-break",
+			"route": "/habits/new?kind=break",
+			"state": "Quick editor for a habit to break",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-new-break.png",
+					"width": 1440,
+					"height": 2756
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-new-break.png",
+					"width": 390,
+					"height": 3135
+				}
+			]
+		},
+		{
+			"id": "habit-edit",
+			"route": "/habits/demo-habit-read/edit",
+			"state": "Editing an existing habit",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-edit.png",
+					"width": 1440,
+					"height": 3758
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-edit.png",
+					"width": 390,
+					"height": 4534
+				}
+			]
+		},
+		{
+			"id": "habit-edit-icon",
+			"route": "/habits/demo-habit-read/edit",
+			"state": "Icon picker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/habit-edit-icon.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/habit-edit-icon.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "tasks",
+			"route": "/tasks",
+			"state": "All groups",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/tasks.png",
+					"width": 1440,
+					"height": 1426
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/tasks.png",
+					"width": 390,
+					"height": 1558
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/tasks.png",
+					"width": 1440,
+					"height": 1426
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/tasks.png",
+					"width": 390,
+					"height": 1558
+				}
+			]
+		},
+		{
+			"id": "tasks-repeat-menu",
+			"route": "/tasks",
+			"state": "Repeat options of the quick add",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/tasks-repeat-menu.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/tasks-repeat-menu.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "tasks-repeat-custom",
+			"route": "/tasks",
+			"state": "Custom repetition",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/tasks-repeat-custom.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/tasks-repeat-custom.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "tasks-date-picker",
+			"route": "/tasks",
+			"state": "Picking a date",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/tasks-date-picker.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/tasks-date-picker.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "task-new",
+			"route": "/tasks",
+			"state": "New task",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/task-new.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/task-new.png",
+					"width": 390,
+					"height": 913
+				}
+			]
+		},
+		{
+			"id": "task-edit",
+			"route": "/tasks",
+			"state": "Editing a task",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/task-edit.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/task-edit.png",
+					"width": 390,
+					"height": 923
+				}
+			]
+		},
+		{
+			"id": "task-series",
+			"route": "/tasks",
+			"state": "Editing a repeating task, with its history",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/task-series.png",
+					"width": 1440,
+					"height": 1017
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/task-series.png",
+					"width": 390,
+					"height": 1161
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/task-series.png",
+					"width": 1440,
+					"height": 1017
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/task-series.png",
+					"width": 390,
+					"height": 1135
+				}
+			]
+		},
+		{
+			"id": "journal",
+			"route": "/journal",
+			"state": "Timeline",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal.png",
+					"width": 1440,
+					"height": 2379
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal.png",
+					"width": 390,
+					"height": 2863
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/journal.png",
+					"width": 1440,
+					"height": 2463
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/journal.png",
+					"width": 390,
+					"height": 2692
+				}
+			]
+		},
+		{
+			"id": "journal-no-results",
+			"route": "/journal?q=zzz",
+			"state": "Search with no result",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-no-results.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-no-results.png",
+					"width": 390,
+					"height": 1083
+				}
+			]
+		},
+		{
+			"id": "journal-new",
+			"route": "/journal/new",
+			"state": "Choosing what to write",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-new.png",
+					"width": 1440,
+					"height": 1015
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-new.png",
+					"width": 390,
+					"height": 1251
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/journal-new.png",
+					"width": 1440,
+					"height": 1035
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/journal-new.png",
+					"width": 390,
+					"height": 1197
+				}
+			]
+		},
+		{
+			"id": "journal-new-pick-habit",
+			"route": "/journal/new?kind=contract",
+			"state": "Choosing the habit of a contract",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-new-pick-habit.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-new-pick-habit.png",
+					"width": 390,
+					"height": 1299
+				}
+			]
+		},
+		{
+			"id": "journal-new-evidence",
+			"route": "/journal/new?kind=evidence&identity=demo-identity-reader",
+			"state": "Blank entry: evidence",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-new-evidence.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-new-evidence.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "journal-new-awareness",
+			"route": "/journal/new?kind=awareness",
+			"state": "Blank entry: awareness",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-new-awareness.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-new-awareness.png",
+					"width": 390,
+					"height": 928
+				}
+			]
+		},
+		{
+			"id": "journal-new-recovery",
+			"route": "/journal/new?kind=recovery&habit=demo-habit-pushUps",
+			"state": "Blank entry: recovery",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-new-recovery.png",
+					"width": 1440,
+					"height": 1216
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-new-recovery.png",
+					"width": 390,
+					"height": 1338
+				}
+			]
+		},
+		{
+			"id": "journal-new-checkin",
+			"route": "/journal/new?kind=checkin&habit=demo-habit-read",
+			"state": "Blank entry: checkin",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-new-checkin.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-new-checkin.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "journal-new-contract",
+			"route": "/journal/new?kind=contract&habit=demo-habit-workout",
+			"state": "Blank entry: contract",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-new-contract.png",
+					"width": 1440,
+					"height": 1034
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-new-contract.png",
+					"width": 390,
+					"height": 1096
+				}
+			]
+		},
+		{
+			"id": "journal-new-belief",
+			"route": "/journal/new?kind=belief",
+			"state": "Blank entry: belief",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-new-belief.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-new-belief.png",
+					"width": 390,
+					"height": 980
+				}
+			]
+		},
+		{
+			"id": "journal-new-review",
+			"route": "/journal/new?kind=review&scope=week",
+			"state": "Blank entry: review",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-new-review.png",
+					"width": 1440,
+					"height": 1870
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-new-review.png",
+					"width": 390,
+					"height": 2060
+				}
+			]
+		},
+		{
+			"id": "journal-new-integrity",
+			"route": "/journal/new?kind=integrity",
+			"state": "Blank entry: integrity",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-new-integrity.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-new-integrity.png",
+					"width": 390,
+					"height": 998
+				}
+			]
+		},
+		{
+			"id": "journal-new-note",
+			"route": "/journal/new?kind=note",
+			"state": "Blank entry: note",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-new-note.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-new-note.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "journal-entry-contract",
+			"route": "/journal/demo-journal-5",
+			"state": "Signed contract",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-entry-contract.png",
+					"width": 1440,
+					"height": 1103
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-entry-contract.png",
+					"width": 390,
+					"height": 1205
+				}
+			]
+		},
+		{
+			"id": "journal-entry-review",
+			"route": "/journal/demo-journal-7",
+			"state": "Review with the numbers of its period",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/journal-entry-review.png",
+					"width": 1440,
+					"height": 1840
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/journal-entry-review.png",
+					"width": 390,
+					"height": 2030
+				}
+			]
+		},
+		{
+			"id": "identity",
+			"route": "/identity",
+			"state": "With votes",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/identity.png",
+					"width": 1440,
+					"height": 3657
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/identity.png",
+					"width": 390,
+					"height": 5492
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/identity.png",
+					"width": 1440,
+					"height": 3678
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/identity.png",
+					"width": 390,
+					"height": 5370
+				}
+			]
+		},
+		{
+			"id": "identity-edit",
+			"route": "/identity",
+			"state": "Editing an identity",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/identity-edit.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/identity-edit.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "identity-delete",
+			"route": "/identity",
+			"state": "Confirming the deletion",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/identity-delete.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/identity-delete.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "insights",
+			"route": "/insights",
+			"state": "Last 30 days",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/insights.png",
+					"width": 1440,
+					"height": 2036
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/insights.png",
+					"width": 390,
+					"height": 2871
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/insights.png",
+					"width": 1440,
+					"height": 2036
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/insights.png",
+					"width": 390,
+					"height": 2879
+				}
+			]
+		},
+		{
+			"id": "insights-year",
+			"route": "/insights?range=365",
+			"state": "Last year",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/insights-year.png",
+					"width": 1440,
+					"height": 2036
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/insights-year.png",
+					"width": 390,
+					"height": 2871
+				}
+			]
+		},
+		{
+			"id": "scorecard",
+			"route": "/scorecard",
+			"state": "With behaviors",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/scorecard.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/scorecard.png",
+					"width": 390,
+					"height": 1310
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/scorecard.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/scorecard.png",
+					"width": 390,
+					"height": 1266
+				}
+			]
+		},
+		{
+			"id": "you",
+			"route": "/you",
+			"state": "Menu of the You tab",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/you.png",
+					"width": 390,
+					"height": 1030
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/you.png",
+					"width": 390,
+					"height": 1030
+				}
+			]
+		},
+		{
+			"id": "settings",
+			"route": "/settings",
+			"state": "Signed out",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/settings.png",
+					"width": 1440,
+					"height": 2437
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/settings.png",
+					"width": 390,
+					"height": 3113
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/settings.png",
+					"width": 1440,
+					"height": 2545
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/settings.png",
+					"width": 390,
+					"height": 3067
+				}
+			]
+		},
+		{
+			"id": "settings-reset",
+			"route": "/settings",
+			"state": "Confirming the reset",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/settings-reset.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/settings-reset.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "not-found",
+			"route": "/nowhere",
+			"state": "Unknown address",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/not-found.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/not-found.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "palette",
+			"route": "/",
+			"state": "Command palette",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/palette.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/palette.png",
+					"width": 1440,
+					"height": 900
+				}
+			]
+		},
+		{
+			"id": "shortcuts",
+			"route": "/",
+			"state": "Keyboard shortcuts",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/shortcuts.png",
+					"width": 1440,
+					"height": 900
+				}
+			]
+		},
+		{
+			"id": "four-laws",
+			"route": "/settings",
+			"state": "The four laws of behavior change",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/four-laws.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/four-laws.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "create-sheet",
+			"route": "/",
+			"state": "The + of the tab bar",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/create-sheet.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/create-sheet.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "account-signed-out",
+			"route": "/account",
+			"state": "Signed out",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/account-signed-out.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/account-signed-out.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/account-signed-out.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/account-signed-out.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "auth-sign-in",
+			"route": "/account",
+			"state": "Sign in",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/auth-sign-in.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/auth-sign-in.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "auth-sign-up",
+			"route": "/account",
+			"state": "Create account",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/auth-sign-up.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/auth-sign-up.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/auth-sign-up.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/auth-sign-up.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "auth-self-hosted",
+			"route": "/account",
+			"state": "Sign in to another server",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/auth-self-hosted.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/auth-self-hosted.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "auth-error",
+			"route": "/account",
+			"state": "Wrong password",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/auth-error.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/auth-error.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "account",
+			"route": "/account",
+			"state": "Signed in",
+			"data": "account",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/account.png",
+					"width": 1440,
+					"height": 1905
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/account.png",
+					"width": 390,
+					"height": 2473
+				},
+				{
+					"set": "desktop-pt-BR-dark",
+					"file": "desktop-pt-BR-dark/account.png",
+					"width": 1440,
+					"height": 1941
+				},
+				{
+					"set": "mobile-en-light",
+					"file": "mobile-en-light/account.png",
+					"width": 390,
+					"height": 2399
+				}
+			]
+		},
+		{
+			"id": "settings-signed-in",
+			"route": "/settings",
+			"state": "Signed in",
+			"data": "account",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/settings-signed-in.png",
+					"width": 1440,
+					"height": 2672
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/settings-signed-in.png",
+					"width": 390,
+					"height": 3302
+				}
+			]
+		},
+		{
+			"id": "account-change-password",
+			"route": "/account",
+			"state": "Changing the password",
+			"data": "account",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/account-change-password.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/account-change-password.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "ai-consent",
+			"route": "/account",
+			"state": "Turning on AI suggestions",
+			"data": "account",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/ai-consent.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/ai-consent.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "auth-merge",
+			"route": "/account",
+			"state": "Signing in on a device that already has data",
+			"data": "second-device",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/auth-merge.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/auth-merge.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "account-delete",
+			"route": "/account",
+			"state": "Confirming the deletion of the account",
+			"data": "account",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "desktop-en-light",
+					"file": "desktop-en-light/account-delete.png",
+					"width": 1440,
+					"height": 900
+				},
+				{
+					"set": "mobile-pt-BR-dark",
+					"file": "mobile-pt-BR-dark/account-delete.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		}
+	]
+}

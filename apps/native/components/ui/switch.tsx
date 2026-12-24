@@ -21,6 +21,7 @@ const W = 50;
 const H = 30;
 const KNOB = 24;
 
+// pen.dev: uuia3 "Native/Switch"
 /** A calm, consistent switch on both platforms. */
 export function Switch({
 	value,

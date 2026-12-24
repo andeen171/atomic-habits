@@ -32,6 +32,7 @@ export type IconButtonProps = ComponentProps<"button"> &
 		asChild?: boolean;
 	};
 
+// pen.dev: trq7s "UI/IconButton"
 export function IconButton({
 	label,
 	tooltip = true,

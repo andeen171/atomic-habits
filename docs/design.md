@@ -13,6 +13,11 @@ The v2 behaviour of every screen is specified in `docs/specs/atomic-v2.md` (and 
 annexes); this document keeps the principles, the visual language and the
 component and screen inventory in sync with it.
 
+The drawings live in pen.dev files under `docs/design/`: see
+[docs/design/README.md](design/README.md) for the component library and the
+screens, and `docs/platforms/{web,native}/DESIGN_MAP.md` for which frame maps to
+which file.
+
 This document is the source of truth for **what** we build and **how it should
 feel**. The shared engine lives in `packages/core` — never re-implement habit
 logic, copy or colors in an app.

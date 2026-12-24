@@ -15,6 +15,8 @@ interface DialogContentProps extends ComponentProps<typeof DialogPrimitive.Conte
 
 const sizes = { sm: "md:max-w-[420px]", md: "md:max-w-[560px]", lg: "md:max-w-[720px]" };
 
+// pen.dev: XgTX2 "UI/Dialog"
+// pen.dev: fEdNi "UI/Sheet"
 /**
  * Bottom sheet on mobile (grabber, xxl radius), centered dialog on desktop
  * (xl radius, max 560px). Both sit on the palette scrim.

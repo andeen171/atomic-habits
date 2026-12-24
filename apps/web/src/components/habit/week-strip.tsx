@@ -23,6 +23,7 @@ interface WeekStripProps {
 const SIZE = 36;
 const STROKE = 3;
 
+// pen.dev: Y8cg5 "Habit/WeekStrip"
 /** Seven mini rings for the week (respects week start); past days are editable. */
 export function WeekStrip({ selected, onSelect }: WeekStripProps) {
 	const { t, at } = useT();

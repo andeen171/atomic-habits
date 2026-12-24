@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import type { ComponentProps } from "react";
 
+// pen.dev: eRohb "UI/Kbd"
 export function Kbd({ className, ...props }: ComponentProps<"kbd">) {
 	return (
 		<kbd

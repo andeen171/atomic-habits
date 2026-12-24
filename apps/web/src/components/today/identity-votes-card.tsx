@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { useIdentityStats, useText } from "@atomic/core/react";
 import { Link } from "@tanstack/react-router";
 
+// pen.dev: KKtCl "Today/IdentityVotes"
 /** Compact identity votes for the Today rail. */
 export function IdentityVotesCard({ className }: { className?: string }) {
 	const { t, at } = useT();

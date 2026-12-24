@@ -25,6 +25,7 @@ export interface ButtonProps {
 
 const heights: Record<ButtonSize, number> = { lg: 54, md: 46, sm: 36 };
 
+// pen.dev: Xj6Af "Native/Button"
 export function Button({
 	label,
 	onPress,
