@@ -28,6 +28,7 @@ import { JournalKindIcon } from "./kind-icon";
 /** How many entries the Identity page's Journal section lists. */
 const RECENT = 5;
 
+// pen.dev: ahnEk "Identity/Values"
 /**
  * "Your values" (Annex J §1.5): the newest Integrity Report's values,
  * clamped to three lines, its date and a link to the report. Hidden until

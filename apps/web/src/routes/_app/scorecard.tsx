@@ -19,6 +19,8 @@ export const Route = createFileRoute("/_app/scorecard")({
 	component: ScorecardScreen,
 });
 
+// pen.dev: Z8OZxK "Scorecard desktop"
+// pen.dev: jnfVR "Scorecard mobile"
 function ScorecardScreen() {
 	const { t } = useT();
 	const items = useScorecard();
@@ -65,6 +67,7 @@ function ScorecardScreen() {
 	);
 }
 
+// pen.dev: j1jtnY "Scorecard/Summary"
 function ScorecardSummary({
 	counts,
 	total,
@@ -93,6 +96,7 @@ function ScorecardSummary({
 	);
 }
 
+// pen.dev: ofvwK "Scorecard/Add"
 function AddBehavior() {
 	const { t } = useT();
 	const actions = useActions();
@@ -222,6 +226,7 @@ function RatingPicker({
 }
 
 // pen.dev: kNMV0 "Scorecard/Row"
+// pen.dev: r7Y2g "Scorecard/RowMobile"
 function ScorecardRow({ item }: { item: ScorecardItem }) {
 	const { t, at } = useT();
 	const actions = useActions();

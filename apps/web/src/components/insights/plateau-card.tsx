@@ -14,6 +14,7 @@ interface PlateauCardProps {
 }
 
 // pen.dev: IQl1u "Insights/Plateau"
+// pen.dev: iAnEA "Insights/PlateauMobile"
 /**
  * The Plateau of Latent Potential (Annex H §1.6, item 9), directly under the
  * 1% chart: the book's explainer as a warm highlight, plus a personal line

@@ -24,6 +24,8 @@ export const Route = createFileRoute("/_app/habits/")({
 	component: HabitsScreen,
 });
 
+// pen.dev: YdW0c "Habits desktop"
+// pen.dev: HgIMw "Habits mobile"
 function HabitsScreen() {
 	const { t } = useT();
 	const navigate = useNavigate();

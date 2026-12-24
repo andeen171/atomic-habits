@@ -45,6 +45,8 @@ export const Route = createFileRoute("/_app/insights")({
 	component: InsightsScreen,
 });
 
+// pen.dev: hWX06 "Insights desktop"
+// pen.dev: IW12E "Insights mobile"
 function InsightsScreen() {
 	const { t, at } = useT();
 	const navigate = useNavigate();
@@ -182,6 +184,7 @@ function MonthsWonTile({ won, total }: { won: number; total: number }) {
 	);
 }
 
+// pen.dev: cmCYa "Insights/Compound"
 /**
  * The three futures (Annex H §1.4): the book's line, a three-item legend and
  * the chart. With no journey yet (no habits, or the first one started today)

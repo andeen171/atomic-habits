@@ -14,6 +14,8 @@ export const Route = createFileRoute("/_app/identity")({
 	component: IdentityScreen,
 });
 
+// pen.dev: B0OWXp "Identity desktop"
+// pen.dev: CuXZW "Identity mobile"
 /**
  * Identity (spec §5.7, Annex J §1.5): the book's "identity first" principle
  * (D60), your values from the newest Integrity Report, each identity with

@@ -4,12 +4,14 @@ Read this before changing a frame to match the app, or the other way around.
 
 ## Getting the print
 
-There are no versioned captures yet (TTK-1231). Take your own:
+`apps/e2e/screens/` has a capture of every web screen; `manifest.json` there gives the route and
+the state of each. The sets and how to take them again: [apps/e2e/README.md](../../apps/e2e/README.md).
 
-1. `bun dev:web`, then "Explore with sample data" on the empty Today screen.
-2. Fix the clock (the drawn screens use Wednesday, 2026-10-14, 09:30): the sample data depends on
-   the date.
-3. Full page, 2x, at 1440 or 390, in light and dark.
+- Compare a frame with the English sets, `desktop-en-light` and `mobile-en-light`: the frames are
+  in English, with the same sample data and day (Wednesday, 2026-10-14).
+- `mobile-en-light` only has the main screens. For the others, and for dark in English, take your
+  own print: `bun dev:web`, "Explore with sample data", the clock fixed on that day, full page.
+- The native app has no captures.
 
 Put the frame's export and the print side by side, at the same scale.
 
@@ -30,7 +32,10 @@ Numbers in a frame must add up. "1 of 10 done" means ten habits due, one of them
 Don't chase these:
 
 - Arcs end flat; the app's are round.
-- Text metrics differ a little, so a line can wrap one word earlier.
+- Text metrics differ a little, so a line can wrap one word earlier or later.
+- Text can't flow around other text: the title of `Principle/Inline` sits on its own line, and in the
+  app the paragraph starts beside it.
+- A shadow has no spread: the `+` of the tab bar uses a smaller blur instead.
 - A CSS border takes 1px of layout and a stroke takes none: a card can be 2px shorter.
 - Fixed and sticky elements sit at a chosen place: the sidebar is one viewport high (900) and the
   phone's tab bar is at the end of the frame.

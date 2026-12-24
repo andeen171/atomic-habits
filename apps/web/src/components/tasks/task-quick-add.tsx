@@ -21,6 +21,7 @@ import { taskDateLabel } from "./task-date";
 
 type DateChoice = "today" | "tomorrow" | "someday" | "pick";
 
+// pen.dev: RNze5 "Task/QuickAdd"
 /** Quick add bar with date chips, priority and repeat — Enter adds. */
 export function TaskQuickAdd({ autoFocus }: { autoFocus?: boolean }) {
 	const { t } = useT();

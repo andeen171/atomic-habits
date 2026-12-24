@@ -90,6 +90,7 @@ function StrengthRow({ habit, strength }: { habit: Habit; strength: number }) {
 	);
 }
 
+// pen.dev: gCzlO "Insights/CleanRun"
 function FreeRow({ habit, stats }: Ranked) {
 	const { t } = useT();
 	const text = useText();

@@ -24,6 +24,7 @@ export interface SetupTasksCardProps {
 	habit: Habit;
 }
 
+// pen.dev: aWY4R "Habit/SetupTasks"
 /**
  * The habit page's "Setup tasks" card (Annex T §4.5, spec §5.3 item 6):
  * the habit's tasks grouped by law (the inverse laws for break habits,
