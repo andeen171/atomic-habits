@@ -32,6 +32,8 @@ import { taskDateLabel } from "./task-date";
 import { PriorityMenu } from "./task-quick-add";
 import { useOccurrenceActions } from "./use-occurrence-actions";
 
+// pen.dev: kJOQ0 "New task desktop"
+// pen.dev: NU9Fj "New task mobile"
 /**
  * Create / edit a task (Annex T §4.3): title, notes, date (the start of a
  * series), repeat, time, priority and the habit it supports. A series also
@@ -68,6 +70,8 @@ export function TaskDialog() {
 	);
 }
 
+// pen.dev: Oiss3 "Task series desktop"
+// pen.dev: XzTsc "Task series mobile"
 function TaskForm({ onDone }: { onDone(): void }) {
 	const { t } = useT();
 	const text = useText();
@@ -389,6 +393,7 @@ function Notice({ icon, children }: { icon: ReactNode; children: ReactNode }) {
 
 type OccurrenceView = "open" | "done" | "skipped" | "missed" | "projected";
 
+// pen.dev: wZ1xr "Task/Occurrence"
 /** "This occurrence · Monday, October 12": its state and Done / Skip this time / Mark as not done. */
 function OccurrenceBar({
 	task,

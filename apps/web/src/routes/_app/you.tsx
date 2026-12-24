@@ -14,6 +14,7 @@ export const Route = createFileRoute("/_app/you")({
 	component: YouScreen,
 });
 
+// pen.dev: qK5lI "You mobile"
 /** Mobile hub: identities summary and links to Insights, Scorecard and Settings. */
 function YouScreen() {
 	const { t, at } = useT();

@@ -26,6 +26,7 @@ interface SeriesHistoryProps {
 	logs: readonly TaskLog[];
 }
 
+// pen.dev: jJ4DQ "Task/SeriesHistory"
 /**
  * A series' history (Annex T §4.3): "Done N times", a strip of the latest
  * occurrences (● done, ○ missed, – skipped, each with text for screen

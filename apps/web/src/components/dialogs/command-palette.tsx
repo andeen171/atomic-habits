@@ -54,6 +54,7 @@ function paletteScore(label: string, query: string): number {
 	return l.includes(q) ? 2 : 0;
 }
 
+// pen.dev: L23B1z "Command palette desktop"
 /** ⌘K / Ctrl+K: actions, navigation and habits. */
 export function CommandPalette() {
 	const { t, at } = useT();
@@ -226,6 +227,7 @@ export function CommandPalette() {
 	);
 }
 
+// pen.dev: kVdcU "Nav/PaletteItem"
 function PaletteItem({ entry, onSelect }: { entry: PaletteEntry; onSelect(): void }) {
 	return (
 		<Command.Item

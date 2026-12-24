@@ -261,6 +261,8 @@ function TodayHeader({ day, today, score }: { day: DayKey; today: DayKey; score:
 	);
 }
 
+// pen.dev: rHeyJ "Today empty desktop"
+// pen.dev: FKURT "Today empty mobile"
 /**
  * No active habits. First run: invite the first habit (and sample data).
  * Everything archived: say so and point at the Archived filter. The day's

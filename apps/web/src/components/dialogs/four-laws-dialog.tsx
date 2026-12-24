@@ -6,6 +6,8 @@ import { Dialog, DialogBody, DialogContent, DialogHeader } from "../ui/dialog";
 
 const LAWS = [1, 2, 3, 4] as const;
 
+// pen.dev: CwMHo "Four laws desktop"
+// pen.dev: jUkYS "Four laws mobile"
 /** A short explainer of the four laws, built from the shared principles. */
 export function FourLawsDialog() {
 	const { t, at } = useT();

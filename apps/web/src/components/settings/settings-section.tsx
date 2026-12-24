@@ -9,6 +9,7 @@ interface SettingsSectionProps {
 	children: ReactNode;
 }
 
+// pen.dev: XJCFz "Settings/Section"
 export function SettingsSection({ id, title, description, badge, children }: SettingsSectionProps) {
 	return (
 		<section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="scroll-mt-6">
@@ -39,6 +40,7 @@ interface SettingsRowProps {
 	className?: string;
 }
 
+// pen.dev: kIYRg "Settings/Row"
 export function SettingsRow({
 	label,
 	hint,

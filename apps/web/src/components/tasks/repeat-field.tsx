@@ -121,6 +121,7 @@ export interface RepeatFieldProps {
 	className?: string;
 }
 
+// pen.dev: J3n14 "Repeat menu desktop"
 export function RepeatField({
 	value,
 	onChange,
@@ -266,6 +267,7 @@ export function RepeatField({
 	);
 }
 
+// pen.dev: wLWVp "UI/MenuRadioItem"
 function RadioItem({
 	value,
 	onSelect,
@@ -291,6 +293,8 @@ function RadioItem({
 	);
 }
 
+// pen.dev: s3Y55K "Custom repeat desktop"
+// pen.dev: mXhhp "Custom repeat mobile"
 /** Quick add's "Custom…": the same editor in a small dialog, applied on Done. */
 function RepeatDialog({
 	open,

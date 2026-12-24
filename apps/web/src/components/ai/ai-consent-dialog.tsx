@@ -20,6 +20,8 @@ import {
 import { Switch } from "../ui/switch";
 import { AiBadge, useAi } from "./ai-ui";
 
+// pen.dev: u75J9s "AI consent desktop"
+// pen.dev: GfgMz "AI consent mobile"
 /**
  * "Turn on AI suggestions?" (Annex C §1.6, LGPD art. 8): what is sent, where
  * it goes, that nothing is stored or used for training, the daily limit and
@@ -152,6 +154,7 @@ function ConsentContent({ onDone }: { onDone(granted: boolean): void }) {
 	);
 }
 
+// pen.dev: o6AKnM "Account/ConsentPoint"
 function Point({ icon, children }: { icon: ReactNode; children: ReactNode }) {
 	return (
 		<li className="flex items-start gap-3 text-ink text-small leading-snug">

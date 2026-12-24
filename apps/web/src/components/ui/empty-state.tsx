@@ -57,6 +57,7 @@ interface EmptyStateProps {
 }
 
 // pen.dev: hiLhf "UI/EmptyState"
+// pen.dev: jtzTA "UI/EmptyStateCompact"
 export function EmptyState({
 	title,
 	body,

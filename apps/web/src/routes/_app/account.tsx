@@ -38,6 +38,8 @@ export const Route = createFileRoute("/_app/account")({
 	component: AccountScreen,
 });
 
+// pen.dev: mPS7W "Account desktop"
+// pen.dev: D5JZn "Account mobile"
 /**
  * The Account page (Annex C §4, spec §5.9). Signed in: plan and usage,
  * the AI assistant (when the server has AI), sync, profile, security
@@ -96,6 +98,8 @@ function AccountScreen() {
 	);
 }
 
+// pen.dev: g0LrgU "Account signed out desktop"
+// pen.dev: XVj1M "Account signed out mobile"
 function SignedOutHero() {
 	const { t } = useT();
 	return (

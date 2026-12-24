@@ -25,6 +25,7 @@ function useShortcutList() {
 	return { rows, then };
 }
 
+// pen.dev: XOCAc "UI/ShortcutRow"
 export function ShortcutList() {
 	const { rows, then } = useShortcutList();
 	return (
@@ -49,6 +50,7 @@ export function ShortcutList() {
 	);
 }
 
+// pen.dev: hLYUS "Keyboard shortcuts desktop"
 export function ShortcutsDialog() {
 	const { t } = useT();
 	const open = useUI((s) => s.shortcutsOpen);
