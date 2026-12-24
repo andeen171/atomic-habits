@@ -202,6 +202,7 @@ function PlanChips({ plans, action }: { plans: Planned[]; action: string }) {
 	);
 }
 
+// pen.dev: j2P3Be "Today/NeverMissTwice"
 /**
  * "Never miss twice" — gentle and specific, never guilt. Each habit at risk
  * gets its comeback plan for the miss (Annex J §1.5): the plan itself with
@@ -229,6 +230,7 @@ export function NeverMissTwiceBanner({ items }: { items: AgendaItem[] }) {
 	);
 }
 
+// pen.dev: ytHpW "Today/FreshStart"
 /**
  * Two misses in a row: begin again. The body is general, so the habit is
  * always named — one habit as a chip beside "Plan a fresh start" (or its

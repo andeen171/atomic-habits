@@ -48,6 +48,8 @@ const NUDGE_KIND: Record<NonNullable<JournalNudge>["type"], JournalKind> = {
 	evidence: "evidence",
 };
 
+// pen.dev: H5pug "Journal/Nudge"
+// pen.dev: SNEep "Journal/ContractNudge"
 /**
  * A Today card (`<section aria-labelledby>`, Annex J §4): "Journal" with the
  * period or day it's about, the title, the body and the call to action (the

@@ -32,6 +32,7 @@ interface Box {
 	width: number;
 }
 
+// pen.dev: J4mnkq "Native/SegmentedControl"
 /**
  * Segmented control with a springy sliding thumb. Segments share the free
  * space but never shrink below their label; when the labels don't fit (long

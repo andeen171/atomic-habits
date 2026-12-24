@@ -4,6 +4,7 @@ import type { HabitColor } from "@atomic/core";
 
 const MAX_DOTS = 200;
 
+// pen.dev: ikvfu "Identity/AtomField"
 /** A field of small "atoms": one per vote, scaled down past 200. Recent votes glow. */
 export function AtomField({
 	votes,

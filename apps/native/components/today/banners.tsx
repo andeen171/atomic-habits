@@ -59,6 +59,7 @@ function openPlan({ item, plan }: Planned) {
 	router.push({ pathname: "/journal/editor", params });
 }
 
+// pen.dev: cIdQv "Native/Banner"
 function Banner({
 	tone,
 	icon: Icon,

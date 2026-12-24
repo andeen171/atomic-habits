@@ -44,6 +44,7 @@ interface JournalKindIconProps {
 	className?: string;
 }
 
+// pen.dev: Byvh4 "Journal/KindIcon"
 /**
  * A kind's icon on a tile tinted with its accent (habit color tokens, so it
  * follows light and dark mode). Decorative: the kind's name is always shown

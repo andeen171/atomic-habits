@@ -18,7 +18,12 @@
 		"db:push": "turbo -F server db:push",
 		"db:studio": "turbo -F server db:studio",
 		"db:generate": "turbo -F server db:generate",
-		"db:migrate": "turbo -F server db:migrate"
+		"db:migrate": "turbo -F server db:migrate",
+		"pen": "bun scripts/pen.ts",
+		"pen:lint": "bun scripts/pen-lint.ts",
+		"pen:spot": "bun scripts/pen-lint.ts --spot",
+		"pen:audit": "bun scripts/pen-audit.ts",
+		"pen:inventory": "bun scripts/pen-inventory.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "1.9.4",

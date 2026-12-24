@@ -48,6 +48,7 @@ export interface HabitRowProps {
 	last?: boolean;
 }
 
+// pen.dev: I7GDc3 "Native/HabitRow"
 /**
  * Today row: ring (tap = log), name, secondary line, the month's pace hint
  * ("+2 pages/day wins October", today only) and the streak chip. Once a count

@@ -56,6 +56,8 @@ export const Route = createFileRoute("/_app/")({
 	component: TodayScreen,
 });
 
+// pen.dev: HiGu9 "Today desktop"
+// pen.dev: CnvAj "Today mobile"
 function TodayScreen() {
 	const { t } = useT();
 	const today = useToday();

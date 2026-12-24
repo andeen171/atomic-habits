@@ -6,6 +6,7 @@ import { ChevronRight, ListPlus, NotebookPen, Orbit } from "lucide-react";
 import type { ReactNode } from "react";
 import { Dialog, DialogBody, DialogContent, DialogHeader } from "../ui/dialog";
 
+// pen.dev: T1k2wI "Nav/CreateSheet"
 /** Mobile ⊕: a new habit, a new task or a journal entry. */
 export function CreateSheet() {
 	const { t, at } = useT();
@@ -61,6 +62,7 @@ interface CreateOptionProps {
 	onClick(): void;
 }
 
+// pen.dev: WZH3L "Nav/CreateOption"
 function CreateOption({ icon, title, body, onClick }: CreateOptionProps) {
 	return (
 		<button

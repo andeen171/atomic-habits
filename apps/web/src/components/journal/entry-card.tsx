@@ -56,6 +56,7 @@ export function journalCardLabel(t: Translator, kind: string, date: string, prev
 	return preview ? t.t("journal.card.label", { kind, date, preview }) : `${kind}, ${date}`;
 }
 
+// pen.dev: JUOTx "Journal/Pill"
 /** A small pill on a card: link chips (identity, habit) and status badges. */
 export function CardPill({
 	children,
@@ -99,6 +100,7 @@ export interface EntryCardProps {
 
 const CLAMP = { 1: "line-clamp-1", 2: "line-clamp-2", 3: "line-clamp-3" } as const;
 
+// pen.dev: RkbsO "Journal/EntryCard"
 /**
  * A journal entry in a list (Annex J §4): the kind's icon and name, the day,
  * the first answer as a preview, the identity and habit it's linked to

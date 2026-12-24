@@ -9,6 +9,7 @@ import { ChevronDown, EyeOff, Quote } from "lucide-react";
 import { type RefObject, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { IconButton } from "../ui/icon-button";
 
+// pen.dev: v2F8I0 "Principle/Hero"
 /**
  * The principle of the day, at the top of Today (item 8; spec §5.1, Annex H
  * §1.5). It follows the viewed day and can be hidden for that day, which
@@ -222,6 +223,7 @@ function CompactPrinciple({ principle, contentId, hideRef, onHide }: PrincipleVi
 	);
 }
 
+// pen.dev: iew86 "Principle/LawChip"
 /** Laws 1–4 use the law's name, law 5 "Breaking"; it opens the four-laws explainer. */
 export function LawChip({ law }: { law: Principle["law"] }) {
 	const { t, at } = useT();

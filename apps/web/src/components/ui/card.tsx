@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import type { ComponentProps, ReactNode } from "react";
 
+// pen.dev: m8MUzZ "UI/Card"
 export function Card({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div

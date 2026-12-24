@@ -11,6 +11,7 @@ interface StatTileProps {
 	serif?: boolean;
 }
 
+// pen.dev: mnL7h "UI/StatTile"
 /**
  * Label, big value, optional hint. Placed in a CSS grid, each tile spans two
  * of the parent's rows through a subgrid (label | value + hint), so every

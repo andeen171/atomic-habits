@@ -32,6 +32,7 @@ export interface BlueprintBoardProps {
 
 const LAWS: readonly BlueprintLaw[] = [1, 2, 3, 4];
 
+// pen.dev: mHmVe "Habit/BlueprintBoard"
 /**
  * The habit's blueprint as a board (item 5; spec §5.3, D14, Annex H §1.3):
  * four law columns headed "law · stage" (the inverse laws for break habits).
@@ -273,6 +274,7 @@ function displayValue(habit: Habit, slot: BlueprintSlot, text: TextApi): string 
 	return text.habit(habit, slot.field);
 }
 
+// pen.dev: L7lnqP "Habit/LawBadge"
 /** The law's number, filled in the habit's colour once every slot of the law is in place. */
 function LawBadge({ law, filled, total }: { law: BlueprintLaw; filled: number; total: number }) {
 	return (

@@ -5,6 +5,7 @@ import type { ComponentProps } from "react";
 export const Popover = PopoverPrimitive.Root;
 export const PopoverTrigger = PopoverPrimitive.Trigger;
 
+// pen.dev: G1R48C "UI/Popover"
 export function PopoverContent({
 	className,
 	align = "start",

@@ -21,6 +21,7 @@ export function useRunningTimer(): TimerState | null {
 	return timer && canTime(habit) ? timer : null;
 }
 
+// pen.dev: l38n5y "Habit/RunningTimer"
 /**
  * Today's "Meditate · 03:12 — Back to timer" card while a timer runs (spec
  * §5.1, Annex K §4.1). The clock ticks; paused and time's-up timers say so

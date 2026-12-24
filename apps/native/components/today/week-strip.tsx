@@ -27,6 +27,7 @@ export interface WeekStripProps {
 	onSelect: (day: DayKey) => void;
 }
 
+// pen.dev: T220l "Native/WeekStrip"
 /** Seven mini day rings for the week; swipe or use arrows to browse past weeks. */
 export function WeekStrip({ selected, onSelect }: WeekStripProps) {
 	const t = useT();

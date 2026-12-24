@@ -35,6 +35,7 @@ function focusRef(ref: RefObject<View | null>) {
 	if (handle) AccessibilityInfo.setAccessibilityFocus(handle);
 }
 
+// pen.dev: AEZKt "Native/PrincipleCard"
 /**
  * The principle of the day, right under Today's header (item 8; spec §6,
  * Annex H §1.5). Always compact on native: a quote glyph, the law chip, the

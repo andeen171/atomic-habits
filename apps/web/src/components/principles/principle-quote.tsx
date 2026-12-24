@@ -13,6 +13,8 @@ export interface PrincipleQuoteProps {
 	className?: string;
 }
 
+// pen.dev: kAtWd "Principle/Quote"
+// pen.dev: w9aY2c "Principle/Inline"
 /**
  * One of the book's principles, quoted (item 8; spec §5.3, D60): a card at
  * the top of Identity and Journal, and an inline band in the blueprint

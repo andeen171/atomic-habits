@@ -31,6 +31,7 @@ export interface MonthGoalCardProps {
 /** Complete months shown in the "Months won" strip (D62). */
 const STRIP_MONTHS = 6;
 
+// pen.dev: Whify "Habit/MonthGoal"
 /**
  * The monthly goal on habit detail (item 1; D8, Annex H §4): credited/goal,
  * a bar with today's pace tick, a calm status line for every D8 status
@@ -101,6 +102,7 @@ export const statusTone: Record<MonthStatus, { chip: string; dot: string }> = {
 	rest: { chip: "bg-sunken", dot: "bg-ink-subtle" },
 };
 
+// pen.dev: m0U5j "Habit/MonthStatus"
 /** The status in words (never colour alone): a dot, or a trophy once won. */
 function StatusChip({ status }: { status: MonthStatus }) {
 	const { t } = useT();

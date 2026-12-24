@@ -159,6 +159,7 @@ const RATING_STYLE: Record<ScorecardRating, string> = {
 		"aria-checked:border-danger aria-checked:bg-danger aria-checked:text-surface aria-checked:hover:bg-danger aria-checked:hover:text-surface",
 };
 
+// pen.dev: mqVmh "Scorecard/Rating"
 function RatingPicker({
 	value,
 	onChange,
@@ -220,6 +221,7 @@ function RatingPicker({
 	);
 }
 
+// pen.dev: kNMV0 "Scorecard/Row"
 function ScorecardRow({ item }: { item: ScorecardItem }) {
 	const { t, at } = useT();
 	const actions = useActions();

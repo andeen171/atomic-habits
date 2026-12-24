@@ -1,0 +1,2243 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Web / Today",
+      "children": [
+        {
+          "type": "frame",
+          "id": "HiGu9",
+          "x": 0,
+          "y": 0,
+          "name": "Today desktop",
+          "theme": {
+            "atomic:mode": "light"
+          },
+          "width": 1440,
+          "height": 1938,
+          "fill": "$atomic:--bg",
+          "clip": true,
+          "children": [
+            {
+              "id": "mk87y",
+              "type": "ref",
+              "ref": "atomic:o4uOPv",
+              "name": "Sidebar",
+              "context": "Sticky, one viewport high (900 here)."
+            },
+            {
+              "type": "frame",
+              "id": "ofhXS",
+              "name": "main",
+              "width": "fill_container",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Qzlgz",
+                  "name": "content",
+                  "width": 1160,
+                  "layout": "vertical",
+                  "gap": "$atomic:--space-8",
+                  "padding": [
+                    "$atomic:--space-10",
+                    "$atomic:--space-10",
+                    0,
+                    "$atomic:--space-10"
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "DaaGP",
+                      "name": "Header",
+                      "width": "fill_container",
+                      "gap": "$atomic:--space-4",
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "id": "NkCpk",
+                          "type": "ref",
+                          "ref": "atomic:shHo1",
+                          "name": "PageHeader",
+                          "width": "fill_container",
+                          "variant": {
+                            "layout": "desktop"
+                          },
+                          "descendants": {
+                            "atomic:S5z8BX": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "Cmcby",
+                          "type": "ref",
+                          "ref": "atomic:Ye1Jq",
+                          "name": "DayProgress"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "T6LMdf",
+                      "type": "ref",
+                      "ref": "atomic:v2F8I0",
+                      "name": "Hero"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KmhgX",
+                      "name": "columns",
+                      "width": "fill_container",
+                      "gap": "$atomic:--space-8",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "E40Eak",
+                          "name": "habits",
+                          "width": 728,
+                          "layout": "vertical",
+                          "gap": "$atomic:--space-6",
+                          "children": [
+                            {
+                              "id": "pJXfj",
+                              "type": "ref",
+                              "ref": "atomic:Y8cg5",
+                              "name": "WeekStrip",
+                              "variant": {
+                                "layout": "desktop"
+                              },
+                              "descendants": {
+                                "atomic:QgV0c/atomic:s2PcC": {
+                                  "sweepAngle": -259.2
+                                },
+                                "atomic:IVpZ7/atomic:s2PcC": {
+                                  "sweepAngle": -295.2
+                                }
+                              }
+                            },
+                            {
+                              "id": "uzKd4",
+                              "type": "ref",
+                              "ref": "atomic:j2P3Be",
+                              "name": "NeverMissTwice",
+                              "variant": {
+                                "layout": "desktop"
+                              }
+                            },
+                            {
+                              "id": "O9vyL",
+                              "type": "ref",
+                              "ref": "atomic:ytHpW",
+                              "name": "FreshStart",
+                              "variant": {
+                                "layout": "desktop"
+                              }
+                            },
+                            {
+                              "id": "I4zPpT",
+                              "type": "ref",
+                              "ref": "atomic:wdUlm",
+                              "name": "Habits morning",
+                              "width": "fill_container",
+                              "descendants": {
+                                "atomic:cEMqQ": {
+                                  "content": "MORNING"
+                                },
+                                "atomic:S7EYff": {
+                                  "content": "1/3"
+                                },
+                                "atomic:Xv0C6": {
+                                  "children": [
+                                    {
+                                      "id": "RwKvi",
+                                      "type": "ref",
+                                      "ref": "atomic:OEKyS",
+                                      "name": "Meditate",
+                                      "width": "fill_container",
+                                      "theme": {
+                                        "atomic:habit": "teal"
+                                      },
+                                      "variant": {
+                                        "layout": "desktop",
+                                        "state": "due"
+                                      },
+                                      "descendants": {
+                                        "atomic:BRQh6/atomic:Y4iCh": {
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "emoji/meditation.png",
+                                            "mode": "contain"
+                                          }
+                                        },
+                                        "atomic:FsMIF": {
+                                          "content": "Meditate"
+                                        },
+                                        "atomic:v6aqr": {
+                                          "content": "Take ten slow breaths"
+                                        },
+                                        "atomic:hej6y": {
+                                          "content": "+1 min/day wins October"
+                                        },
+                                        "atomic:nP9Jb": {
+                                          "variant": {
+                                            "tone": "atRisk"
+                                          }
+                                        },
+                                        "atomic:nP9Jb/atomic:icSev": {
+                                          "content": "29 day streak"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "Vz2So",
+                                      "type": "ref",
+                                      "ref": "atomic:OEKyS",
+                                      "name": "Work out",
+                                      "width": "fill_container",
+                                      "theme": {
+                                        "atomic:habit": "ember"
+                                      },
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "layout": "desktop",
+                                        "state": "done"
+                                      },
+                                      "descendants": {
+                                        "atomic:sej3r": {
+                                          "content": "Work out"
+                                        },
+                                        "atomic:mQ4ur": {
+                                          "content": "Cycling · 58 min · 7.7 km"
+                                        },
+                                        "atomic:eSgDL": {
+                                          "variant": {
+                                            "tone": "atRisk"
+                                          }
+                                        },
+                                        "atomic:eSgDL/atomic:icSev": {
+                                          "content": "4 week streak"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "PLnV2",
+                                      "type": "ref",
+                                      "ref": "atomic:OEKyS",
+                                      "name": "Do push-ups",
+                                      "width": "fill_container",
+                                      "theme": {
+                                        "atomic:habit": "ember"
+                                      },
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "layout": "desktop",
+                                        "state": "due"
+                                      },
+                                      "descendants": {
+                                        "atomic:BRQh6/atomic:Y4iCh": {
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "emoji/running.png",
+                                            "mode": "contain"
+                                          }
+                                        },
+                                        "atomic:FsMIF": {
+                                          "content": "Do push-ups"
+                                        },
+                                        "atomic:v6aqr": {
+                                          "content": "Do one push-up"
+                                        },
+                                        "atomic:hej6y": {
+                                          "content": "+5 push-ups/day wins October"
+                                        },
+                                        "atomic:nP9Jb": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "id": "qmDqv",
+                              "type": "ref",
+                              "ref": "atomic:wdUlm",
+                              "name": "Habits afternoon",
+                              "width": "fill_container",
+                              "descendants": {
+                                "atomic:cEMqQ": {
+                                  "content": "AFTERNOON"
+                                },
+                                "atomic:S7EYff": {
+                                  "content": "0/1"
+                                },
+                                "atomic:Xv0C6": {
+                                  "children": [
+                                    {
+                                      "id": "NbdSh",
+                                      "type": "ref",
+                                      "ref": "atomic:OEKyS",
+                                      "name": "Eat vegetables",
+                                      "width": "fill_container",
+                                      "theme": {
+                                        "atomic:habit": "emerald"
+                                      },
+                                      "variant": {
+                                        "layout": "desktop",
+                                        "state": "due"
+                                      },
+                                      "descendants": {
+                                        "atomic:BRQh6/atomic:Y4iCh": {
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "emoji/salad.png",
+                                            "mode": "contain"
+                                          }
+                                        },
+                                        "atomic:FsMIF": {
+                                          "content": "Eat vegetables"
+                                        },
+                                        "atomic:v6aqr": {
+                                          "content": "Add one vegetable to lunch"
+                                        },
+                                        "atomic:u4fLF2": {
+                                          "enabled": false
+                                        },
+                                        "atomic:hej6y": {
+                                          "enabled": false
+                                        },
+                                        "atomic:nP9Jb": {
+                                          "variant": {
+                                            "tone": "hot"
+                                          }
+                                        },
+                                        "atomic:nP9Jb/atomic:R0aRUB": {
+                                          "content": "8 day streak"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "id": "Qjm3e",
+                              "type": "ref",
+                              "ref": "atomic:wdUlm",
+                              "name": "Habits evening",
+                              "width": "fill_container",
+                              "descendants": {
+                                "atomic:cEMqQ": {
+                                  "content": "EVENING"
+                                },
+                                "atomic:S7EYff": {
+                                  "content": "0/5"
+                                },
+                                "atomic:Xv0C6": {
+                                  "children": [
+                                    {
+                                      "id": "GtDHi",
+                                      "type": "ref",
+                                      "ref": "atomic:OEKyS",
+                                      "name": "Read 10 pages",
+                                      "width": "fill_container",
+                                      "theme": {
+                                        "atomic:habit": "amber"
+                                      },
+                                      "variant": {
+                                        "layout": "desktop",
+                                        "state": "due"
+                                      },
+                                      "descendants": {
+                                        "atomic:BRQh6/atomic:Y4iCh": {
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "emoji/books.png",
+                                            "mode": "contain"
+                                          }
+                                        },
+                                        "atomic:FsMIF": {
+                                          "content": "Read 10 pages"
+                                        },
+                                        "atomic:v6aqr": {
+                                          "content": "Read one page"
+                                        },
+                                        "atomic:u4fLF2": {
+                                          "enabled": false
+                                        },
+                                        "atomic:hej6y": {
+                                          "enabled": false
+                                        },
+                                        "atomic:nP9Jb": {
+                                          "variant": {
+                                            "tone": "hot"
+                                          }
+                                        },
+                                        "atomic:nP9Jb/atomic:R0aRUB": {
+                                          "content": "48 day streak"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "wGwYG",
+                                      "type": "ref",
+                                      "ref": "atomic:OEKyS",
+                                      "name": "Journal",
+                                      "width": "fill_container",
+                                      "theme": {
+                                        "atomic:habit": "teal"
+                                      },
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "layout": "desktop",
+                                        "state": "due"
+                                      },
+                                      "descendants": {
+                                        "atomic:BRQh6/atomic:Y4iCh": {
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "emoji/meditation.png",
+                                            "mode": "contain"
+                                          }
+                                        },
+                                        "atomic:FsMIF": {
+                                          "content": "Journal"
+                                        },
+                                        "atomic:v6aqr": {
+                                          "content": "Write one line about today"
+                                        },
+                                        "atomic:u4fLF2": {
+                                          "enabled": false
+                                        },
+                                        "atomic:hej6y": {
+                                          "enabled": false
+                                        },
+                                        "atomic:nP9Jb": {
+                                          "variant": {
+                                            "tone": "hot"
+                                          }
+                                        },
+                                        "atomic:nP9Jb/atomic:R0aRUB": {
+                                          "content": "23 day streak"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "PZSRg",
+                                      "type": "ref",
+                                      "ref": "atomic:OEKyS",
+                                      "name": "Log expenses",
+                                      "width": "fill_container",
+                                      "theme": {
+                                        "atomic:habit": "lime"
+                                      },
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "layout": "desktop",
+                                        "state": "due"
+                                      },
+                                      "descendants": {
+                                        "atomic:BRQh6/atomic:Y4iCh": {
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "emoji/money.png",
+                                            "mode": "contain"
+                                          }
+                                        },
+                                        "atomic:FsMIF": {
+                                          "content": "Log expenses"
+                                        },
+                                        "atomic:v6aqr": {
+                                          "content": "Log just today's first purchase"
+                                        },
+                                        "atomic:u4fLF2": {
+                                          "enabled": false
+                                        },
+                                        "atomic:hej6y": {
+                                          "enabled": false
+                                        },
+                                        "atomic:nP9Jb": {
+                                          "variant": {
+                                            "tone": "hot"
+                                          }
+                                        },
+                                        "atomic:nP9Jb/atomic:R0aRUB": {
+                                          "content": "37 day streak"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "bZ7DN",
+                                      "type": "ref",
+                                      "ref": "atomic:OEKyS",
+                                      "name": "Plan tomorrow",
+                                      "width": "fill_container",
+                                      "theme": {
+                                        "atomic:habit": "stone"
+                                      },
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "layout": "desktop",
+                                        "state": "due"
+                                      },
+                                      "descendants": {
+                                        "atomic:BRQh6/atomic:Y4iCh": {
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "emoji/folder.png",
+                                            "mode": "contain"
+                                          }
+                                        },
+                                        "atomic:FsMIF": {
+                                          "content": "Plan tomorrow"
+                                        },
+                                        "atomic:v6aqr": {
+                                          "content": "Write my top 3 for tomorrow"
+                                        },
+                                        "atomic:u4fLF2": {
+                                          "enabled": false
+                                        },
+                                        "atomic:hej6y": {
+                                          "enabled": false
+                                        },
+                                        "atomic:nP9Jb": {
+                                          "variant": {
+                                            "tone": "hot"
+                                          }
+                                        },
+                                        "atomic:nP9Jb/atomic:R0aRUB": {
+                                          "content": "10 day streak"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "Hf6bx",
+                                      "type": "ref",
+                                      "ref": "atomic:OEKyS",
+                                      "name": "In bed by 11pm",
+                                      "width": "fill_container",
+                                      "theme": {
+                                        "atomic:habit": "emerald"
+                                      },
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "layout": "desktop",
+                                        "state": "due"
+                                      },
+                                      "descendants": {
+                                        "atomic:BRQh6/atomic:Y4iCh": {
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "emoji/salad.png",
+                                            "mode": "contain"
+                                          }
+                                        },
+                                        "atomic:FsMIF": {
+                                          "content": "In bed by 11pm"
+                                        },
+                                        "atomic:v6aqr": {
+                                          "content": "How did you sleep? Add your wake-up time.",
+                                          "fontStyle": "normal"
+                                        },
+                                        "atomic:u4fLF2": {
+                                          "enabled": false
+                                        },
+                                        "atomic:hej6y": {
+                                          "enabled": false
+                                        },
+                                        "atomic:nP9Jb": {
+                                          "variant": {
+                                            "tone": "cold"
+                                          }
+                                        },
+                                        "atomic:nP9Jb/atomic:zTy2L": {
+                                          "content": "1 day streak"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "id": "nMsQA",
+                              "type": "ref",
+                              "ref": "atomic:wdUlm",
+                              "name": "Habits anytime",
+                              "width": "fill_container",
+                              "descendants": {
+                                "atomic:cEMqQ": {
+                                  "content": "ANYTIME"
+                                },
+                                "atomic:S7EYff": {
+                                  "content": "0/1"
+                                },
+                                "atomic:Xv0C6": {
+                                  "children": [
+                                    {
+                                      "id": "h5PuCg",
+                                      "type": "ref",
+                                      "ref": "atomic:OEKyS",
+                                      "name": "Drink water",
+                                      "width": "fill_container",
+                                      "theme": {
+                                        "atomic:habit": "emerald"
+                                      },
+                                      "variant": {
+                                        "layout": "desktop",
+                                        "state": "due"
+                                      },
+                                      "descendants": {
+                                        "atomic:BRQh6": {
+                                          "variant": {
+                                            "state": "partial",
+                                            "size": "44"
+                                          }
+                                        },
+                                        "atomic:BRQh6/atomic:zmYQ1": {
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "emoji/salad.png",
+                                            "mode": "contain"
+                                          }
+                                        },
+                                        "atomic:FsMIF": {
+                                          "content": "Drink water"
+                                        },
+                                        "atomic:v6aqr": {
+                                          "content": "3/8 glasses",
+                                          "fontStyle": "normal"
+                                        },
+                                        "atomic:hej6y": {
+                                          "content": "+1 glasses/day wins October"
+                                        },
+                                        "atomic:nP9Jb": {
+                                          "variant": {
+                                            "tone": "hot"
+                                          }
+                                        },
+                                        "atomic:nP9Jb/atomic:R0aRUB": {
+                                          "content": "15 day streak"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "id": "MSKOa",
+                              "type": "ref",
+                              "ref": "atomic:wdUlm",
+                              "name": "Habits done for the week",
+                              "width": "fill_container",
+                              "descendants": {
+                                "atomic:cEMqQ": {
+                                  "content": "DONE FOR THE WEEK"
+                                },
+                                "atomic:S7EYff": {
+                                  "enabled": false
+                                },
+                                "atomic:Xv0C6": {
+                                  "children": [
+                                    {
+                                      "id": "n9rqs",
+                                      "type": "ref",
+                                      "ref": "atomic:OEKyS",
+                                      "name": "Call someone I love",
+                                      "width": "fill_container",
+                                      "theme": {
+                                        "atomic:habit": "rose"
+                                      },
+                                      "opacity": 0.6,
+                                      "variant": {
+                                        "layout": "desktop",
+                                        "state": "due"
+                                      },
+                                      "descendants": {
+                                        "atomic:BRQh6/atomic:Y4iCh": {
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "emoji/hands.png",
+                                            "mode": "contain"
+                                          }
+                                        },
+                                        "atomic:FsMIF": {
+                                          "content": "Call someone I love",
+                                          "fill": "$atomic:--text-muted"
+                                        },
+                                        "atomic:v6aqr": {
+                                          "content": "2/2 this week",
+                                          "fontStyle": "normal"
+                                        },
+                                        "atomic:u4fLF2": {
+                                          "enabled": false
+                                        },
+                                        "atomic:hej6y": {
+                                          "enabled": false
+                                        },
+                                        "atomic:nP9Jb": {
+                                          "variant": {
+                                            "tone": "hot"
+                                          }
+                                        },
+                                        "atomic:nP9Jb/atomic:R0aRUB": {
+                                          "content": "4 week streak"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "id": "c79aAA",
+                              "type": "ref",
+                              "ref": "atomic:wdUlm",
+                              "name": "Habits breaking free",
+                              "width": "fill_container",
+                              "descendants": {
+                                "atomic:cEMqQ": {
+                                  "content": "BREAKING FREE"
+                                },
+                                "atomic:S7EYff": {
+                                  "enabled": false
+                                },
+                                "atomic:Xv0C6": {
+                                  "children": [
+                                    {
+                                      "id": "Q3L4SA",
+                                      "type": "ref",
+                                      "ref": "atomic:OEKyS",
+                                      "name": "Doomscrolling",
+                                      "width": "fill_container",
+                                      "theme": {
+                                        "atomic:habit": "rose"
+                                      },
+                                      "variant": {
+                                        "layout": "desktop",
+                                        "state": "due"
+                                      },
+                                      "descendants": {
+                                        "atomic:BRQh6": {
+                                          "variant": {
+                                            "state": "clean",
+                                            "size": "44"
+                                          }
+                                        },
+                                        "atomic:BRQh6/atomic:UPQU0": {
+                                          "fill": {
+                                            "type": "image",
+                                            "enabled": true,
+                                            "url": "emoji/hands.png",
+                                            "mode": "contain"
+                                          }
+                                        },
+                                        "atomic:FsMIF": {
+                                          "content": "Doomscrolling"
+                                        },
+                                        "atomic:v6aqr": {
+                                          "content": "Clean so far today",
+                                          "fontStyle": "normal"
+                                        },
+                                        "atomic:u4fLF2": {
+                                          "enabled": false
+                                        },
+                                        "atomic:hej6y": {
+                                          "enabled": false
+                                        },
+                                        "atomic:nP9Jb": {
+                                          "variant": {
+                                            "tone": "clean"
+                                          }
+                                        },
+                                        "atomic:nP9Jb/atomic:dWeVY": {
+                                          "content": "32 days clean"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pqso0",
+                          "name": "aside",
+                          "width": 320,
+                          "layout": "vertical",
+                          "gap": "$atomic:--space-6",
+                          "children": [
+                            {
+                              "id": "g2JNTA",
+                              "type": "ref",
+                              "ref": "atomic:C0p4i8",
+                              "name": "Tasks",
+                              "width": "fill_container",
+                              "descendants": {
+                                "atomic:tpA7y": {
+                                  "children": [
+                                    {
+                                      "id": "ZIM1j",
+                                      "type": "ref",
+                                      "ref": "atomic:Sx95f",
+                                      "name": "Call the dentist",
+                                      "width": "fill_container",
+                                      "variant": {
+                                        "state": "open"
+                                      },
+                                      "descendants": {
+                                        "atomic:r9Hend": {
+                                          "content": "Call the dentist"
+                                        },
+                                        "atomic:T0zG0": {
+                                          "content": "Yesterday"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "ZKs9R",
+                                      "type": "ref",
+                                      "ref": "atomic:Sx95f",
+                                      "name": "Buy a birthday gift",
+                                      "width": "fill_container",
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "state": "open"
+                                      },
+                                      "descendants": {
+                                        "atomic:r9Hend": {
+                                          "content": "Buy a birthday gift"
+                                        },
+                                        "atomic:T0zG0": {
+                                          "content": "Oct 12"
+                                        },
+                                        "atomic:d4bKA": {
+                                          "variant": {
+                                            "level": "medium"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "Df4mR",
+                                      "type": "ref",
+                                      "ref": "atomic:Sx95f",
+                                      "name": "Clean the inbox",
+                                      "width": "fill_container",
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "state": "open"
+                                      },
+                                      "descendants": {
+                                        "atomic:r9Hend": {
+                                          "content": "Clean the inbox"
+                                        },
+                                        "atomic:T0zG0": {
+                                          "content": "Yesterday"
+                                        },
+                                        "atomic:d4bKA": {
+                                          "variant": {
+                                            "level": "medium"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "Cl1hT",
+                                      "type": "ref",
+                                      "ref": "atomic:Sx95f",
+                                      "name": "Renew gym membership",
+                                      "width": "fill_container",
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "state": "open"
+                                      },
+                                      "descendants": {
+                                        "atomic:r9Hend": {
+                                          "content": "Renew gym membership"
+                                        },
+                                        "atomic:j9gDs": {
+                                          "enabled": false
+                                        },
+                                        "atomic:d4bKA": {
+                                          "variant": {
+                                            "level": "medium"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "Xpcxc",
+                                      "type": "ref",
+                                      "ref": "atomic:Sx95f",
+                                      "name": "Call the bank",
+                                      "width": "fill_container",
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "state": "open"
+                                      },
+                                      "descendants": {
+                                        "atomic:r9Hend": {
+                                          "content": "Call the bank"
+                                        },
+                                        "atomic:j9gDs": {
+                                          "enabled": false
+                                        },
+                                        "atomic:d4bKA": {
+                                          "variant": {
+                                            "level": "medium"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "mi9ke",
+                                      "type": "ref",
+                                      "ref": "atomic:Sx95f",
+                                      "name": "Send the project update",
+                                      "width": "fill_container",
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "state": "open"
+                                      },
+                                      "descendants": {
+                                        "atomic:r9Hend": {
+                                          "content": "Send the project update"
+                                        },
+                                        "atomic:j9gDs": {
+                                          "enabled": false
+                                        },
+                                        "atomic:d4bKA": {
+                                          "variant": {
+                                            "level": "medium"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "mPgAV",
+                                      "type": "ref",
+                                      "ref": "atomic:Sx95f",
+                                      "name": "Pack the gym bag",
+                                      "width": "fill_container",
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "state": "open"
+                                      },
+                                      "descendants": {
+                                        "atomic:r9Hend": {
+                                          "content": "Pack the gym bag"
+                                        },
+                                        "atomic:j9gDs": {
+                                          "enabled": false
+                                        },
+                                        "atomic:BWA38": {
+                                          "enabled": true
+                                        },
+                                        "atomic:CRsKK": {
+                                          "content": "Weekly on Mon · Wed · Fri"
+                                        },
+                                        "atomic:d4bKA": {
+                                          "enabled": false
+                                        },
+                                        "atomic:uCWuE": {
+                                          "enabled": true
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "WlMwl",
+                                      "type": "ref",
+                                      "ref": "atomic:Sx95f",
+                                      "name": "Water the plants",
+                                      "width": "fill_container",
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "state": "open"
+                                      },
+                                      "descendants": {
+                                        "atomic:r9Hend": {
+                                          "content": "Water the plants"
+                                        },
+                                        "atomic:j9gDs": {
+                                          "enabled": false
+                                        },
+                                        "atomic:BWA38": {
+                                          "enabled": true
+                                        },
+                                        "atomic:CRsKK": {
+                                          "content": "Every 3 days"
+                                        },
+                                        "atomic:zP53N": {
+                                          "enabled": true
+                                        },
+                                        "atomic:d4bKA": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "U2qBaV",
+                                      "type": "ref",
+                                      "ref": "atomic:Sx95f",
+                                      "name": "Review the budget",
+                                      "width": "fill_container",
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "state": "done"
+                                      },
+                                      "descendants": {
+                                        "atomic:xXVO5": {
+                                          "content": "Review the budget"
+                                        },
+                                        "atomic:Y7btU": {
+                                          "width": 130
+                                        },
+                                        "atomic:SJozT": {
+                                          "variant": {
+                                            "level": "medium"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "v1x7W",
+                                      "type": "ref",
+                                      "ref": "atomic:Sx95f",
+                                      "name": "Buy a bookmark",
+                                      "width": "fill_container",
+                                      "strokeWidth": {
+                                        "top": 1
+                                      },
+                                      "variant": {
+                                        "state": "done"
+                                      },
+                                      "descendants": {
+                                        "atomic:xXVO5": {
+                                          "content": "Buy a bookmark"
+                                        },
+                                        "atomic:Y7btU": {
+                                          "width": 113
+                                        },
+                                        "atomic:BUPWp": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "id": "tKGhV",
+                              "type": "ref",
+                              "ref": "atomic:KKtCl",
+                              "name": "IdentityVotes"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "id": "tJT9h",
+      "name": "Web / Habits"
+    },
+    {
+      "type": "page",
+      "id": "kanwc",
+      "name": "Web / Tasks"
+    },
+    {
+      "type": "page",
+      "id": "V2qq5J",
+      "name": "Web / Identity"
+    },
+    {
+      "type": "page",
+      "id": "HKBl5",
+      "name": "Web / Journal"
+    },
+    {
+      "type": "page",
+      "id": "uT4XP",
+      "name": "Web / Insights"
+    },
+    {
+      "type": "page",
+      "id": "GOK0u",
+      "name": "Web / Scorecard"
+    },
+    {
+      "type": "page",
+      "id": "m0iBF9",
+      "name": "Web / Settings and account"
+    },
+    {
+      "type": "page",
+      "id": "hOKup",
+      "name": "Web / Onboarding"
+    },
+    {
+      "type": "page",
+      "id": "m8r2s",
+      "name": "Mobile / Today",
+      "children": [
+        {
+          "type": "frame",
+          "id": "CnvAj",
+          "x": 0,
+          "y": 0,
+          "name": "Today mobile",
+          "theme": {
+            "atomic:mode": "light"
+          },
+          "width": 390,
+          "height": 2920,
+          "fill": "$atomic:--bg",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "JDuyH",
+              "x": 0,
+              "y": 0,
+              "name": "content",
+              "width": 390,
+              "layout": "vertical",
+              "gap": "$atomic:--space-6",
+              "padding": [
+                "$atomic:--space-6",
+                "$atomic:--space-5",
+                0,
+                "$atomic:--space-5"
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "yWgyt",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "gap": "$atomic:--space-4",
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "id": "qY9lV",
+                      "type": "ref",
+                      "ref": "atomic:shHo1",
+                      "name": "PageHeader",
+                      "width": "fill_container",
+                      "variant": {
+                        "layout": "mobile"
+                      },
+                      "descendants": {
+                        "atomic:vlf32": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "tdczO",
+                      "type": "ref",
+                      "ref": "atomic:Ye1Jq",
+                      "name": "DayProgress",
+                      "descendants": {
+                        "atomic:vwj9z": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "UoLFH",
+                  "type": "ref",
+                  "ref": "atomic:v2F8I0",
+                  "name": "Hero",
+                  "variant": {
+                    "layout": "mobile"
+                  }
+                },
+                {
+                  "id": "DsgJk",
+                  "type": "ref",
+                  "ref": "atomic:Y8cg5",
+                  "name": "WeekStrip",
+                  "variant": {
+                    "layout": "mobile"
+                  },
+                  "descendants": {
+                    "atomic:Mlg4L/atomic:s2PcC": {
+                      "sweepAngle": -259.2
+                    },
+                    "atomic:OQmr8/atomic:s2PcC": {
+                      "sweepAngle": -295.2
+                    }
+                  }
+                },
+                {
+                  "id": "IiC31",
+                  "type": "ref",
+                  "ref": "atomic:j2P3Be",
+                  "name": "NeverMissTwice",
+                  "variant": {
+                    "layout": "mobile"
+                  }
+                },
+                {
+                  "id": "xr0lc",
+                  "type": "ref",
+                  "ref": "atomic:wdUlm",
+                  "name": "Habits morning",
+                  "width": "fill_container",
+                  "descendants": {
+                    "atomic:cEMqQ": {
+                      "content": "MORNING"
+                    },
+                    "atomic:S7EYff": {
+                      "content": "1/3"
+                    },
+                    "atomic:Xv0C6": {
+                      "children": [
+                        {
+                          "id": "GdwTD",
+                          "type": "ref",
+                          "ref": "atomic:OEKyS",
+                          "name": "Meditate",
+                          "width": "fill_container",
+                          "theme": {
+                            "atomic:habit": "teal"
+                          },
+                          "variant": {
+                            "layout": "mobile",
+                            "state": "due"
+                          },
+                          "descendants": {
+                            "atomic:rc7AX/atomic:Y4iCh": {
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "emoji/meditation.png",
+                                "mode": "contain"
+                              }
+                            },
+                            "atomic:V3upIT": {
+                              "content": "Meditate"
+                            },
+                            "atomic:YV8iU": {
+                              "content": "Take ten slow breaths"
+                            },
+                            "atomic:stgru": {
+                              "content": "+1 min/day wins October"
+                            },
+                            "atomic:sBvvB": {
+                              "variant": {
+                                "tone": "atRisk"
+                              }
+                            },
+                            "atomic:sBvvB/atomic:icSev": {
+                              "content": "29d"
+                            }
+                          }
+                        },
+                        {
+                          "id": "VSVXJ",
+                          "type": "ref",
+                          "ref": "atomic:OEKyS",
+                          "name": "Work out",
+                          "width": "fill_container",
+                          "theme": {
+                            "atomic:habit": "ember"
+                          },
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "layout": "mobile",
+                            "state": "done"
+                          },
+                          "descendants": {
+                            "atomic:fSKnv": {
+                              "content": "Work out"
+                            },
+                            "atomic:qCzue": {
+                              "content": "Cycling · 58 min · 7.7 km"
+                            },
+                            "atomic:anYce": {
+                              "variant": {
+                                "tone": "atRisk"
+                              }
+                            },
+                            "atomic:anYce/atomic:icSev": {
+                              "content": "4w"
+                            }
+                          }
+                        },
+                        {
+                          "id": "Wwb8t",
+                          "type": "ref",
+                          "ref": "atomic:OEKyS",
+                          "name": "Do push-ups",
+                          "width": "fill_container",
+                          "theme": {
+                            "atomic:habit": "ember"
+                          },
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "layout": "mobile",
+                            "state": "due"
+                          },
+                          "descendants": {
+                            "atomic:rc7AX/atomic:Y4iCh": {
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "emoji/running.png",
+                                "mode": "contain"
+                              }
+                            },
+                            "atomic:V3upIT": {
+                              "content": "Do push-ups"
+                            },
+                            "atomic:YV8iU": {
+                              "content": "Do one push-up"
+                            },
+                            "atomic:stgru": {
+                              "content": "+5 push-ups/day wins October"
+                            },
+                            "atomic:sBvvB": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "t6xTSt",
+                  "type": "ref",
+                  "ref": "atomic:wdUlm",
+                  "name": "Habits afternoon",
+                  "width": "fill_container",
+                  "descendants": {
+                    "atomic:cEMqQ": {
+                      "content": "AFTERNOON"
+                    },
+                    "atomic:S7EYff": {
+                      "content": "0/1"
+                    },
+                    "atomic:Xv0C6": {
+                      "children": [
+                        {
+                          "id": "i1TUw",
+                          "type": "ref",
+                          "ref": "atomic:OEKyS",
+                          "name": "Eat vegetables",
+                          "width": "fill_container",
+                          "theme": {
+                            "atomic:habit": "emerald"
+                          },
+                          "variant": {
+                            "layout": "mobile",
+                            "state": "due"
+                          },
+                          "descendants": {
+                            "atomic:rc7AX/atomic:Y4iCh": {
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "emoji/salad.png",
+                                "mode": "contain"
+                              }
+                            },
+                            "atomic:V3upIT": {
+                              "content": "Eat vegetables"
+                            },
+                            "atomic:YV8iU": {
+                              "content": "Add one vegetable to lunch"
+                            },
+                            "atomic:stgru": {
+                              "enabled": false
+                            },
+                            "atomic:sBvvB": {
+                              "variant": {
+                                "tone": "hot"
+                              }
+                            },
+                            "atomic:sBvvB/atomic:R0aRUB": {
+                              "content": "8d"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "WM6YK",
+                  "type": "ref",
+                  "ref": "atomic:wdUlm",
+                  "name": "Habits evening",
+                  "width": "fill_container",
+                  "descendants": {
+                    "atomic:cEMqQ": {
+                      "content": "EVENING"
+                    },
+                    "atomic:S7EYff": {
+                      "content": "0/5"
+                    },
+                    "atomic:Xv0C6": {
+                      "children": [
+                        {
+                          "id": "rz1oY",
+                          "type": "ref",
+                          "ref": "atomic:OEKyS",
+                          "name": "Read 10 pages",
+                          "width": "fill_container",
+                          "theme": {
+                            "atomic:habit": "amber"
+                          },
+                          "variant": {
+                            "layout": "mobile",
+                            "state": "due"
+                          },
+                          "descendants": {
+                            "atomic:rc7AX/atomic:Y4iCh": {
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "emoji/books.png",
+                                "mode": "contain"
+                              }
+                            },
+                            "atomic:V3upIT": {
+                              "content": "Read 10 pages"
+                            },
+                            "atomic:YV8iU": {
+                              "content": "Read one page"
+                            },
+                            "atomic:stgru": {
+                              "enabled": false
+                            },
+                            "atomic:sBvvB": {
+                              "variant": {
+                                "tone": "hot"
+                              }
+                            },
+                            "atomic:sBvvB/atomic:R0aRUB": {
+                              "content": "48d"
+                            }
+                          }
+                        },
+                        {
+                          "id": "s9zCj",
+                          "type": "ref",
+                          "ref": "atomic:OEKyS",
+                          "name": "Journal",
+                          "width": "fill_container",
+                          "theme": {
+                            "atomic:habit": "teal"
+                          },
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "layout": "mobile",
+                            "state": "due"
+                          },
+                          "descendants": {
+                            "atomic:rc7AX/atomic:Y4iCh": {
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "emoji/meditation.png",
+                                "mode": "contain"
+                              }
+                            },
+                            "atomic:V3upIT": {
+                              "content": "Journal"
+                            },
+                            "atomic:YV8iU": {
+                              "content": "Write one line about today"
+                            },
+                            "atomic:stgru": {
+                              "enabled": false
+                            },
+                            "atomic:sBvvB": {
+                              "variant": {
+                                "tone": "hot"
+                              }
+                            },
+                            "atomic:sBvvB/atomic:R0aRUB": {
+                              "content": "23d"
+                            }
+                          }
+                        },
+                        {
+                          "id": "B63e2i",
+                          "type": "ref",
+                          "ref": "atomic:OEKyS",
+                          "name": "Log expenses",
+                          "width": "fill_container",
+                          "theme": {
+                            "atomic:habit": "lime"
+                          },
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "layout": "mobile",
+                            "state": "due"
+                          },
+                          "descendants": {
+                            "atomic:rc7AX/atomic:Y4iCh": {
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "emoji/money.png",
+                                "mode": "contain"
+                              }
+                            },
+                            "atomic:V3upIT": {
+                              "content": "Log expenses"
+                            },
+                            "atomic:YV8iU": {
+                              "content": "Log just today's first purchase"
+                            },
+                            "atomic:stgru": {
+                              "enabled": false
+                            },
+                            "atomic:sBvvB": {
+                              "variant": {
+                                "tone": "hot"
+                              }
+                            },
+                            "atomic:sBvvB/atomic:R0aRUB": {
+                              "content": "37d"
+                            }
+                          }
+                        },
+                        {
+                          "id": "F2Dz7",
+                          "type": "ref",
+                          "ref": "atomic:OEKyS",
+                          "name": "Plan tomorrow",
+                          "width": "fill_container",
+                          "theme": {
+                            "atomic:habit": "stone"
+                          },
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "layout": "mobile",
+                            "state": "due"
+                          },
+                          "descendants": {
+                            "atomic:rc7AX/atomic:Y4iCh": {
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "emoji/folder.png",
+                                "mode": "contain"
+                              }
+                            },
+                            "atomic:V3upIT": {
+                              "content": "Plan tomorrow"
+                            },
+                            "atomic:YV8iU": {
+                              "content": "Write my top 3 for tomorrow"
+                            },
+                            "atomic:stgru": {
+                              "enabled": false
+                            },
+                            "atomic:sBvvB": {
+                              "variant": {
+                                "tone": "hot"
+                              }
+                            },
+                            "atomic:sBvvB/atomic:R0aRUB": {
+                              "content": "10d"
+                            }
+                          }
+                        },
+                        {
+                          "id": "kGe3m",
+                          "type": "ref",
+                          "ref": "atomic:OEKyS",
+                          "name": "In bed by 11pm",
+                          "width": "fill_container",
+                          "theme": {
+                            "atomic:habit": "emerald"
+                          },
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "layout": "mobile",
+                            "state": "due"
+                          },
+                          "descendants": {
+                            "atomic:rc7AX/atomic:Y4iCh": {
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "emoji/salad.png",
+                                "mode": "contain"
+                              }
+                            },
+                            "atomic:V3upIT": {
+                              "content": "In bed by 11pm"
+                            },
+                            "atomic:YV8iU": {
+                              "content": "How did you sleep? Add your wake-up time.",
+                              "fontStyle": "normal"
+                            },
+                            "atomic:stgru": {
+                              "enabled": false
+                            },
+                            "atomic:sBvvB": {
+                              "variant": {
+                                "tone": "cold"
+                              }
+                            },
+                            "atomic:sBvvB/atomic:zTy2L": {
+                              "content": "1d"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "k1TVR",
+                  "type": "ref",
+                  "ref": "atomic:wdUlm",
+                  "name": "Habits anytime",
+                  "width": "fill_container",
+                  "descendants": {
+                    "atomic:cEMqQ": {
+                      "content": "ANYTIME"
+                    },
+                    "atomic:S7EYff": {
+                      "content": "0/1"
+                    },
+                    "atomic:Xv0C6": {
+                      "children": [
+                        {
+                          "id": "lwuIz",
+                          "type": "ref",
+                          "ref": "atomic:OEKyS",
+                          "name": "Drink water",
+                          "width": "fill_container",
+                          "theme": {
+                            "atomic:habit": "emerald"
+                          },
+                          "variant": {
+                            "layout": "mobile",
+                            "state": "due"
+                          },
+                          "descendants": {
+                            "atomic:rc7AX": {
+                              "variant": {
+                                "state": "partial",
+                                "size": "44"
+                              }
+                            },
+                            "atomic:rc7AX/atomic:zmYQ1": {
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "emoji/salad.png",
+                                "mode": "contain"
+                              }
+                            },
+                            "atomic:V3upIT": {
+                              "content": "Drink water"
+                            },
+                            "atomic:YV8iU": {
+                              "content": "3/8 glasses",
+                              "fontStyle": "normal"
+                            },
+                            "atomic:stgru": {
+                              "content": "+1 glasses/day wins October"
+                            },
+                            "atomic:sBvvB": {
+                              "variant": {
+                                "tone": "hot"
+                              }
+                            },
+                            "atomic:sBvvB/atomic:R0aRUB": {
+                              "content": "15d"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "uvQHz",
+                  "type": "ref",
+                  "ref": "atomic:wdUlm",
+                  "name": "Habits done for the week",
+                  "width": "fill_container",
+                  "descendants": {
+                    "atomic:cEMqQ": {
+                      "content": "DONE FOR THE WEEK"
+                    },
+                    "atomic:S7EYff": {
+                      "enabled": false
+                    },
+                    "atomic:Xv0C6": {
+                      "children": [
+                        {
+                          "id": "vlQdw",
+                          "type": "ref",
+                          "ref": "atomic:OEKyS",
+                          "name": "Call someone I love",
+                          "width": "fill_container",
+                          "theme": {
+                            "atomic:habit": "rose"
+                          },
+                          "opacity": 0.6,
+                          "variant": {
+                            "layout": "mobile",
+                            "state": "due"
+                          },
+                          "descendants": {
+                            "atomic:rc7AX/atomic:Y4iCh": {
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "emoji/hands.png",
+                                "mode": "contain"
+                              }
+                            },
+                            "atomic:V3upIT": {
+                              "content": "Call someone I love",
+                              "fill": "$atomic:--text-muted"
+                            },
+                            "atomic:YV8iU": {
+                              "content": "2/2 this week",
+                              "fontStyle": "normal"
+                            },
+                            "atomic:stgru": {
+                              "enabled": false
+                            },
+                            "atomic:sBvvB": {
+                              "variant": {
+                                "tone": "hot"
+                              }
+                            },
+                            "atomic:sBvvB/atomic:R0aRUB": {
+                              "content": "4w"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "ue4uH",
+                  "type": "ref",
+                  "ref": "atomic:wdUlm",
+                  "name": "Habits breaking free",
+                  "width": "fill_container",
+                  "descendants": {
+                    "atomic:cEMqQ": {
+                      "content": "BREAKING FREE"
+                    },
+                    "atomic:S7EYff": {
+                      "enabled": false
+                    },
+                    "atomic:Xv0C6": {
+                      "children": [
+                        {
+                          "id": "P0OmX",
+                          "type": "ref",
+                          "ref": "atomic:OEKyS",
+                          "name": "Doomscrolling",
+                          "width": "fill_container",
+                          "theme": {
+                            "atomic:habit": "rose"
+                          },
+                          "variant": {
+                            "layout": "mobile",
+                            "state": "due"
+                          },
+                          "descendants": {
+                            "atomic:rc7AX": {
+                              "variant": {
+                                "state": "clean",
+                                "size": "44"
+                              }
+                            },
+                            "atomic:rc7AX/atomic:UPQU0": {
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "emoji/hands.png",
+                                "mode": "contain"
+                              }
+                            },
+                            "atomic:V3upIT": {
+                              "content": "Doomscrolling"
+                            },
+                            "atomic:YV8iU": {
+                              "content": "Clean so far today",
+                              "fontStyle": "normal"
+                            },
+                            "atomic:stgru": {
+                              "enabled": false
+                            },
+                            "atomic:sBvvB": {
+                              "variant": {
+                                "tone": "clean"
+                              }
+                            },
+                            "atomic:sBvvB/atomic:dWeVY": {
+                              "content": "32d"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "GLReg",
+                  "type": "ref",
+                  "ref": "atomic:ytHpW",
+                  "name": "FreshStart",
+                  "variant": {
+                    "layout": "mobile"
+                  }
+                },
+                {
+                  "id": "Tbsa1",
+                  "type": "ref",
+                  "ref": "atomic:C0p4i8",
+                  "name": "Tasks",
+                  "width": "fill_container",
+                  "descendants": {
+                    "atomic:tpA7y": {
+                      "children": [
+                        {
+                          "id": "J1yA0",
+                          "type": "ref",
+                          "ref": "atomic:Sx95f",
+                          "name": "Call the dentist",
+                          "width": "fill_container",
+                          "padding": [
+                            "$atomic:--space-3",
+                            "$atomic:--space-4"
+                          ],
+                          "variant": {
+                            "state": "open"
+                          },
+                          "descendants": {
+                            "atomic:r9Hend": {
+                              "content": "Call the dentist"
+                            },
+                            "atomic:T0zG0": {
+                              "content": "Yesterday"
+                            }
+                          }
+                        },
+                        {
+                          "id": "D9WejM",
+                          "type": "ref",
+                          "ref": "atomic:Sx95f",
+                          "name": "Buy a birthday gift",
+                          "width": "fill_container",
+                          "padding": [
+                            "$atomic:--space-3",
+                            "$atomic:--space-4"
+                          ],
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "state": "open"
+                          },
+                          "descendants": {
+                            "atomic:r9Hend": {
+                              "content": "Buy a birthday gift"
+                            },
+                            "atomic:T0zG0": {
+                              "content": "Oct 12"
+                            },
+                            "atomic:d4bKA": {
+                              "variant": {
+                                "level": "medium"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "id": "ia66C",
+                          "type": "ref",
+                          "ref": "atomic:Sx95f",
+                          "name": "Clean the inbox",
+                          "width": "fill_container",
+                          "padding": [
+                            "$atomic:--space-3",
+                            "$atomic:--space-4"
+                          ],
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "state": "open"
+                          },
+                          "descendants": {
+                            "atomic:r9Hend": {
+                              "content": "Clean the inbox"
+                            },
+                            "atomic:T0zG0": {
+                              "content": "Yesterday"
+                            },
+                            "atomic:d4bKA": {
+                              "variant": {
+                                "level": "medium"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "id": "PIGuY",
+                          "type": "ref",
+                          "ref": "atomic:Sx95f",
+                          "name": "Renew gym membership",
+                          "width": "fill_container",
+                          "padding": [
+                            "$atomic:--space-3",
+                            "$atomic:--space-4"
+                          ],
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "state": "open"
+                          },
+                          "descendants": {
+                            "atomic:r9Hend": {
+                              "content": "Renew gym membership"
+                            },
+                            "atomic:j9gDs": {
+                              "enabled": false
+                            },
+                            "atomic:d4bKA": {
+                              "variant": {
+                                "level": "medium"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "id": "YEakL",
+                          "type": "ref",
+                          "ref": "atomic:Sx95f",
+                          "name": "Call the bank",
+                          "width": "fill_container",
+                          "padding": [
+                            "$atomic:--space-3",
+                            "$atomic:--space-4"
+                          ],
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "state": "open"
+                          },
+                          "descendants": {
+                            "atomic:r9Hend": {
+                              "content": "Call the bank"
+                            },
+                            "atomic:j9gDs": {
+                              "enabled": false
+                            },
+                            "atomic:d4bKA": {
+                              "variant": {
+                                "level": "medium"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "id": "iPg6T",
+                          "type": "ref",
+                          "ref": "atomic:Sx95f",
+                          "name": "Send the project update",
+                          "width": "fill_container",
+                          "padding": [
+                            "$atomic:--space-3",
+                            "$atomic:--space-4"
+                          ],
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "state": "open"
+                          },
+                          "descendants": {
+                            "atomic:r9Hend": {
+                              "content": "Send the project update"
+                            },
+                            "atomic:j9gDs": {
+                              "enabled": false
+                            },
+                            "atomic:d4bKA": {
+                              "variant": {
+                                "level": "medium"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "id": "JAsHR",
+                          "type": "ref",
+                          "ref": "atomic:Sx95f",
+                          "name": "Pack the gym bag",
+                          "width": "fill_container",
+                          "padding": [
+                            "$atomic:--space-3",
+                            "$atomic:--space-4"
+                          ],
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "state": "open"
+                          },
+                          "descendants": {
+                            "atomic:r9Hend": {
+                              "content": "Pack the gym bag"
+                            },
+                            "atomic:j9gDs": {
+                              "enabled": false
+                            },
+                            "atomic:BWA38": {
+                              "enabled": true
+                            },
+                            "atomic:CRsKK": {
+                              "content": "Weekly on Mon · Wed · Fri"
+                            },
+                            "atomic:c8egd3": {
+                              "enabled": true
+                            },
+                            "atomic:d4bKA": {
+                              "enabled": false
+                            },
+                            "atomic:uCWuE": {
+                              "enabled": true
+                            },
+                            "atomic:NfsRX": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "M45y4F",
+                          "type": "ref",
+                          "ref": "atomic:Sx95f",
+                          "name": "Water the plants",
+                          "width": "fill_container",
+                          "padding": [
+                            "$atomic:--space-3",
+                            "$atomic:--space-4"
+                          ],
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "state": "open"
+                          },
+                          "descendants": {
+                            "atomic:r9Hend": {
+                              "content": "Water the plants"
+                            },
+                            "atomic:j9gDs": {
+                              "enabled": false
+                            },
+                            "atomic:BWA38": {
+                              "enabled": true
+                            },
+                            "atomic:CRsKK": {
+                              "content": "Every 3 days"
+                            },
+                            "atomic:zP53N": {
+                              "enabled": true
+                            },
+                            "atomic:d4bKA": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "oncDk",
+                          "type": "ref",
+                          "ref": "atomic:Sx95f",
+                          "name": "Review the budget",
+                          "width": "fill_container",
+                          "padding": [
+                            "$atomic:--space-3",
+                            "$atomic:--space-4"
+                          ],
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "state": "done"
+                          },
+                          "descendants": {
+                            "atomic:xXVO5": {
+                              "content": "Review the budget"
+                            },
+                            "atomic:Y7btU": {
+                              "width": 130
+                            },
+                            "atomic:SJozT": {
+                              "variant": {
+                                "level": "medium"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "id": "mqjbk",
+                          "type": "ref",
+                          "ref": "atomic:Sx95f",
+                          "name": "Buy a bookmark",
+                          "width": "fill_container",
+                          "padding": [
+                            "$atomic:--space-3",
+                            "$atomic:--space-4"
+                          ],
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "variant": {
+                            "state": "done"
+                          },
+                          "descendants": {
+                            "atomic:xXVO5": {
+                              "content": "Buy a bookmark"
+                            },
+                            "atomic:Y7btU": {
+                              "width": 113
+                            },
+                            "atomic:BUPWp": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "atomic:k6g3KL": {
+                      "padding": [
+                        0,
+                        "$atomic:--space-4"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "M0p1RK",
+              "type": "ref",
+              "ref": "atomic:x6Yw5",
+              "name": "TabBar",
+              "x": 0,
+              "y": 2856,
+              "context": "Fixed to the bottom of the viewport."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "id": "Jgljv",
+      "name": "Mobile / Habits"
+    },
+    {
+      "type": "page",
+      "id": "bwPrB",
+      "name": "Mobile / Tasks"
+    },
+    {
+      "type": "page",
+      "id": "G8Kvp",
+      "name": "Mobile / You"
+    },
+    {
+      "type": "page",
+      "id": "xxYNI",
+      "name": "Mobile / Onboarding"
+    }
+  ],
+  "imports": {
+    "atomic": "atomic.lib.pen"
+  }
+}

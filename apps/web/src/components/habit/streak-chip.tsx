@@ -12,6 +12,7 @@ interface StreakChipProps {
 	className?: string;
 }
 
+// pen.dev: cGiKR "Habit/StreakChip"
 /** Flame + streak; accent at 3+, warning when one miss puts it at risk. */
 export function StreakChip({ habit, streak, compact, className }: StreakChipProps) {
 	const { t } = useT();

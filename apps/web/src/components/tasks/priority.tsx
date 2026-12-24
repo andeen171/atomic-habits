@@ -13,6 +13,7 @@ function usePriorityColor(priority: TaskPriority): string {
 	return "var(--text-subtle)";
 }
 
+// pen.dev: D8b4JU "Task/Priority"
 export function PriorityFlag({
 	priority,
 	className,

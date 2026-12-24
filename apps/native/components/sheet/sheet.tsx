@@ -60,6 +60,7 @@ export interface SheetProps {
 	testID?: string;
 }
 
+// pen.dev: QggSb "Native/Sheet"
 /** Bottom sheet: grabber, drag-to-dismiss, scrim, safe areas and keyboard aware. */
 export function Sheet(props: SheetProps) {
 	const [mounted, setMounted] = useState(props.open);

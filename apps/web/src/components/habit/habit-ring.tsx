@@ -20,6 +20,7 @@ interface HabitRingProps {
 
 const spring = { type: "spring", ...tokens.spring } as const;
 
+// pen.dev: A1dSb "Habit/Ring"
 /**
  * Circular progress in the habit's hue over a soft track, emoji centered.
  * Done → filled disc with a check; skipped → dashed track; break habits use a
