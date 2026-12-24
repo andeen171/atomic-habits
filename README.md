@@ -89,6 +89,7 @@ apps/
   native/   Expo SDK 57 + Expo Router — Android and iOS
   server/   Bun + Hono + tRPC + Drizzle + Better Auth — optional sync, accounts, billing and AI
   docs/     Astro Starlight documentation site
+  e2e/      Playwright: end-to-end tests and versioned screenshots of every web screen
 packages/
   core/     @atomic/core — the shared engine every app runs on
 deploy/        production recipes for Atomic Cloud (one VM with Docker Compose, or Railway + Turso)
@@ -123,7 +124,7 @@ commands and the workflow, and `.claude/skills/` the step-by-step skills.
 GitHub Actions (`.github/workflows/`):
 
 - **CI** — Biome, type checks for core, server, web and native, core and server tests, web
-  and artifact builds.
+  and artifact builds, end-to-end tests.
 - **Android APK** — `expo prebuild` + Gradle. Publishes a rolling
   [`android-preview`](https://github.com/andeen171/atomic-habits/releases/tag/android-preview)
   pre-release with a standalone APK and a development-client APK (arm64). The standalone one is

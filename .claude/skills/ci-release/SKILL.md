@@ -11,7 +11,7 @@ Releases, deploys, secrets and variables belong to the owner. Prepare them, then
 
 | Workflow | Trigger | Result |
 |---|---|---|
-| `ci.yml` | Every PR; push to `master`, `main`, `claude/**` | Biome, types, core and server tests, web and artifact builds. Uploads `atomic-web` |
+| `ci.yml` | Every PR; push to `master`, `main`, `claude/**` | Biome, types, core and server tests, web and artifact builds, end-to-end tests. Uploads `atomic-web` |
 | `android.yml` | Push to those branches that touches `apps/native`, `packages/core` or `bun.lock`; by hand | Replaces the `android-preview` prerelease (APK and dev client, arm64) |
 | `desktop.yml` | Push to those branches that touches `apps/web`, `packages/core` or `bun.lock`; by hand | Replaces the `desktop-preview` prerelease (Linux, Windows, macOS, unsigned) |
 | `android-release.yml` | By hand only | A signed `.aab` as a workflow artifact, for the Play Console. Publishes nothing |

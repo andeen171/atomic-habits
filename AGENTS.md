@@ -12,6 +12,7 @@ This repository is **public**: issues, commits, PRs and docs are read by anyone.
 | `apps/web` | React web app; the same build is the PWA, the Tauri desktop app and the claude.ai artifact |
 | `apps/native` | Expo app for Android and iOS |
 | `apps/server` | Optional sync, account, billing, AI and photo server (Hono + tRPC) |
+| `apps/e2e` | Playwright tests of the web app, a native smoke test, and versioned screenshots of every web screen |
 | `apps/docs` | Public documentation site (Starlight, en + pt-BR) |
 | `deploy/` | Production recipes for the server |
 | `docs/` | Internal docs. [docs/README.md](docs/README.md) routes you to the one you need |
@@ -27,7 +28,7 @@ Run from the root. Every script is in `package.json`; these are the ones with a 
 | `bun install --frozen-lockfile` | New worktree: run `scripts/setup-worktree.sh` instead, it installs too |
 | `bunx biome check --write <paths>` | Fixes the files you changed. `bun check` rewrites the whole repo |
 | `bun run lint` | Read-only. CI runs `bunx biome ci .` |
-| `bun check-types` | core, server, web and native |
+| `bun check-types` | core, server, web, native and e2e |
 | `bun run test` | core and server. Keep the `run`: bare `bun test` starts Bun's own runner on the whole tree |
 | `bun run build` | Every app. Same `run` catch: `bun build` is Bun's bundler |
 | `bun dev:web`, `bun dev:server`, `bun dev:native` | Ports 3001, 3000 and 8081. The server needs no configuration |
