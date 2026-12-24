@@ -1,6 +1,30 @@
 import { expect, test } from "@playwright/test";
 import { openSample } from "../../app";
 
+test("attaches a tracker only after one is picked", async ({ page }) => {
+	await openSample(page);
+	await page.goto("/#/habits/demo-habit-water");
+	await page.getByRole("button", { name: "More" }).click();
+	await page.getByRole("menuitem", { name: "Log it in the app…" }).click();
+	const dialog = page.getByRole("dialog", { name: "Log it in the app" });
+	const save = dialog.getByRole("button", { name: "Save", exact: true });
+	await expect(dialog.getByRole("radio", { name: /^Number log/ })).toBeVisible();
+	await expect(dialog.getByRole("radio", { checked: true })).toHaveCount(0);
+	await expect(save).toBeDisabled();
+
+	await dialog.getByRole("radio", { name: /^Number log/ }).check({ force: true });
+	await save.click();
+	await expect(dialog).toBeHidden();
+	await expect(page.getByRole("heading", { name: "Number log" })).toBeVisible();
+
+	// An existing tracker opens on its own settings, ready to save.
+	await page.getByRole("button", { name: "More" }).click();
+	await page.getByRole("menuitem", { name: "Tracker settings" }).click();
+	const settings = page.getByRole("dialog", { name: "Tracker settings" });
+	await expect(settings.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
+	await expect(settings.getByRole("radiogroup", { name: "How will you log it?" })).toHaveCount(0);
+});
+
 test("logs an expense, which completes the habit", async ({ page }) => {
 	await openSample(page);
 	await page.getByRole("button", { name: /^Log expenses,/ }).click();

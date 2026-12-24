@@ -28,6 +28,7 @@ const stop = (event: SyntheticEvent) => event.stopPropagation();
 
 // pen.dev: bRSdw "Tracker settings desktop"
 // pen.dev: D9sGH6 "Tracker settings mobile"
+// pen.dev: U7TY04 "Attach tracker desktop"
 /**
  * "Tracker settings" from the habit page (Annex K §4.1): the tracker's
  * settings, or picking one to attach ("Try it" on the suggestion card,
@@ -86,7 +87,7 @@ function SettingsForm({
 			: options;
 	const current = { target: habit.target, unit: habit.unit };
 	const initialConfig = (): TrackerConfig | null => {
-		const wanted = type ?? stored?.type ?? options[0]?.type;
+		const wanted = type ?? stored?.type;
 		if (!wanted) return null;
 		if (stored?.type === wanted) return { ...stored, enabled: true } as TrackerConfig;
 		return newTrackerConfig(wanted, t.locale, { cueTime: habit.cueTime, target: habit.target });
@@ -96,18 +97,17 @@ function SettingsForm({
 		const first = initialConfig();
 		return first ? goalFor(first, current, t).target : habit.target;
 	});
-	if (!config) return null;
 
-	const meta = trackerMeta(config);
-	const summed = meta.measure(config) === "sum";
-	const unit = trackerUnitWord(meta.unit(config), config, t);
-	const attaching = !active || stored?.type !== config.type;
+	// Null until a type is picked: a habit without a tracker opens with nothing selected.
+	const meta = config ? trackerMeta(config) : null;
+	const summed = !!config && meta?.measure(config) === "sum";
+	const unit = config && meta ? trackerUnitWord(meta.unit(config), config, t) : null;
+	const attaching = !active || stored?.type !== config?.type;
 	// Pages → minutes and the like restart the count today too (Annex K §1.5).
 	const recounting = !attaching && trackerCountKey(stored) !== trackerCountKey(config);
-	const name = trackerName(config.type, t);
 
 	const pick = (next: TrackerType | "simple") => {
-		if (next === "simple" || next === config.type) return;
+		if (next === "simple" || next === config?.type) return;
 		const fresh =
 			stored?.type === next
 				? ({ ...stored, enabled: true } as TrackerConfig)
@@ -117,6 +117,7 @@ function SettingsForm({
 	};
 
 	const change = (next: TrackerConfig) => {
+		if (!config) return;
 		const before = trackerMeta(config);
 		const after = trackerMeta(next);
 		if (
@@ -131,6 +132,8 @@ function SettingsForm({
 	const save = (event: FormEvent) => {
 		event.preventDefault();
 		event.stopPropagation();
+		if (!config) return;
+		const name = trackerName(config.type, t);
 		// What Undo puts back: the setup before this save (attaching may also change the goal
 		// and the unit), read now, not from a render that is gone by the time Undo is pressed.
 		const before = { tracker: habit.tracker ?? null, target: habit.target, unit: habit.unit };
@@ -151,7 +154,7 @@ function SettingsForm({
 	return (
 		<form onSubmit={save} className="flex min-h-0 flex-1 flex-col">
 			<DialogHeader
-				title={t("tracker.settings")}
+				title={t(active ? "tracker.settings" : "tracker.attachTitle")}
 				description={`${habit.emoji} ${text.habit(habit, "name")}`}
 			/>
 			<DialogBody className="flex flex-col gap-6">
@@ -159,13 +162,13 @@ function SettingsForm({
 					<TrackerOptionCards
 						kind={habit.kind}
 						options={choices}
-						value={config.type}
+						value={config?.type ?? null}
 						onChange={pick}
 						label={t("tracker.field")}
 						simple={false}
 					/>
 				)}
-				{attaching || recounting ? (
+				{config && (attaching || recounting) ? (
 					<p className="flex items-start gap-2 rounded-lg bg-sunken/70 px-3 py-2.5 text-ink-muted text-small">
 						<Info className="mt-0.5 size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
 						{recounting
@@ -175,7 +178,7 @@ function SettingsForm({
 								: t("tracker.startsToday")}
 					</p>
 				) : null}
-				<TrackerSettingsFields config={config} onChange={change} />
+				{config ? <TrackerSettingsFields config={config} onChange={change} /> : null}
 				{summed ? (
 					<div className="flex flex-col gap-1.5">
 						<label htmlFor={goalId} className="font-medium text-ink text-small">
@@ -198,7 +201,9 @@ function SettingsForm({
 				<Button variant="secondary" onClick={onDone}>
 					{t("common.cancel")}
 				</Button>
-				<Button type="submit">{t("tracker.save")}</Button>
+				<Button type="submit" disabled={!config}>
+					{t("tracker.save")}
+				</Button>
 			</DialogFooter>
 		</form>
 	);

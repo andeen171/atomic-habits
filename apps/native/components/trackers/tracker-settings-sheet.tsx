@@ -84,7 +84,7 @@ function SettingsForm({
 			: options;
 	const current = { target: habit.target, unit: habit.unit };
 	const initialConfig = (): TrackerConfig | null => {
-		const wanted = type ?? stored?.type ?? options[0]?.type;
+		const wanted = type ?? stored?.type;
 		if (!wanted) return null;
 		if (stored?.type === wanted) return { ...stored, enabled: true } as TrackerConfig;
 		return newTrackerConfig(wanted, t.locale, { cueTime: habit.cueTime, target: habit.target });
@@ -94,18 +94,17 @@ function SettingsForm({
 		const first = initialConfig();
 		return first ? goalFor(first, current, t).target : habit.target;
 	});
-	if (!config) return <Sheet open={false} onClose={trackerUI.closeSettings} />;
 
-	const meta = trackerMeta(config);
-	const summed = meta.measure(config) === "sum";
-	const unit = trackerUnitWord(meta.unit(config), config, t);
-	const attaching = !active || stored?.type !== config.type;
+	// Null until a type is picked: a habit without a tracker opens with nothing selected.
+	const meta = config ? trackerMeta(config) : null;
+	const summed = !!config && meta?.measure(config) === "sum";
+	const unit = config && meta ? trackerUnitWord(meta.unit(config), config, t) : null;
+	const attaching = !active || stored?.type !== config?.type;
 	// Pages → minutes and the like restart the count today too (Annex K §1.5).
 	const recounting = !attaching && trackerCountKey(stored) !== trackerCountKey(config);
-	const name = trackerName(config.type, t);
 
 	const pick = (next: TrackerType | "simple") => {
-		if (next === "simple" || next === config.type) return;
+		if (next === "simple" || next === config?.type) return;
 		const fresh =
 			stored?.type === next
 				? ({ ...stored, enabled: true } as TrackerConfig)
@@ -115,6 +114,7 @@ function SettingsForm({
 	};
 
 	const change = (next: TrackerConfig) => {
+		if (!config) return;
 		const before = trackerMeta(config);
 		const after = trackerMeta(next);
 		if (
@@ -127,6 +127,8 @@ function SettingsForm({
 	};
 
 	const save = () => {
+		if (!config) return;
+		const name = trackerName(config.type, t);
 		// What Undo puts back: the setup before this save (attaching may also change the goal
 		// and the unit), read now, not from a render that is gone by the time Undo is pressed.
 		const before = { tracker: habit.tracker ?? null, target: habit.target, unit: habit.unit };
@@ -150,7 +152,7 @@ function SettingsForm({
 		<Sheet
 			open={open}
 			onClose={trackerUI.closeSettings}
-			title={t.t("tracker.settings")}
+			title={t.t(active ? "tracker.settings" : "tracker.attachTitle")}
 			subtitle={`${habit.emoji} ${text.habit(habit, "name")}`}
 			scroll
 			closeButton
@@ -160,6 +162,7 @@ function SettingsForm({
 					label={t.t("tracker.save")}
 					size="lg"
 					fullWidth
+					disabled={!config}
 					onPress={save}
 					testID="tracker-settings-save"
 				/>
@@ -170,13 +173,13 @@ function SettingsForm({
 					<TrackerOptionCards
 						kind={habit.kind}
 						options={choices}
-						value={config.type}
+						value={config?.type ?? null}
 						onChange={pick}
 						label={t.t("tracker.field")}
 						simple={false}
 					/>
 				)}
-				{attaching || recounting ? (
+				{config && (attaching || recounting) ? (
 					<View style={styles.hint}>
 						<Info size={15} color={colors.textMuted} style={{ marginTop: 2 }} />
 						<Text variant="small" tone="muted" style={styles.grow}>
@@ -188,7 +191,7 @@ function SettingsForm({
 						</Text>
 					</View>
 				) : null}
-				<TrackerSettingsFields config={config} onChange={change} />
+				{config ? <TrackerSettingsFields config={config} onChange={change} /> : null}
 				{summed ? (
 					<NumberField
 						label={t.t("tracker.settings.dailyGoal")}

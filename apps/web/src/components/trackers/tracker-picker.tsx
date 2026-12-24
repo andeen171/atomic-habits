@@ -183,7 +183,8 @@ export function TrackerOptionCards({
 }: {
 	kind: HabitKind;
 	options: readonly TrackerDef[];
-	value: TrackerType | "simple";
+	/** Null: nothing chosen yet. */
+	value: TrackerType | "simple" | null;
 	onChange(value: TrackerType | "simple"): void;
 	label: string;
 	simple?: boolean;
