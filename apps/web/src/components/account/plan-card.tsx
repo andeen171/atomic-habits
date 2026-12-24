@@ -31,7 +31,7 @@ import { UsageMeter } from "./usage-meter";
  * - free with billing on: what Pro adds, then "Upgrade · R$ 9,90/month" and
  *   "R$ 79,90/year · Save 33%" (price-less when the server has no offers);
  *   checkout needs a confirmed email where the server sends email;
- * - Pro: renews / ends / trial / grace (with "Update card"), and Manage
+ * - Pro: renews / ends / trial / grace (with "Update payment"), and Manage
  *   billing (Stripe's portal);
  * - while a purchase is confirmed: "Confirming your payment…" (`aria-busy`);
  * - usage meters: AI today, translation today, photo storage, sync storage.

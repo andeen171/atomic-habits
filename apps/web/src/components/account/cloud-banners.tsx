@@ -48,7 +48,7 @@ import { VerifyBanner } from "./verify-banner";
  * Annex C §1.3–1.4), most urgent first:
  * - `persistError`: this device couldn't save (blocking, "Export backup");
  * - session ended (password reset, revoked device): "Sign in again";
- * - payment grace: "Update card" (billing portal);
+ * - payment grace: "Update payment" (billing portal);
  * - sync storage full: "See plan";
  * - partial data: restoring from the account, or export what's here;
  * - retrying after a failed round that lasted (backoff): "Try now";
@@ -398,7 +398,7 @@ function ExportButton() {
 	);
 }
 
-/** "Update card": the Stripe customer portal (payment grace). */
+/** "Update payment": the Stripe customer portal (payment grace). */
 function PortalButton() {
 	const { t } = useT();
 	const [opening, setOpening] = useState(false);

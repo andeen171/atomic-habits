@@ -299,7 +299,7 @@ function Compare({ server }: { server: ServerInfo | null }) {
 	);
 }
 
-/** Manage billing / Update card: Stripe's customer portal (`external` builds). */
+/** Manage billing / Update payment: Stripe's customer portal (`external` builds). */
 function PortalButton({ variant, label }: { variant: "secondary" | "ghost"; label?: string }) {
 	const t = useT();
 	const styles = useStyles();

@@ -62,7 +62,8 @@ into `deploy/.env` on the server.
 6. **Stripe** (optional, needs email). See *Billing* in the server README: one Product with a
    monthly (and optionally yearly) price, the customer portal, and a webhook endpoint
    `https://sync.example.com/api/auth/stripe/webhook` with `checkout.session.completed` and
-   `customer.subscription.created/updated/deleted`.
+   `customer.subscription.created/updated/deleted`. For Pix, use BRL prices, turn on Pix in
+   *Settings → Payment methods* and set `STRIPE_PIX=true`.
 7. **UptimeRobot.** A free account (step 6 below).
 
 ## 2. The VM

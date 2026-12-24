@@ -112,7 +112,8 @@ export const cloudPtBR: Record<keyof typeof cloudEn, string> = {
 	"plan.renews": "Renova em {date}",
 	"plan.ends": "Pro até {date}",
 	"plan.trialEnds": "O teste termina em {date}",
-	"plan.grace": "Não conseguimos cobrar seu cartão. Atualize até {date} para manter o Pro.",
+	"plan.grace":
+		"Não conseguimos receber seu último pagamento. Atualize a forma de pagamento até {date} para manter o Pro.",
 	"plan.confirming": "Confirmando seu pagamento…",
 	"plan.welcome": "Boas-vindas ao Pro",
 	"plan.pendingUpdate": "Seu plano será atualizado em instantes.",
@@ -254,7 +255,7 @@ export const cloudPtBR: Record<keyof typeof cloudEn, string> = {
 	"plan.yearly": "Plano anual",
 	"plan.verifyFirst": "Confirme seu e-mail para assinar.",
 	"plan.granted": "Acesso Pro concedido à sua conta.",
-	"plan.updateCard": "Atualizar cartão",
+	"plan.updateCard": "Atualizar pagamento",
 	"plan.view": "Ver plano",
 	"plan.canceled": "Pagamento cancelado. Nada foi cobrado.",
 	"plan.checkoutOpened":

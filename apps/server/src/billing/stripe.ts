@@ -250,6 +250,52 @@ export function createStripeBilling(deps: StripeBillingDeps): StripeBilling {
 		if (duplicate) throw failed("checkout", new BillingError("already-subscribed"));
 	};
 
+	/**
+	 * Checkout session parameters (D26, amended by TTK-1238): cards, plus Pix
+	 * Automático when `STRIPE_PIX` is on and the price is in BRL. The customer
+	 * authorizes a mandate in their bank app for the chosen interval, up to
+	 * the price (`maximum`, so a promotion code still fits). Renewals are
+	 * debited 3 days after the bank's pre-debit notice, up to 7 with Stripe's
+	 * retries, well inside `BILLING_GRACE_DAYS`. If the price can't be read,
+	 * the checkout offers cards only rather than failing.
+	 */
+	const checkoutParams = async (annual: boolean): Promise<Stripe.Checkout.SessionCreateParams> => {
+		const cards: Stripe.Checkout.SessionCreateParams = {
+			allow_promotion_codes: true,
+			payment_method_types: ["card"],
+		};
+		if (!billing.pix) return cards;
+		const priceId = annual && billing.priceYearly ? billing.priceYearly : billing.priceMonthly;
+		let price: Stripe.Price;
+		try {
+			price = await stripe.prices.retrieve(priceId);
+		} catch (error) {
+			log.warn({
+				msg: "billing",
+				op: "checkout",
+				outcome: "pix-skipped",
+				cause: safeTag((error as Error)?.name),
+			});
+			return cards;
+		}
+		if (price.currency.toLowerCase() !== "brl" || typeof price.unit_amount !== "number") {
+			return cards;
+		}
+		return {
+			...cards,
+			payment_method_types: ["card", "pix"],
+			payment_method_options: {
+				pix: {
+					mandate_options: {
+						amount: price.unit_amount,
+						amount_type: "maximum",
+						payment_schedule: annual ? "yearly" : "monthly",
+					},
+				},
+			},
+		};
+	};
+
 	const plugin: StripeOptions = {
 		stripeClient: freshEvents(stripe, log),
 		stripeWebhookSecret: billing.webhookSecret,
@@ -267,9 +313,11 @@ export function createStripeBilling(deps: StripeBillingDeps): StripeBilling {
 			],
 			// Paying needs a confirmed address when email exists (Annex C §1.1).
 			requireEmailVerification: config.email !== null,
-			// Cards only (D26); promotion codes accepted. The locale comes in the body.
-			getCheckoutSessionParams: () => ({
-				params: { allow_promotion_codes: true, payment_method_types: ["card"] },
+			// Cards, plus Pix with `STRIPE_PIX`; promotion codes accepted. The locale comes in the body.
+			getCheckoutSessionParams: async (_data, _request, ctx) => ({
+				params: await checkoutParams(
+					(ctx.body as { annual?: boolean } | undefined)?.annual === true,
+				),
 			}),
 			onSubscriptionComplete: invalidate,
 			onSubscriptionCreated: invalidate,
