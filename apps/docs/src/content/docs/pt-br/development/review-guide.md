@@ -8,18 +8,18 @@ sidebar:
 
 O Atomic v2 entrega doze pedidos de produto na web, no desktop (Tauri) e no Android, mais um
 servidor de produção (o "Atomic Cloud"). Ele parte da reescrita incorporada no
-[#2](https://github.com/andeen171/atomic-habits/pull/2). Tudo o que veio depois desse merge está no
-branch `claude/wizardly-davinci-dcrnwc`:
+[#2](https://github.com/andeen171/atomic-habits/pull/2). O trabalho da v2
+entrou na `master` pelo [#3](https://github.com/andeen171/atomic-habits/pull/3):
 
 ```bash
-git diff --stat 7055f82..HEAD          # 7055f82 = o merge do #2
+git diff --stat 7055f82..7a33f8f       # o merge do #2 .. o merge do #3
 ```
 
-É grande (uns 640 arquivos alterados), mas o tamanho é desigual: metade são testes e duas
+É grande (uns 680 arquivos alterados), mas o tamanho é desigual: metade são testes e duas
 interfaces paralelas. As partes que pedem revisão cuidadosa são a camada de dados (persistência,
 sync) e o código de segurança e privacidade do servidor, e as duas são pequenas perto do resto.
 
-**O desenho está escrito.** O [`docs/specs/atomic-v2.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/docs/specs/atomic-v2.md)
+**O desenho está escrito.** O [`docs/specs/atomic-v2.md`](https://github.com/andeen171/atomic-habits/blob/master/docs/specs/atomic-v2.md)
 é normativo, com um anexo por área (`annex-h` hábitos, `annex-t` tarefas, `annex-j` diário,
 `annex-k` registros, `annex-c` nuvem). A última seção, *Implementation notes*, lista cada desvio
 deliberado feito na construção; leia antes de apontar uma divergência.

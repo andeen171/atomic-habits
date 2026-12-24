@@ -7,7 +7,7 @@ sidebar:
 
 O `@atomic/core` é TypeScript puro, sem interface. Tudo o que precisa se comportar igual na web,
 no desktop e no celular mora aqui, coberto pelo `bun test` em `packages/core`. O desenho normativo
-está em [`docs/specs/atomic-v2.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/docs/specs/atomic-v2.md)
+está em [`docs/specs/atomic-v2.md`](https://github.com/andeen171/atomic-habits/blob/master/docs/specs/atomic-v2.md)
 (§2 modelo de dados, §3 módulos); esta página é o mapa.
 
 ## Pontos de entrada

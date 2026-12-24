@@ -139,7 +139,7 @@ store policies require). The Expo project id and owner are in `app.json`.
 | --- | --- | --- |
 | Web app (`apps/web`, static) | Vercel `atomic-habits-web` → https://atomic-habits-web.vercel.app | Moves to Cloudflare Pages before Stripe goes live (Vercel Hobby forbids commercial use) |
 | Docs (`apps/docs`, Astro) | Vercel `atomic-habits-docs` → https://atomic-habits-docs.vercel.app | |
-| Atomic Cloud (`apps/server`) | Docker Compose on one VM, per [`deploy/README.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/deploy/README.md) | See [Self-hosting](/guides/self-hosting/) |
+| Atomic Cloud (`apps/server`) | Docker Compose on one VM, per [`deploy/README.md`](https://github.com/andeen171/atomic-habits/blob/master/deploy/README.md) | See [Self-hosting](/guides/self-hosting/) |
 
 - Every pushed branch gets Vercel preview deployments. Merging to `master` updates production.
 - Vercel skips a project when a commit doesn't touch it, and such deployments show as

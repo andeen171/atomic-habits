@@ -69,7 +69,7 @@ Before a round, the controller reads `GET /trpc/meta` (public, cached for 1 hour
 tRPC runs in plain HTTP mode (no batching, no transformer), so the client in
 `packages/core/src/remote.ts` is a small `fetch` wrapper with no tRPC dependency. The full server
 surface (account, billing, AI) is in
-[`apps/server/README.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/apps/server/README.md#api).
+[`apps/server/README.md`](https://github.com/andeen171/atomic-habits/blob/master/apps/server/README.md#api).
 
 ## Push
 

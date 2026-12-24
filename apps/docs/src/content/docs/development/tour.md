@@ -137,7 +137,7 @@ Package entry points: `@atomic/core`, `@atomic/core/react`, `@atomic/core/sync` 
 - `test/`: one server per suite, with local fakes for every provider.
 
 The full reference (every variable, endpoint and rule) is
-[`apps/server/README.md`](https://github.com/andeen171/atomic-habits/blob/claude/wizardly-davinci-dcrnwc/apps/server/README.md).
+[`apps/server/README.md`](https://github.com/andeen171/atomic-habits/blob/master/apps/server/README.md).
 
 ## `deploy/`
 
