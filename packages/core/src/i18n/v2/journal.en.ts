@@ -369,9 +369,7 @@ export const journalEn = {
 	"journal.habit.contract": "Habit contract · active until {date}",
 	"journal.habit.contractWith": "Habit contract · active until {date} · with {partner}",
 
-	// ── Identity: evidence count, quick evidence, values card ──
-	"journal.evidence.count.one": "{count} piece of evidence",
-	"journal.evidence.count.other": "{count} pieces of evidence",
+	// ── Identity: quick evidence, values card ──
 	"journal.evidence.quickPlaceholder": "What did you do today that proves it?",
 	"journal.evidence.quickLabel": "Evidence for “{identity}”",
 	"journal.evidence.added": "Evidence saved. Proof adds up.",

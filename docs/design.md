@@ -309,8 +309,8 @@ Copy keys refer to `packages/core/src/i18n/en.ts`. Use `t()` / `tp()` from
   scale). Edit / delete via menu. Add identity (inline form + suggestions from
   `identityTemplates`).
 - v2: PrincipleQuote ("identity") at the top, a "Your values" card from the
-  latest Integrity Report, "{n} pieces of evidence" and "+ Evidence" on each
-  card (evidence never adds votes), and a Journal section with recent entries.
+  latest Integrity Report, "{n} entries" and "+ Evidence" on each card
+  (journal entries never add votes), and a Journal section with recent entries.
 
 ### 5.7 Insights
 - Range segmented control (7 / 30 / 90 / 365 days).
