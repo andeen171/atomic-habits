@@ -87,14 +87,15 @@ journal entries, recurring tasks and tracker habits.
 apps/
   web/      React 19 + Vite + TanStack Router + Tailwind v4 — web, PWA and the Tauri desktop app
   native/   Expo SDK 57 + Expo Router — Android and iOS
-  server/   Bun + Hono + tRPC + Drizzle + Better Auth — optional sync
+  server/   Bun + Hono + tRPC + Drizzle + Better Auth — optional sync, accounts, billing and AI
   docs/     Astro Starlight documentation site
   e2e/      Playwright: end-to-end tests and versioned screenshots of every web screen
 packages/
   core/     @atomic/core — the shared engine every app runs on
-deploy/        production recipe for Atomic Cloud (Docker Compose, Caddy, Litestream, llama.cpp)
+deploy/        production recipes for Atomic Cloud (one VM with Docker Compose, or Railway + Turso)
 assets/brand/  logo and icon sources
-docs/          internal docs: design spec, v2 spec and annexes, architecture, standards
+docs/          internal docs, routed by docs/README.md
+scripts/       worktree setup and the format-on-edit hook
 ```
 
 `@atomic/core` holds everything that must behave the same on every platform: the domain model
@@ -115,6 +116,9 @@ each request, where it lives and how to verify it), a
 [workflow, CI and releases](https://atomic-habits-docs.vercel.app/development/workflow/)
 (also in Portuguese).
 
+Working with an AI agent? [AGENTS.md](AGENTS.md) (also read as `CLAUDE.md`) has the rules, the
+commands and the workflow, and `.claude/skills/` the step-by-step skills.
+
 ## Builds and releases
 
 GitHub Actions (`.github/workflows/`):
@@ -123,7 +127,10 @@ GitHub Actions (`.github/workflows/`):
   and artifact builds, end-to-end tests.
 - **Android APK** — `expo prebuild` + Gradle. Publishes a rolling
   [`android-preview`](https://github.com/andeen171/atomic-habits/releases/tag/android-preview)
-  pre-release with a standalone APK and a development-client APK (arm64, debug-signed).
+  pre-release with a standalone APK and a development-client APK (arm64). The standalone one is
+  signed with the release key when its secrets are set, otherwise with the debug key.
+- **Android release** — by hand: a signed `.aab` for Google Play
+  ([docs/play-store](docs/play-store/README.md)).
 - **Desktop (Tauri)** — Linux, Windows and macOS bundles on a rolling
   [`desktop-preview`](https://github.com/andeen171/atomic-habits/releases/tag/desktop-preview)
   pre-release.
@@ -152,8 +159,9 @@ server you run from `apps/server` (it starts with zero configuration; email, Goo
 Stripe billing, the AI beta and photo backup each switch on with their own environment variables).
 Documents sync with last-write-wins and tombstones over a versioned protocol that keeps older and
 newer app versions safe. See [apps/server/README.md](apps/server/README.md) for every variable and
-endpoint, and [deploy/README.md](deploy/README.md) for the zero-cost production recipe (one free VM,
-Litestream to Cloudflare R2, Resend, about US$10 a year for the domain).
+endpoint. [deploy/README.md](deploy/README.md) is the zero-cost production recipe (one free VM,
+Litestream to Cloudflare R2, Resend, about US$10 a year for the domain), and
+[deploy/railway.md](deploy/railway.md) the managed one (Railway and Turso).
 
 ## License and credits
 

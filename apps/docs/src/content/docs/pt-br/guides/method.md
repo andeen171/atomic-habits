@@ -33,7 +33,7 @@ hábito.
 
 | Lei | Construir um hábito | Abandonar um hábito |
 | --- | --- | --- |
-| 1ª — Deixa | **Torne-o óbvio**: intenção de implementação (hora + lugar), empilhamento de hábitos ("Depois de servir o café…"), desenho do ambiente | **Torne-o invisível**: aponte e nomeie o gatilho, reduza a exposição a ele |
+| 1ª — Deixa | **Torne-o óbvio**: intenção de implementação (hora + lugar), empilhamento de hábitos ("Depois de servir o café…"), design do ambiente | **Torne-o invisível**: aponte e nomeie o gatilho, reduza a exposição a ele |
 | 2ª — Desejo | **Torne-o atraente**: agrupamento de tentações, a mudança de "eu tenho que" para "eu posso" | **Torne-o pouco atraente**: reformule os benefícios de evitá-lo |
 | 3ª — Resposta | **Torne-o fácil**: a versão de dois minutos | **Torne-o difícil**: aumente o atrito |
 | 4ª — Recompensa | **Torne-o satisfatório**: uma recompensa imediata | **Torne-o insatisfatório**: um contrato de hábito |
@@ -48,7 +48,7 @@ lei mais fraca.
 
 | Lei | Espaços (construir) | Espaços (abandonar) |
 | --- | --- | --- |
-| 1 | Intenção de implementação · quando, Intenção de implementação · onde, Empilhamento de hábitos, Desenho do ambiente | Aponte e nomeie, Reduza a exposição |
+| 1 | Intenção de implementação · quando, Intenção de implementação · onde, Empilhamento de hábitos, Design do ambiente | Aponte e nomeie, Reduza a exposição |
 | 2 | Agrupamento de tentações, Reformule: "eu posso" | Reformule os benefícios |
 | 3 | Regra dos dois minutos | Aumente o atrito |
 | 4 | Recompensa imediata | Contrato de hábito |

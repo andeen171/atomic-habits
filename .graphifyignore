@@ -1,0 +1,18 @@
+# Config, lockfiles and generated files: structure without meaning, noise in the graph.
+package.json
+tsconfig*.json
+biome.json
+turbo.json
+app.json
+eas.json
+tauri.conf.json
+*.lock
+settings.json
+settings.local.json
+hooks.json
+routeTree.gen.ts
+**/src-tauri/capabilities/
+**/src-tauri/gen/
+**/migrations/meta/
+dist/
+dist-artifact/
