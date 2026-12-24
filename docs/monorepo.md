@@ -1,20 +1,24 @@
 # Monorepo architecture
 
 Atomic is a Bun workspace orchestrated by Turborepo. Every client is **local-first**: the
-device owns the data, and the optional server only relays changes between devices.
+device owns the data. The optional server syncs it between devices, and adds accounts, photo
+backup, billing and the AI beta.
 
 ```text
 .
 ├── apps/
 │   ├── web/          React 19 + Vite + TanStack Router + Tailwind v4 (web, PWA, Tauri desktop)
 │   ├── native/       Expo SDK 57 + Expo Router (Android, iOS)
-│   ├── server/       Bun + Hono + tRPC + Drizzle + Better Auth (optional sync)
+│   ├── server/       Bun + Hono + tRPC + Drizzle + Better Auth (optional: sync, accounts, billing, AI)
 │   └── docs/         Astro Starlight (public documentation, en + pt-BR)
 ├── packages/
 │   └── core/         @atomic/core — shared engine (see below)
+├── deploy/           production recipes for the server (one VM, or Railway + Turso)
+├── scripts/          worktree setup, the format-on-edit hook
 ├── assets/brand/     logo/icon SVG sources and rendered PNGs
-├── docs/             internal docs (this folder) incl. the design spec
-├── .github/workflows CI, Android APK, Tauri desktop
+├── docs/             internal docs (this folder), routed by README.md
+├── .github/workflows CI, Android APK, Play Store bundle, Tauri desktop
+├── .claude/ .agents/ .codex/  agent skills and hooks (see AGENTS.md)
 ├── bunfig.toml       hoisted node_modules (required by React Native / Metro)
 ├── turbo.json        task pipeline
 └── biome.json        lint + format rules (tabs, 100 columns)
@@ -26,10 +30,10 @@ Imported as TypeScript source by every app (no build step). Entry points:
 
 | Import | Contents |
 | --- | --- |
-| `@atomic/core` | model + Zod schemas, day math (`dates`), habit science (`habits`), agenda/insights/identity selectors (`agenda`), tasks, blueprint sentences, content (principles, templates), sample data, i18n, store, storage adapters, sync protocol/engine/controller, HTTP client, theme |
+| `@atomic/core` | model + Zod schemas, day math (`dates`), habit science (`habits`), agenda/insights/identity selectors (`agenda`), tasks and recurrence, monthly goals, journal, trackers, blueprint sentences, content (principles, templates), sample data, i18n, store, storage adapters, sync protocol/engine/controller, HTTP, account, AI and photo clients, theme. Never loads React |
 | `@atomic/core/react` | `AtomicProvider` and hooks (`useDayAgenda`, `useHabitStats`, `useI18n`, …) |
 | `@atomic/core/theme` | design tokens only (safe for build tooling) |
-| `@atomic/core/sync` | sync protocol schemas only (used by the server) |
+| `@atomic/core/sync` | sync protocol: wire schemas, limits, rejection codes, record validation |
 
 Key rules encoded in core:
 
@@ -40,11 +44,14 @@ Key rules encoded in core:
 - **Votes**: build habits earn one per repetition up to the target; break habits one per clean day.
 - **Entities** carry `updatedAt` + `deletedAt` tombstones; the store marks changed documents as
   pending for sync. Never hard-delete.
+- **Compatibility** with older apps, servers and backups:
+  [packages/core/AGENTS.md](../packages/core/AGENTS.md#compatibility).
 
 ## Data flow
 
-1. Each app creates one store: `createAtomicStore({ storage })` — localStorage on web,
-   `expo-sqlite/kv-store` on native. Writes are debounced and flushed when the app backgrounds.
+1. Each app creates one store: `createAtomicStore({ storage })`, with IndexedDB on web (falling back
+   to localStorage) and `expo-sqlite/kv-store` on native. The state is split over several keys
+   (`persist-layout.ts`). Writes are debounced and flushed when the app backgrounds.
 2. UI reads through `@atomic/core/react` hooks; zustand selectors must return stable slices.
 3. Optional sync: `createSyncController({ store, sessionStorage })` signs in with bearer tokens,
    pushes pending documents to `POST /trpc/sync.push` and pulls `GET /trpc/sync.pull` until caught
@@ -57,5 +64,5 @@ Key rules encoded in core:
 | `bun dev` / `bun run build` | all apps (turbo) |
 | `bun check-types` | `tsc --noEmit` in core, web, native and server |
 | `bun run test` | `bun test` in core and server |
-| `bun check` | Biome with fixes |
-| `turbo -F <app> <task>` | one app |
+| `bun check` | Biome with fixes, on the whole repo |
+| `bunx turbo -F <app> <task>` | one app |

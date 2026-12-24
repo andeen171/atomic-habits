@@ -9,3 +9,5 @@ codebase for contributors.
 | --- | --- |
 | `bun dev` | Local preview |
 | `bun run build` | Static build to `dist/` |
+
+Page pairs, links and the sidebar: [AGENTS.md](../../apps/docs/AGENTS.md).

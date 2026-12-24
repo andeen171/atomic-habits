@@ -7,12 +7,15 @@ PWA, a Tauri desktop app and a single-file claude.ai Artifact.
 - `src/routes/` — file routes. `_app.*` routes share the app shell (sidebar ≥1024px, icon rail
   768–1023px, bottom tabs <768px); `onboarding` and the habit editor are full-screen.
 - `src/components/` — `ui/` primitives, `habit/` (ring, row, heatmap, calendar, blueprint),
-  `today/`, `editor/`, `tasks/`, `identity/`, `insights/` (hand-built SVG charts), `settings/`,
-  `layout/`, `dialogs/` (command palette, shortcuts).
-- `src/lib/` — store, sync controller, theme provider, shortcuts, messages, PWA registration,
+  `today/`, `editor/`, `tasks/`, `identity/`, `insights/` (hand-built SVG charts), `journal/`,
+  `trackers/`, `account/`, `ai/`, `principles/`, `settings/`, `brand/`, `layout/`, `dialogs/`
+  (command palette, shortcuts).
+- `src/lib/` — store, sync, account and AI controllers, photo storage, theme provider, shortcuts, messages, PWA registration,
   Artifact integration (`artifact-cloud.ts`, `runtime.ts`).
 - `plugins/atomic-tokens.ts` — Vite plugin turning core design tokens into CSS variables.
 - `src-tauri/` — Tauri 2 shell (window defaults, icons).
+
+Traps and what to check: [AGENTS.md](../../apps/web/AGENTS.md).
 
 ## Commands
 | Command | |
