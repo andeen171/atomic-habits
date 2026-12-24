@@ -93,9 +93,10 @@ requests.
 | --- | --- | --- |
 | `ci.yml` (CI) | Every push and PR | Biome, `tsc` for core, server, web and native, core and server tests, web build and artifact build. Uploads `atomic-web` |
 | `android.yml` (Android APK) | `apps/native`, `packages/core` or `bun.lock` changed | Core checks → `expo prebuild` → Gradle `assembleRelease` + `assembleDebug` (arm64) → rolling `android-preview` pre-release |
+| `android-release.yml` (Android release) | By hand only (`workflow_dispatch`) | Requires the upload key secrets and `ATOMIC_SERVER_URL` → `expo prebuild` → Gradle `bundleRelease` (all ABIs, billing UI `status`) → checks the signature → `.aab` artifact for the Play Console ([`docs/play-store`](https://github.com/andeen171/atomic-habits/tree/master/docs/play-store)) |
 | `desktop.yml` (Desktop) | `apps/web`, `packages/core` or `bun.lock` changed | Tauri builds on Ubuntu, Windows and macOS → rolling `desktop-preview` pre-release |
 
-Both release workflows can also be started by hand from the Actions tab (`workflow_dispatch`).
+The two preview workflows can also be started by hand from the Actions tab (`workflow_dispatch`).
 They bake the official server URL into the build from the repository variable
 `ATOMIC_SERVER_URL` (`EXPO_PUBLIC_SERVER_URL` / `VITE_SERVER_URL`). While it is unset, the apps
 have no "Atomic Cloud" default and ask for a server URL.
@@ -107,8 +108,9 @@ have no "Atomic Cloud" default and ask for a server URL.
   - `atomic-dev-client-<sha>.apk`: an `expo-dev-client` build. Install it, run `bun dev:native`
     on a computer on the same network, and open the app to load the JavaScript from Metro with
     hot reload.
-  - Both are signed with the debug keystore. Production signing goes through EAS
-    (`apps/native/eas.json` → `production`).
+  - The standalone APK is signed with the upload key when the `ANDROID_KEYSTORE_*` secrets exist,
+    otherwise with the debug keystore; the dev client always with the debug keystore. Play
+    Store bundles come from `android-release.yml`.
 - [`desktop-preview`](https://github.com/andeen171/atomic-habits/releases/tag/desktop-preview):
   `.exe` / `.msi` (Windows), `.dmg` (macOS Apple Silicon), `.AppImage` / `.deb` / `.rpm` (Linux).
   The installers are unsigned.

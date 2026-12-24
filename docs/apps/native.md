@@ -24,5 +24,7 @@ theme context built from `@atomic/core/theme` — no CSS-in-JS runtime.
 ## Builds
 - GitHub Actions (`.github/workflows/android.yml`) prebuilds and assembles a standalone release APK
   and a dev-client debug APK on every relevant push.
+- `.github/workflows/android-release.yml` (by hand) builds the signed `.aab` for Google Play; the
+  listing, graphics and Play Console answers are in [`docs/play-store`](../play-store/README.md).
 - `eas.json` has `development`, `preview` and `production` profiles for EAS Build; the EAS project
   is `@andeen/atomic-habits`.

@@ -96,9 +96,10 @@ pull requests.
 | --- | --- | --- |
 | `ci.yml` (CI) | Todo push e PR | Biome, `tsc` no núcleo, servidor, web e nativo, testes do núcleo e do servidor, build web e build do artifact. Publica o `atomic-web` |
 | `android.yml` (APK Android) | Mudanças em `apps/native`, `packages/core` ou `bun.lock` | Checagens do núcleo → `expo prebuild` → Gradle `assembleRelease` + `assembleDebug` (arm64) → pré-release contínua `android-preview` |
+| `android-release.yml` (Release Android) | Só à mão (`workflow_dispatch`) | Exige os segredos da chave de upload e `ATOMIC_SERVER_URL` → `expo prebuild` → Gradle `bundleRelease` (todas as ABIs, billing UI `status`) → confere a assinatura → artifact `.aab` para o Play Console ([`docs/play-store`](https://github.com/andeen171/atomic-habits/tree/master/docs/play-store)) |
 | `desktop.yml` (Desktop) | Mudanças em `apps/web`, `packages/core` ou `bun.lock` | Builds Tauri no Ubuntu, Windows e macOS → pré-release contínua `desktop-preview` |
 
-Os dois workflows de release também podem ser disparados à mão pela aba Actions
+Os dois workflows de prévia também podem ser disparados à mão pela aba Actions
 (`workflow_dispatch`). Eles embutem a URL do servidor oficial no build a partir da variável do
 repositório `ATOMIC_SERVER_URL` (`EXPO_PUBLIC_SERVER_URL` / `VITE_SERVER_URL`). Enquanto ela não
 existir, os apps não têm o padrão "Atomic Cloud" e pedem a URL de um servidor.
@@ -109,8 +110,9 @@ existir, os apps não têm o padrão "Atomic Cloud" e pedem a URL de um servidor
   - `atomic-<sha>.apk`: o app completo.
   - `atomic-dev-client-<sha>.apk`: um build `expo-dev-client`. Instale, rode `bun dev:native` num
     computador na mesma rede e abra o app para carregar o JavaScript do Metro com hot reload.
-  - Os dois são assinados com a keystore de debug. A assinatura de produção passa pelo EAS
-    (`apps/native/eas.json` → `production`).
+  - O APK completo é assinado com a chave de upload quando os segredos `ANDROID_KEYSTORE_*`
+    existem, senão com a keystore de debug; o dev client sempre com a de debug. Os bundles da
+    Play Store saem do `android-release.yml`.
 - [`desktop-preview`](https://github.com/andeen171/atomic-habits/releases/tag/desktop-preview):
   `.exe` / `.msi` (Windows), `.dmg` (macOS Apple Silicon), `.AppImage` / `.deb` / `.rpm` (Linux).
   Os instaladores não são assinados.
