@@ -95,7 +95,7 @@ pull requests.
 | Workflow | Quando roda | O que faz |
 | --- | --- | --- |
 | `ci.yml` (CI) | Todo push e PR | Biome, `tsc` no núcleo, servidor, web e nativo, testes do núcleo e do servidor, build web e build do artifact. Publica o `atomic-web` |
-| `android.yml` (APK Android) | Mudanças em `apps/native`, `packages/core` ou `bun.lock` | Checagens do núcleo → `expo prebuild` → Gradle `assembleRelease` + `assembleDebug` (arm64) → pré-release contínua `android-preview` |
+| `android.yml` (APK Android) | Mudanças em `apps/native`, `packages/core` ou `bun.lock` | Checagens do núcleo → `expo prebuild` → Gradle `assembleRelease` + `assembleDebug` (arm64 e x86_64) → pré-release contínua `android-preview` |
 | `android-release.yml` (Release Android) | Só à mão (`workflow_dispatch`) | Exige os segredos da chave de upload e `ATOMIC_SERVER_URL` → `expo prebuild` → Gradle `bundleRelease` (todas as ABIs, billing UI `status`) → confere a assinatura → artifact `.aab` para o Play Console ([`docs/play-store`](https://github.com/andeen171/atomic-habits/tree/master/docs/play-store)) |
 | `desktop.yml` (Desktop) | Mudanças em `apps/web`, `packages/core` ou `bun.lock` | Builds Tauri no Ubuntu, Windows e macOS → pré-release contínua `desktop-preview` |
 

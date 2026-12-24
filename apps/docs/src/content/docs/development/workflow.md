@@ -92,7 +92,7 @@ requests.
 | Workflow | Runs when | Does |
 | --- | --- | --- |
 | `ci.yml` (CI) | Every push and PR | Biome, `tsc` for core, server, web and native, core and server tests, web build and artifact build. Uploads `atomic-web` |
-| `android.yml` (Android APK) | `apps/native`, `packages/core` or `bun.lock` changed | Core checks → `expo prebuild` → Gradle `assembleRelease` + `assembleDebug` (arm64) → rolling `android-preview` pre-release |
+| `android.yml` (Android APK) | `apps/native`, `packages/core` or `bun.lock` changed | Core checks → `expo prebuild` → Gradle `assembleRelease` + `assembleDebug` (arm64 and x86_64) → rolling `android-preview` pre-release |
 | `android-release.yml` (Android release) | By hand only (`workflow_dispatch`) | Requires the upload key secrets and `ATOMIC_SERVER_URL` → `expo prebuild` → Gradle `bundleRelease` (all ABIs, billing UI `status`) → checks the signature → `.aab` artifact for the Play Console ([`docs/play-store`](https://github.com/andeen171/atomic-habits/tree/master/docs/play-store)) |
 | `desktop.yml` (Desktop) | `apps/web`, `packages/core` or `bun.lock` changed | Tauri builds on Ubuntu, Windows and macOS → rolling `desktop-preview` pre-release |
 
