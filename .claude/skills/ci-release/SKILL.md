@@ -18,7 +18,7 @@ Releases, deploys, secrets and variables belong to the owner. Prepare them, then
 
 - **A push to `claude/**` publishes.** The two preview releases are rolling and shared by every branch, and the newest run cancels the one before. Use `feat/`, `fix/` or `chore/` branches, where only the PR runs CI.
 - A PR never builds Android, Tauri or the docs site. Those break after the merge, so run what you can first (skill `pr-pipeline`).
-- No check is required on `master`: GitHub lets a red PR merge. Read the result yourself.
+- `master` requires one check, `Lint, typecheck, test, build`: the job name in `ci.yml`, set in the ruleset "CI on master". GitGuardian, Vercel and any other job do not block a merge, so read them yourself.
 
 ## Reading a failure
 
@@ -31,6 +31,7 @@ gh run view <run> --log-failed
 |---|---|
 | Run `cancelled` | A newer push replaced it. Read the newer run |
 | No CI run on a PR | Merge conflict with `master` |
+| Merge blocked, the check is "Expected" | CI did not run on the last commit, or its job was renamed |
 | Preview run missing after a merge | The merge touched none of its paths |
 | Vercel deployment "Canceled" | The commit did not touch that project. Expected |
 | Vercel preview asks for a login | Previews are private. Production is public |
@@ -54,6 +55,7 @@ An APK signed with another key does not install over the old one. Tell the owner
 
 ## Editing a workflow
 
+- Renaming or splitting the `Lint, typecheck, test, build` job blocks every PR until the owner changes the ruleset. Plan both together.
 - The Bun version is written in each workflow and in `packageManager`. Change them together.
 - Keep the `concurrency` groups of the preview workflows: two runs at once would delete each other's release.
 - `workflow_dispatch` only appears for workflows that are already on `master`.
