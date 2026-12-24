@@ -18,6 +18,10 @@
 - Deletes set `deletedAt`; nothing is removed from a collection.
 - Stored, synced and exported shapes only grow
   ([compatibility](../packages/core/AGENTS.md#compatibility)).
+- `bun run ui:lint` checks four rules in the UI of both apps: no color literals, no text outside the
+  catalogs, no system control where the app has its own (`Switch`, `TextField`, `TimeField`, …), and
+  at most 500 lines a file. What was there before is in `scripts/ui-lint-baseline.json`, which only
+  shrinks. Biome catches `alert`, `confirm` and `prompt`.
 - A comment says why, in the present tense. What changed and when belongs in the commit.
 - Text for developers is English, with the words of the [glossary](glossary.md).
 

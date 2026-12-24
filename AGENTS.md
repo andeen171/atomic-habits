@@ -28,6 +28,7 @@ Run from the root. Every script is in `package.json`; these are the ones with a 
 | `bun install --frozen-lockfile` | New worktree: run `scripts/setup-worktree.sh` instead, it installs too |
 | `bunx biome check --write <paths>` | Fixes the files you changed. `bun check` rewrites the whole repo |
 | `bun run lint` | Read-only. CI runs `bunx biome ci .` |
+| `bun run ui:lint` | New color or text literals, system controls and files over 500 lines in the UI. After you fix a listed one: `bun run ui:lint --update` |
 | `bun check-types` | core, server, web, native and e2e |
 | `bun run test` | core and server. Keep the `run`: bare `bun test` starts Bun's own runner on the whole tree |
 | `bun run build` | Every app. Same `run` catch: `bun build` is Bun's bundler |

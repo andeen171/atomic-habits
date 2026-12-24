@@ -15,7 +15,7 @@ backup, billing and the AI beta.
 ├── packages/
 │   └── core/         @atomic/core — shared engine (see below)
 ├── deploy/           production recipes for the server (one VM, or Railway + Turso)
-├── scripts/          worktree setup, the format-on-edit hook
+├── scripts/          worktree setup, the format-on-edit hook, the pen.dev and UI checks, the CI plan
 ├── assets/brand/     logo/icon SVG sources and rendered PNGs
 ├── docs/             internal docs (this folder), routed by README.md
 ├── .github/workflows CI, Android APK, Play Store bundle, Tauri desktop
