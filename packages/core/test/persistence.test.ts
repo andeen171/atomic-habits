@@ -1154,6 +1154,81 @@ describe("cross-tab merging: races and tab-local state (§2.6.5)", () => {
 		b.dispose();
 	});
 
+	test("two announcements in a row: the slice the second one brings is never removed or rewritten", async () => {
+		const kv = recordingKv();
+		const a = storeOn(kv);
+		let announce: (event: { data: unknown }) => void = () => {};
+		const b = storeOn(kv, {
+			crossTab: {
+				postMessage: () => {},
+				addEventListener: (_type, listener) => {
+					announce = listener;
+				},
+				removeEventListener: () => {},
+			},
+		});
+		const habit = a.getState().actions.createHabit({ name: "Read" });
+		a.getState().actions.setCount(habit.id, "2026-10-17", 1);
+		await a.flush();
+		kv.reset();
+
+		// The second read is queued before the first merge asks for a repair.
+		announce({ data: { keys: [NAME, META], tracking: false } });
+		announce({ data: { keys: [META, slice("logs:2026")], tracking: false } });
+		await settle(10);
+		await b.flush();
+
+		expect(b.getState().data.logs[`${habit.id}:2026-10-17`]?.count).toBe(1);
+		expect(kv.removals).toEqual([]);
+		expect(kv.writes).toEqual([]);
+		a.dispose();
+		b.dispose();
+	});
+
+	test("a read between another tab's meta and main writes doesn't put the old settings copy back", async () => {
+		const kv = recordingKv();
+		const a = storeOn(kv);
+		let announce: (event: { data: unknown }) => void = () => {};
+		const b = storeOn(kv, {
+			crossTab: {
+				postMessage: () => {},
+				addEventListener: (_type, listener) => {
+					announce = listener;
+				},
+				removeEventListener: () => {},
+			},
+		});
+		a.getState().actions.createHabit({ name: "Read" });
+		await a.flush();
+		// The next write of A: its meta key landed, its main key didn't yet.
+		const main = kv.raw(NAME) as string;
+		a.getState().actions.updateSettings({ displayName: "Ana" });
+		await a.flush();
+		const newMain = kv.raw(NAME) as string;
+		kv.setItem(NAME, main);
+		kv.reset();
+
+		announce({ data: { keys: [META, NAME], tracking: false } });
+		await settle(10);
+		await b.flush();
+		expect(kv.writes).toEqual([]);
+
+		kv.setItem(NAME, newMain);
+		kv.reset();
+		announce({ data: { keys: [META, NAME], tracking: false } });
+		await settle(10);
+		await b.flush();
+		expect(b.getState().settings.displayName).toBe("Ana");
+		expect(kv.writes).toEqual([]);
+
+		// B's own change still reaches both keys.
+		b.getState().actions.updateSettings({ displayName: "Bia" });
+		await b.flush();
+		expect(kv.writes).toEqual([META, NAME]);
+		a.dispose();
+		b.dispose();
+	});
+
 	test("an edit in a tab that isn't tracking yet is pushed by the signed-in tab (D57)", async () => {
 		quiet();
 		const at = Date.now() - 60_000;
