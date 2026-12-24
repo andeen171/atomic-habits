@@ -29,8 +29,11 @@ both themes and both languages checked.
 ## Testing
 - `cd packages/core && bun test`: every rule, the store, persistence, sync, i18n parity.
 - `cd apps/server && bun test`: the API with local fakes, and end to end through the core client.
-- The UIs have no automated tests. Open the changed screen in a browser or on a device: light and
-  dark, desktop and phone width, en and pt-BR.
+- `cd apps/e2e && bun e2e`: the main flows of the web app in a browser, and sync between two of
+  them. `bun e2e:native` is a smoke test of the native app's web build. See its
+  [README](../apps/e2e/README.md).
+- The tests do not judge how a screen looks. Open the changed screen in a browser or on a device:
+  light and dark, desktop and phone width, en and pt-BR.
 - What to run before a push: skill [pr-pipeline](../.claude/skills/pr-pipeline/SKILL.md).
 
 ## Git
