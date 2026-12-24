@@ -9,20 +9,20 @@
 
 | Frame ID | Canvas Name | Route / State | File | Notes |
 |---|---|---|---|---|
-| `HiGu9` | Today desktop | `/`, from 1280px | `routes/_app/index.tsx` | Page Web / Today |
-| `CnvAj` | Today mobile | `/`, below 768px | `routes/_app/index.tsx` | Page Mobile / Today |
-| `YdW0c` | Habits desktop | `/habits`, from 1280px | `routes/_app/habits/index.tsx` | Page Web / Habits |
-| `HgIMw` | Habits mobile | `/habits`, below 768px | `routes/_app/habits/index.tsx` | Page Mobile / Habits |
-| `Op146` | Habit detail desktop | `/habits/$habitId`, from 1280px | `routes/_app/habits/$habitId.tsx` | Page Web / Habits. A counted habit without a tracker |
-| `X7WQy` | Habit detail mobile | `/habits/$habitId`, below 768px | `routes/_app/habits/$habitId.tsx` | Page Mobile / Habits. A counted habit without a tracker |
+| `HiGu9` | Today desktop | `/`, from 1280px | `routes/_app/index.tsx` | Page Web / Today. A past day has a link back in place of the greeting, and no banners. The last week of the month adds Habit/MonthBehind, a habit ready to grow adds Habit/LevelUpBanner, and logging shows UI/Toast |
+| `CnvAj` | Today mobile | `/`, below 768px | `routes/_app/index.tsx` | Page Mobile / Today. A past day has a link back in place of the greeting, and no banners. The last week of the month adds Habit/MonthBehind, a habit ready to grow adds Habit/LevelUpBanner, and logging shows UI/Toast |
+| `YdW0c` | Habits desktop | `/habits`, from 1280px | `routes/_app/habits/index.tsx` | Page Web / Habits. A filter only hides cards |
+| `HgIMw` | Habits mobile | `/habits`, below 768px | `routes/_app/habits/index.tsx` | Page Mobile / Habits. A filter only hides cards |
+| `Op146` | Habit detail desktop | `/habits/$habitId`, from 1280px | `routes/_app/habits/$habitId.tsx` | Page Web / Habits. A counted habit without a tracker. With one, its panel comes first and the hero has a single button to log. A habit to break has I slipped in the hero, the laws inverted in the blueprint, and Habit/CleanMonth |
+| `X7WQy` | Habit detail mobile | `/habits/$habitId`, below 768px | `routes/_app/habits/$habitId.tsx` | Page Mobile / Habits. A counted habit without a tracker. With one, its panel comes first and the hero has a single button to log. A habit to break has I slipped in the hero, the laws inverted in the blueprint, and Habit/CleanMonth |
 | `JEIIK` | Tasks desktop | `/tasks`, from 1280px | `routes/_app/tasks.tsx` | Page Web / Tasks |
 | `Kl39e` | Tasks mobile | `/tasks`, below 768px | `routes/_app/tasks.tsx` | Page Mobile / Tasks |
 | `B0OWXp` | Identity desktop | `/identity`, from 1280px | `routes/_app/identity.tsx` | Page Web / Identity |
 | `CuXZW` | Identity mobile | `/identity`, below 768px | `routes/_app/identity.tsx` | Page Mobile / You |
 | `Upafc` | Journal desktop | `/journal`, from 1280px | `routes/_app/journal/index.tsx` | Page Web / Journal |
 | `NCZSn` | Journal mobile | `/journal`, below 768px | `routes/_app/journal/index.tsx` | Page Mobile / You |
-| `hWX06` | Insights desktop | `/insights`, from 1280px | `routes/_app/insights.tsx` | Page Web / Insights. Last 30 days |
-| `IW12E` | Insights mobile | `/insights`, below 768px | `routes/_app/insights.tsx` | Page Mobile / You. Last 30 days |
+| `hWX06` | Insights desktop | `/insights`, from 1280px | `routes/_app/insights.tsx` | Page Web / Insights. Last 30 days. Year draws the daily completion as an area |
+| `IW12E` | Insights mobile | `/insights`, below 768px | `routes/_app/insights.tsx` | Page Mobile / You. Last 30 days. Year draws the daily completion as an area |
 | `Z8OZxK` | Scorecard desktop | `/scorecard`, from 1280px | `routes/_app/scorecard.tsx` | Page Web / Scorecard |
 | `jnfVR` | Scorecard mobile | `/scorecard`, below 768px | `routes/_app/scorecard.tsx` | Page Mobile / You |
 
@@ -223,7 +223,6 @@ These states have no capture in `apps/e2e/screens/`. Take a print of the running
 |---|---|---|---|---|
 | — | — | Error screen | `components/layout/fallback-screens.tsx` | |
 | — | — | `/`, every habit archived | `routes/_app/index.tsx` | Today empty with other copy and a link to the archive |
-| — | — | Clean month, a habit to break | `components/habit/month-goal-card.tsx` | |
 | — | — | Timer paused, and after Finish | `components/trackers/timer-screen.tsx` | |
 | — | — | Bedtime log, wake-up check-in | `components/trackers/tracker-panel.tsx` | |
 | — | — | Task series paused, ended or finished | `components/tasks/task-dialog.tsx` | A notice above the fields |
@@ -316,7 +315,8 @@ These states have no capture in `apps/e2e/screens/`. Take a print of the running
 | `m0U5j` (lib) | Habit/MonthStatus | status: won, onTrack, ahead, behind, outOfReach, missed | `components/habit/month-goal-card.tsx` | |
 | `i51UW` (lib) | Habit/MonthBars | | `components/habit/month-bars.tsx` | |
 | `fgS8N` (lib) | Habit/CalendarDay | state: done, partial, clean, today, missed, slipped, skipped, future | `components/habit/month-calendar.tsx` | One day of the calendar |
-| `Whify` (lib) | Habit/MonthGoal | | `components/habit/month-goal-card.tsx` | Build habits. The clean month of break habits is not drawn |
+| `Whify` (lib) | Habit/MonthGoal | | `components/habit/month-goal-card.tsx` | A habit to build |
+| `smqm9` (lib) | Habit/CleanMonth | | `components/habit/month-goal-card.tsx` | The same card for a habit to break |
 | `RVx6V` (lib) | Habit/MonthCalendar | | `components/habit/month-calendar.tsx` | |
 | `d2HphJ` (lib) | Habit/Heatmap | | `components/habit/heatmap.tsx` | |
 | `yUeYs` (lib) | Habit/HeatmapView | view: detail, detailMobile, yearMobile | `components/habit/heatmap.tsx` | The same heatmap at the sizes of the screens |

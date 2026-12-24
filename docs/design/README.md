@@ -36,7 +36,7 @@ below it is dark and shows instances of every variant.
 | Onboarding | `Onboarding/*`: progress and the options to choose |
 | Native | `Native/*`: only what the native app draws differently |
 
-Not drawn yet: the clean month of break habits, the AI suggestions and the banners of the account.
+Not drawn yet: the AI suggestions and the banners of the account.
 The charts of the trackers are drawn inside their panels, not as components.
 
 ### Tokens

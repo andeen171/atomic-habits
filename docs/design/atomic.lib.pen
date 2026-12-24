@@ -646,7 +646,7 @@
           "type": "frame",
           "id": "ZLRmz",
           "x": 0,
-          "y": 6090,
+          "y": 6493,
           "name": "Brand (dark)",
           "theme": {
             "mode": "dark",
@@ -4247,7 +4247,7 @@
           "type": "frame",
           "id": "ke4Cs",
           "x": 604,
-          "y": 6090,
+          "y": 6493,
           "name": "Foundations (dark)",
           "theme": {
             "mode": "dark",
@@ -15289,7 +15289,7 @@
           "type": "frame",
           "id": "jAF8R",
           "x": 1740,
-          "y": 6090,
+          "y": 6493,
           "name": "Primitives (dark)",
           "theme": {
             "mode": "dark",
@@ -18489,7 +18489,7 @@
           "type": "frame",
           "id": "rgK7H",
           "x": 3668,
-          "y": 6090,
+          "y": 6493,
           "name": "Principles (dark)",
           "theme": {
             "mode": "dark",
@@ -18738,7 +18738,7 @@
             "habit": "ember"
           },
           "width": 1608,
-          "height": 5970,
+          "height": 6373,
           "fill": "$--bg",
           "layout": "vertical",
           "gap": "$--space-12",
@@ -41134,6 +41134,751 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "frame",
+              "id": "v4YMm",
+              "name": "row 19",
+              "gap": 56,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "h9pnrC",
+                  "name": "cell Habit/CleanMonth",
+                  "layout": "vertical",
+                  "gap": "$--space-3",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Y3qcT",
+                      "name": "caption",
+                      "fill": "$--text-subtle",
+                      "fontFamily": "$--font-sans",
+                      "fontSize": "$--text-size-tiny",
+                      "fontWeight": "500",
+                      "lineHeight": "$--text-line-tiny",
+                      "content": "Habit/CleanMonth"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "smqm9",
+                      "name": "Habit/CleanMonth",
+                      "width": 467,
+                      "effect": [
+                        {
+                          "type": "shadow",
+                          "shadowType": "outer",
+                          "color": "$--ui-shadow-card",
+                          "offset": {
+                            "x": 0,
+                            "y": 1
+                          },
+                          "blur": 2
+                        },
+                        {
+                          "type": "shadow",
+                          "shadowType": "outer",
+                          "color": "$--ui-shadow-card",
+                          "offset": {
+                            "x": 0,
+                            "y": 4
+                          },
+                          "blur": 16
+                        }
+                      ],
+                      "stroke": "$--border",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "fill": "$--surface",
+                      "cornerRadius": 22,
+                      "reusable": true,
+                      "layout": "vertical",
+                      "gap": "$--space-5",
+                      "padding": 25,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "XsxgW",
+                          "name": "group",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": "$--space-4",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "y8dTf",
+                              "name": "stack",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "btuZG",
+                                  "name": "stack 2",
+                                  "gap": 5,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "ixDCz",
+                                      "name": "title",
+                                      "fill": "$--text",
+                                      "fontFamily": "$--font-sans",
+                                      "fontSize": "$--text-size-h3",
+                                      "fontWeight": "600",
+                                      "lineHeight": "$--text-line-h3",
+                                      "content": "This month"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "M7XsK",
+                                      "name": "month",
+                                      "fill": "$--text-muted",
+                                      "fontFamily": "$--font-sans",
+                                      "fontSize": "$--text-size-h3",
+                                      "fontWeight": "400",
+                                      "lineHeight": "$--text-line-h3",
+                                      "content": "· October"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "aa96X",
+                              "name": "group 2",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": "$--space-1",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "wGUbf",
+                                  "name": "progress",
+                                  "width": "fill_container",
+                                  "fill": "$--text",
+                                  "fontFamily": "$--font-display",
+                                  "fontSize": 32,
+                                  "fontWeight": "400",
+                                  "letterSpacing": -0.32,
+                                  "lineHeight": 1.25,
+                                  "content": "13 of 13 days clean",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "aYvoG",
+                                  "name": "slips",
+                                  "width": "fill_container",
+                                  "fill": "$--text-muted",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": "$--text-size-small",
+                                  "fontWeight": "400",
+                                  "lineHeight": "$--text-line-small",
+                                  "content": "0 slips",
+                                  "textGrowth": "fixed-width"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "nTj7A",
+                              "name": "list",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "CyWN4",
+                                  "name": "centered",
+                                  "width": "fill_container",
+                                  "justifyContent": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "O3fsnt",
+                                      "name": "group 3",
+                                      "gap": 10.5,
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "tHI1B",
+                                          "name": "shape",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": "$--habit",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "WewmX",
+                                          "name": "shape 2",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": "$--habit",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "e1nxKB",
+                                          "name": "shape 3",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": "$--habit",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "jrzhr",
+                                          "name": "shape 4",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": "$--habit",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "c9XDnw",
+                                          "name": "shape 5",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": "$--habit",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "mazWp",
+                                          "name": "shape 6",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": "$--habit",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "t1uhQ0",
+                                          "name": "shape 7",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": "$--habit",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "j2grih",
+                                          "name": "shape 8",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": "$--habit",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "bWkLh",
+                                          "name": "shape 9",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": "$--habit",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "OdLDM",
+                                          "name": "shape 10",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": "$--habit",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "X2xYlp",
+                                          "name": "shape 11",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": "$--habit",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "m2mMQc",
+                                          "name": "shape 12",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": "$--habit",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "j0yoXB",
+                                          "name": "shape 13",
+                                          "width": 16,
+                                          "height": 16,
+                                          "fill": "$--habit",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "n1Inu",
+                                          "name": "shape 14",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--accent",
+                                          "strokeWidth": 2,
+                                          "strokeAlignment": "inner",
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "B9png",
+                                          "name": "shape 15",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "r0ZiC",
+                                          "name": "shape 16",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "iAO7c",
+                                  "name": "indent",
+                                  "padding": [
+                                    0,
+                                    0,
+                                    0,
+                                    2
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "ZESr5",
+                                      "name": "group 4",
+                                      "gap": 10.5,
+                                      "children": [
+                                        {
+                                          "type": "rectangle",
+                                          "id": "B3vD26",
+                                          "name": "shape 17",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "bqtQG",
+                                          "name": "shape 18",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "Ac9VQ",
+                                          "name": "shape 19",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "QLCM5",
+                                          "name": "shape 20",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "LxRUv",
+                                          "name": "shape 21",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "qLyJl",
+                                          "name": "shape 22",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "V2PsX",
+                                          "name": "shape 23",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "noDIX",
+                                          "name": "shape 24",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "DRosa",
+                                          "name": "shape 25",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "hqkCI",
+                                          "name": "shape 26",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "DtNb8",
+                                          "name": "shape 27",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "vFlqs",
+                                          "name": "shape 28",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "vqRj8",
+                                          "name": "shape 29",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "d6gHFk",
+                                          "name": "shape 30",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        },
+                                        {
+                                          "type": "rectangle",
+                                          "id": "oIOHM",
+                                          "name": "shape 31",
+                                          "width": 16,
+                                          "height": 16,
+                                          "stroke": "$--border-strong",
+                                          "strokeWidth": 1,
+                                          "strokeAlignment": "inner",
+                                          "strokeDash": [
+                                            4,
+                                            3
+                                          ],
+                                          "cornerRadius": "$--radius-full"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "EExhg",
+                          "name": "months strip",
+                          "width": "fill_container",
+                          "stroke": "$--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "layout": "vertical",
+                          "gap": "$--space-3",
+                          "padding": [
+                            17,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "QXgIV",
+                              "name": "stack 3",
+                              "width": "fill_container",
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "EBzGB",
+                                  "name": "text",
+                                  "fill": "$--text-subtle",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": "$--text-size-tiny",
+                                  "fontWeight": "600",
+                                  "letterSpacing": 0.88,
+                                  "lineHeight": "$--text-line-tiny",
+                                  "content": "CLEAN MONTHS"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "MYDGe",
+                                  "name": "text 2",
+                                  "fill": "$--text-muted",
+                                  "fontFamily": "$--font-sans",
+                                  "fontSize": "$--text-size-small",
+                                  "fontWeight": "400",
+                                  "lineHeight": "$--text-line-small",
+                                  "content": "0 of 3"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "vK7zR",
+                              "name": "list 2",
+                              "width": "fill_container",
+                              "gap": "$--space-2",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "G5DxT",
+                                  "name": "item",
+                                  "width": 63,
+                                  "layout": "vertical",
+                                  "gap": "$--space-1",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "id": "qgaoX",
+                                      "name": "shape 32",
+                                      "width": 32,
+                                      "height": 32,
+                                      "stroke": "$--border-strong",
+                                      "strokeWidth": 2,
+                                      "strokeAlignment": "inner",
+                                      "cornerRadius": "$--radius-full"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "IYPkN",
+                                      "name": "text 3",
+                                      "fill": "$--text-muted",
+                                      "fontFamily": "$--font-sans",
+                                      "fontSize": 11,
+                                      "fontWeight": "400",
+                                      "lineHeight": 2,
+                                      "content": "Jul"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "PJn0v",
+                                  "name": "item 2",
+                                  "width": 63,
+                                  "layout": "vertical",
+                                  "gap": "$--space-1",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "id": "Ussec",
+                                      "name": "shape 33",
+                                      "width": 32,
+                                      "height": 32,
+                                      "stroke": "$--border-strong",
+                                      "strokeWidth": 2,
+                                      "strokeAlignment": "inner",
+                                      "cornerRadius": "$--radius-full"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "QgMgU",
+                                      "name": "text 4",
+                                      "fill": "$--text-muted",
+                                      "fontFamily": "$--font-sans",
+                                      "fontSize": 11,
+                                      "fontWeight": "400",
+                                      "lineHeight": 2,
+                                      "content": "Aug"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "gewD8",
+                                  "name": "item 3",
+                                  "width": 63,
+                                  "layout": "vertical",
+                                  "gap": "$--space-1",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "id": "QmhEA",
+                                      "name": "shape 34",
+                                      "width": 32,
+                                      "height": 32,
+                                      "stroke": "$--border-strong",
+                                      "strokeWidth": 2,
+                                      "strokeAlignment": "inner",
+                                      "cornerRadius": "$--radius-full"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "xBeIf",
+                                      "name": "text 5",
+                                      "fill": "$--text-muted",
+                                      "fontFamily": "$--font-sans",
+                                      "fontSize": 11,
+                                      "fontWeight": "400",
+                                      "lineHeight": 2,
+                                      "content": "Sep"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -41141,14 +41886,14 @@
           "type": "frame",
           "id": "EE9nj",
           "x": 5380,
-          "y": 6090,
+          "y": 6493,
           "name": "Habits (dark)",
           "theme": {
             "mode": "dark",
             "habit": "ember"
           },
           "width": 1608,
-          "height": 5970,
+          "height": 6373,
           "fill": "$--bg",
           "layout": "vertical",
           "gap": "$--space-12",
@@ -42687,6 +43432,40 @@
                           ]
                         }
                       ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "iASa9",
+              "name": "row 19",
+              "gap": 56,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "HgKXS",
+                  "name": "cell Habit/CleanMonth",
+                  "layout": "vertical",
+                  "gap": "$--space-3",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "lZqD9",
+                      "name": "caption",
+                      "fill": "$--text-subtle",
+                      "fontFamily": "$--font-sans",
+                      "fontSize": "$--text-size-tiny",
+                      "fontWeight": "500",
+                      "lineHeight": "$--text-line-tiny",
+                      "content": "Habit/CleanMonth"
+                    },
+                    {
+                      "id": "DkO9d",
+                      "type": "ref",
+                      "ref": "smqm9",
+                      "name": "CleanMonth"
                     }
                   ]
                 }
@@ -47378,7 +48157,7 @@
           "type": "frame",
           "id": "YKwGA",
           "x": 7108,
-          "y": 6090,
+          "y": 6493,
           "name": "Today and tasks (dark)",
           "theme": {
             "mode": "dark",
@@ -52440,7 +53219,7 @@
           "type": "frame",
           "id": "vCKRF",
           "x": 8770,
-          "y": 6090,
+          "y": 6493,
           "name": "Identity and journal (dark)",
           "theme": {
             "mode": "dark",
@@ -57959,7 +58738,7 @@
           "type": "frame",
           "id": "vpRYf",
           "x": 10498,
-          "y": 6090,
+          "y": 6493,
           "name": "Insights and scorecard (dark)",
           "theme": {
             "mode": "dark",
@@ -60722,7 +61501,7 @@
           "type": "frame",
           "id": "noy7Z",
           "x": 11960,
-          "y": 6090,
+          "y": 6493,
           "name": "Navigation (dark)",
           "theme": {
             "mode": "dark",
@@ -65829,7 +66608,7 @@
           "type": "frame",
           "id": "xOvVk",
           "x": 13356,
-          "y": 6090,
+          "y": 6493,
           "name": "Native (dark)",
           "theme": {
             "mode": "dark",
@@ -68600,7 +69379,7 @@
           "type": "frame",
           "id": "QO4r0",
           "x": 14858,
-          "y": 6090,
+          "y": 6493,
           "name": "Editor (dark)",
           "theme": {
             "mode": "dark",
@@ -70002,7 +70781,7 @@
           "type": "frame",
           "id": "V0DZch",
           "x": 16312,
-          "y": 6090,
+          "y": 6493,
           "name": "Trackers (dark)",
           "theme": {
             "mode": "dark",
@@ -72414,7 +73193,7 @@
           "type": "frame",
           "id": "PgOTq",
           "x": 17406,
-          "y": 6090,
+          "y": 6493,
           "name": "Settings and account (dark)",
           "theme": {
             "mode": "dark",
@@ -73567,7 +74346,7 @@
           "type": "frame",
           "id": "GgodH",
           "x": 18664,
-          "y": 6090,
+          "y": 6493,
           "name": "Onboarding (dark)",
           "theme": {
             "mode": "dark",
