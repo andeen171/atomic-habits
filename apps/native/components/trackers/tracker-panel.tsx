@@ -96,7 +96,7 @@ function SummaryPanel({ habit, tracker }: { habit: Habit; tracker: TrackerInfo }
 						{habit.archivedAt
 							? t.t("tracker.archived")
 							: tracker.active
-								? t.t("tracker.strictHint")
+								? t.t(habit.kind === "break" ? "tracker.strictHintBreak" : "tracker.strictHint")
 								: t.t("tracker.offBody")}
 					</Text>
 				</View>

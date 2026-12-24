@@ -198,7 +198,7 @@ export function TrackerOptionCards({
 						value: "simple" as const,
 						emoji: kind === "break" ? "🛡️" : "✅",
 						title: t("tracker.simple"),
-						hint: t("tracker.simpleHint"),
+						hint: t(kind === "break" ? "tracker.simpleHintBreak" : "tracker.simpleHint"),
 					},
 				]
 			: []),

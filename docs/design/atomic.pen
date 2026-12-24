@@ -17289,7 +17289,7 @@
                                                       "content": "Simple check-off"
                                                     },
                                                     "atomic:IgNK0": {
-                                                      "content": "Tap to mark it done."
+                                                      "content": "Tap only if you slip."
                                                     }
                                                   }
                                                 },
@@ -29199,13 +29199,13 @@
                     {
                       "type": "text",
                       "id": "qa6KD",
-                      "name": "This habit is done when you log ",
+                      "name": "Logging here counts as a slip",
                       "fill": "$atomic:--text-muted",
                       "fontFamily": "$atomic:--font-sans",
                       "fontSize": "$atomic:--text-size-small",
                       "fontWeight": "400",
                       "lineHeight": "$atomic:--text-line-small",
-                      "content": "This habit is done when you log it here."
+                      "content": "Logging here counts as a slip. Days without one are clean."
                     }
                   ]
                 }
@@ -76436,7 +76436,7 @@
                                                       "content": "Simple check-off"
                                                     },
                                                     "atomic:IgNK0": {
-                                                      "content": "Tap to mark it done."
+                                                      "content": "Tap only if you slip."
                                                     }
                                                   }
                                                 },
