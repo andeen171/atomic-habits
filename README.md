@@ -127,8 +127,9 @@ GitHub Actions (`.github/workflows/`):
   and artifact builds, end-to-end tests.
 - **Android APK** — `expo prebuild` + Gradle. Publishes a rolling
   [`android-preview`](https://github.com/andeen171/atomic-habits/releases/tag/android-preview)
-  pre-release with a standalone APK and a development-client APK (arm64). The standalone one is
-  signed with the release key when its secrets are set, otherwise with the debug key.
+  pre-release with a standalone APK and a development-client APK (arm64 and x86_64). The
+  standalone one is signed with the release key when its secrets are set, otherwise with the
+  debug key.
 - **Android release** — by hand: a signed `.aab` for Google Play
   ([docs/play-store](docs/play-store/README.md)).
 - **Desktop (Tauri)** — Linux, Windows and macOS bundles on a rolling

@@ -123,7 +123,7 @@ jobs:
           grep -q '^org.gradle.jvmargs=-Xmx6g' gradle.properties || echo 'org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8' >> gradle.properties
           grep '^org.gradle.jvmargs' gradle.properties
           ./gradlew assembleRelease assembleDebug \
-            -PreactNativeArchitectures=arm64-v8a \
+            -PreactNativeArchitectures=arm64-v8a,x86_64 \
             --no-daemon --stacktrace
 
       - name: Collect APKs
@@ -153,7 +153,7 @@ jobs:
             --title "Atomic for Android — preview (${{ steps.apk.outputs.short_sha }})" \
             --notes "Built from \`${GITHUB_REF_NAME}\` @ ${GITHUB_SHA}.
 
-          - **atomic-${{ steps.apk.outputs.short_sha }}.apk** — standalone app, install and open (Android 7+, arm64).
+          - **atomic-${{ steps.apk.outputs.short_sha }}.apk** — standalone app, install and open (Android 7+, arm64 or x86_64).
           - **atomic-dev-client-${{ steps.apk.outputs.short_sha }}.apk** — development build (expo-dev-client). Run \`bun dev:native\` and open the app to connect to Metro.
 
           The standalone app is signed with ${APK_SIGNED_WITH}; the development build with the debug keystore. Allow installs from unknown sources."
