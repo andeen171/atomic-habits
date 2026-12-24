@@ -591,8 +591,8 @@ export function levelUpSuggestion(
 /**
  * The extra reps a day that would still win a month that is behind
  * ("+3 pages/day wins October"): `neededPerDay − targetOn(today)` when the
- * month is behind, extra reps count (`canExceed`), and the result is
- * positive. Weekly habits return null.
+ * month is behind, extra reps count (`canExceed`), a day can credit that much
+ * (`maxPerDay`), and the result is positive. Weekly habits return null.
  */
 export function monthPace(
 	goal: MonthGoal,
@@ -600,7 +600,7 @@ export function monthPace(
 	today: DayKey,
 ): { extraPerDay: number } | null {
 	if (goal.unit !== "days" || goal.status !== "behind" || !goal.canExceed) return null;
-	if (goal.neededPerDay === null) return null;
+	if (goal.neededPerDay === null || goal.neededPerDay > goal.maxPerDay) return null;
 	const extraPerDay = goal.neededPerDay - targetOn(habit, today);
 	return extraPerDay > 0 ? { extraPerDay } : null;
 }
@@ -688,8 +688,9 @@ export function monthProgressLabel(progress: MonthProgress, habit: Habit, t: Tra
 
 /**
  * The month card's status line (D8): "Reached on Oct 24…", "5 pages ahead of
- * pace.", "144 pages to go · 12 pages/day over the 12 days left", "2 more
- * sessions win the month.", and the calm out-of-reach, missed and rest lines.
+ * pace.", "144 pages to go · 12 pages/day over the 12 days left" (or "needs some free
+ * days too" when no day can credit that much), "2 more sessions win the
+ * month.", and the calm out-of-reach, missed and rest lines.
  */
 export function monthStatusLine(goal: MonthGoal, habit: Habit, t: Translator): string {
 	switch (goal.status) {
@@ -709,6 +710,9 @@ export function monthStatusLine(goal: MonthGoal, habit: Habit, t: Translator): s
 			}
 			const toGo = t.t("month.toGo", { remaining: monthAmount(habit, goal.remaining, t) });
 			if (goal.neededPerDay === null || goal.daysLeft <= 0) return toGo;
+			if (goal.neededPerDay > goal.maxPerDay) {
+				return t.t("month.line", { label: toGo, value: t.t("month.freeDays") });
+			}
 			return t.t("month.line", {
 				label: toGo,
 				value: t.tp("month.perDayLeft", goal.daysLeft, {

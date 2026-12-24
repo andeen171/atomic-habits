@@ -402,6 +402,25 @@ describe("month copy", () => {
 		expect(monthPaceHint(days, workout, TODAY, enT)).toBeNull();
 	});
 
+	test("a pace above what a day can credit asks for free days, never for a rate", () => {
+		const schedule: Habit["schedule"] = { type: "weekdays", days: [1, 2, 3, 4, 5] };
+		// One check a day at most: 8 of 22 done on Oct 14, 14 to go and 13 due days left.
+		const plan = habit({ schedule, tracker: { type: "plan" } });
+		const done = [1, 2, 5, 6, 7, 9, 12, 13].map((d) => [october(d), 1] as const);
+		const once = monthGoal(plan, logs(plan, Object.fromEntries(done)), "2026-10", october(14));
+		if (once?.kind !== "build") throw new Error("expected a build month");
+		expect(once).toMatchObject({ status: "behind", remaining: 14, daysLeft: 13, maxPerDay: 1 });
+		expect(monthStatusLine(once, plan, enT)).toBe("14 times to go · needs some free days too");
+		expect(monthStatusLine(once, plan, ptT)).toBe("Faltam 14 vezes · é preciso usar dias de folga");
+
+		// Extra reps count, but 22 pages a day is above the cap of 20.
+		const pages = habit({ schedule, target: 10, unit: "pages" });
+		const far = buildGoal(pages, span(october(1), october(2), 15));
+		expect(far).toMatchObject({ status: "behind", neededPerDay: 22, maxPerDay: 20 });
+		expect(monthStatusLine(far, pages, enT)).toBe("190 pages to go · needs some free days too");
+		expect(monthPaceHint(far, pages, TODAY, enT)).toBeNull();
+	});
+
 	test("monthWonToast: title and body in both languages", () => {
 		const won = buildGoal(reading, span(october(1), october(16), 20));
 		expect(monthWonToast(won, reading, enT)).toEqual({

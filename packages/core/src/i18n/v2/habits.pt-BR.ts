@@ -40,6 +40,7 @@ export const habitsPtBR: Record<keyof typeof habitsEn, string> = {
 	"month.toGo": "Faltam {remaining}",
 	"month.perDayLeft.one": "{perDay}/dia no último dia",
 	"month.perDayLeft.other": "{perDay}/dia nos {count} dias restantes",
+	"month.freeDays": "é preciso usar dias de folga",
 	"month.daysLeft.one": "{count} dia restante",
 	"month.daysLeft.other": "{count} dias restantes",
 	"month.span": "{from} – {to}",
