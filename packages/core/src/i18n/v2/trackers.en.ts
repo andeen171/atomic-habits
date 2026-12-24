@@ -569,6 +569,7 @@ export const trackersEn = {
 	"tracker.nothingToday": "Nothing logged today yet.",
 	"tracker.reflect": "Reflect",
 	"tracker.attach": "Log it in the app…",
+	"tracker.attachTitle": "Log it in the app",
 	"tracker.reenable": "Turn {tracker} back on",
 	"tracker.reenabled": "{tracker} is back on",
 	"tracker.switchedToSimple": "Switched to simple check-off",
