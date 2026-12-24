@@ -26,6 +26,7 @@ bun install          # instala todos os workspaces (hoisted, veja bunfig.toml)
 | `cd apps/docs && bun dev` | Este site de documentação |
 | `bun run lint` / `bun check` | Checagem de lint + formatação do Biome / aplica correções no **repositório inteiro** |
 | `bunx biome check --write <caminhos>` | Aplica correções só nos arquivos que você mudou |
+| `bun run ui:lint` | Cores e textos escritos direto no código, controles do sistema e arquivos grandes demais na UI web e nativa. `--update` tira da baseline o que foi corrigido |
 | `bun check-types` | `tsc --noEmit` no núcleo, web, nativo e servidor |
 | `bun run test` | Suítes de teste do núcleo e do servidor |
 | `bun run build` | Build de todos os apps |
@@ -38,11 +39,11 @@ código: tabs, 100 colunas, regras recomendadas do Biome (`biome.json`); as conv
 ## Antes de dar push
 
 ```bash
-bun run lint && bun check-types && bun run test
+bun run lint && bun run ui:lint && bun check-types && bun run test
 ```
 
-É exatamente o que o CI roda primeiro, então uma execução local verde significa CI verde (a menos
-que um build quebre). Numa mudança nos apps, gere também o build web e exporte o bundle nativo:
+O CI roda as mesmas checagens, mais os testes dos scripts do repositório (`bun test scripts`), os
+arquivos de design e os builds web. Numa mudança nos apps, gere também o build web e exporte o bundle nativo:
 
 ```bash
 cd apps/web && bunx vite build --outDir /tmp/web-check
@@ -90,14 +91,21 @@ aparelho usam chaves com o prefixo `atomic-habits:`.
 ## Pipelines de CI
 
 Todos os workflows rodam em pushes para `master`, `main` e `claude/**`. O `ci.yml` também roda em
-pull requests.
+pull requests, onde pula os jobs que os arquivos alterados não podem afetar.
 
 | Workflow | Quando roda | O que faz |
 | --- | --- | --- |
-| `ci.yml` (CI) | Todo push e PR | Biome, `tsc` no núcleo, servidor, web e nativo, testes do núcleo e do servidor, build web e build do artifact. Publica o `atomic-web` |
+| `ci.yml` (CI) | Todo push e PR | Sempre: Biome, `ui:lint`, os arquivos de design e os testes dos scripts. Conforme o que mudou: `tsc` e testes do núcleo e do servidor, `tsc` e builds da web (publica o `atomic-web`), `tsc` do nativo, testes de ponta a ponta |
 | `android.yml` (APK Android) | Mudanças em `apps/native`, `packages/core` ou `bun.lock` | Checagens do núcleo → `expo prebuild` → Gradle `assembleRelease` + `assembleDebug` (arm64 e x86_64) → pré-release contínua `android-preview` |
 | `android-release.yml` (Release Android) | Só à mão (`workflow_dispatch`) | Exige os segredos da chave de upload e `ATOMIC_SERVER_URL` → `expo prebuild` → Gradle `bundleRelease` (todas as ABIs, billing UI `status`) → confere a assinatura → artifact `.aab` para o Play Console ([`docs/play-store`](https://github.com/andeen171/atomic-habits/tree/master/docs/play-store)) |
 | `desktop.yml` (Desktop) | Mudanças em `apps/web`, `packages/core` ou `bun.lock` | Builds Tauri no Ubuntu, Windows e macOS → pré-release contínua `desktop-preview` |
+
+Os jobs do `ci.yml` rodam em paralelo. O `scripts/ci.ts` decide de quais um pull request precisa:
+uma mudança na documentação roda só as checagens que sempre rodam, uma mudança em `apps/native`
+acrescenta os jobs nativo e de ponta a ponta, e `packages/core`, `bun.lock`, a configuração da raiz
+ou um caminho que ele não conhece rodam tudo. O último job, **Lint, typecheck, test, build**, é o
+único check que o `master` exige: ele só passa quando todos os jobs passaram ou foram pulados de
+propósito. Os testes de ponta a ponta não bloqueiam o merge.
 
 Os dois workflows de prévia também podem ser disparados à mão pela aba Actions
 (`workflow_dispatch`). Eles embutem a URL do servidor oficial no build a partir da variável do

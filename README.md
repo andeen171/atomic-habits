@@ -123,8 +123,9 @@ commands and the workflow, and `.claude/skills/` the step-by-step skills.
 
 GitHub Actions (`.github/workflows/`):
 
-- **CI** — Biome, type checks for core, server, web and native, core and server tests, web
-  and artifact builds, end-to-end tests.
+- **CI** — Biome, the UI guardrails, type checks for core, server, web and native, core and
+  server tests, web and artifact builds, end-to-end tests. A pull request runs only the jobs it
+  can affect.
 - **Android APK** — `expo prebuild` + Gradle. Publishes a rolling
   [`android-preview`](https://github.com/andeen171/atomic-habits/releases/tag/android-preview)
   pre-release with a standalone APK and a development-client APK (arm64 and x86_64). The

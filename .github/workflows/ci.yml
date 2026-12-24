@@ -3,6 +3,8 @@ name: CI
 on:
   push:
     branches: [master, main, "claude/**"]
+  # No `paths` here: a required check that never reports blocks the PR for good.
+  # `changes` decides which jobs run.
   pull_request:
 
 concurrency:
@@ -10,10 +12,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
-    name: Lint, typecheck, test, build
+  changes:
+    name: What changed
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
+    outputs:
+      core: ${{ steps.plan.outputs.core }}
+      server: ${{ steps.plan.outputs.server }}
+      web: ${{ steps.plan.outputs.web }}
+      native: ${{ steps.plan.outputs.native }}
+      e2e: ${{ steps.plan.outputs.e2e }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The merge commit of the PR and its first parent, the target branch.
+          fetch-depth: 2
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - id: plan
+        run: bun scripts/ci.ts plan
+
+  # Runs on every change: it is fast, and it reads files of every app.
+  lint:
+    name: Lint and scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -27,29 +53,86 @@ jobs:
       - name: Lint (Biome)
         run: bunx biome ci .
 
-      - name: Typecheck
-        run: |
-          bunx tsc --noEmit -p packages/core
-          bunx tsc --noEmit -p apps/server
-          bunx tsc --noEmit -p apps/web
-          bunx tsc --noEmit -p apps/native
-          bunx tsc --noEmit -p apps/e2e
-
-      - name: Test core
-        working-directory: packages/core
-        run: bun test
-
-      - name: Test server
-        working-directory: apps/server
-        run: bun test
+      - name: UI guardrails
+        run: bun run ui:lint
 
       - name: Design files (pen.dev, no login needed)
         run: |
           bun run pen:lint
           bun run pen:inventory
-          bun test scripts
 
-      - name: Build web
+      - name: Test scripts
+        run: bun test scripts
+
+      - name: Typecheck the end-to-end tests
+        run: bunx tsc --noEmit -p apps/e2e
+
+  core:
+    name: Core
+    needs: changes
+    if: needs.changes.outputs.core == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bunx tsc --noEmit -p packages/core
+
+      - name: Test
+        working-directory: packages/core
+        run: bun test
+
+  server:
+    name: Server
+    needs: changes
+    if: needs.changes.outputs.server == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bunx tsc --noEmit -p apps/server
+
+      - name: Test
+        working-directory: apps/server
+        run: bun test
+
+  web:
+    name: Web
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bunx tsc --noEmit -p apps/web
+
+      - name: Build
         working-directory: apps/web
         run: |
           bun run build
@@ -63,8 +146,30 @@ jobs:
             apps/web/dist-artifact/atomic.html
           retention-days: 14
 
+  native:
+    name: Native
+    needs: changes
+    if: needs.changes.outputs.native == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bunx tsc --noEmit -p apps/native
+
+  # Does not block a merge: it is not in the `needs` of `gate`.
   e2e:
     name: End-to-end tests
+    needs: changes
+    if: needs.changes.outputs.e2e == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -96,3 +201,23 @@ jobs:
           name: e2e-traces
           path: apps/e2e/dist/results-*
           retention-days: 7
+
+  # The one check the `master` ruleset requires, by this exact name. Another name blocks
+  # every PR. `always()`: GitHub counts a skipped check as passed.
+  gate:
+    name: Lint, typecheck, test, build
+    needs: [changes, lint, core, server, web, native]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Every job passed, or was skipped by the plan
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: bun scripts/ci.ts gate

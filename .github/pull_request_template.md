@@ -12,7 +12,7 @@
 
 <!-- What you ran, with the result. Then what you did not run, and why. -->
 
-- [ ] `bunx biome ci .`, `bun check-types`, `bun run test`
+- [ ] `bunx biome ci .`, `bun run ui:lint`, `bun check-types`, `bun run test`
 - [ ] The builds and screens this diff touches (skill `pr-pipeline`, section 1)
 
 ## Checklist
