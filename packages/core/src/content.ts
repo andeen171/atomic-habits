@@ -836,6 +836,29 @@ export function matchIdentityTemplate(identity: {
 	return null;
 }
 
+/**
+ * The form for 1 of the units the templates and the sample data store, in both
+ * languages. Units that don't change ("min", "kg") are left out.
+ */
+const UNIT_SINGULARS: ReadonlyMap<string, string> = new Map([
+	["glasses", "glass"],
+	["pages", "page"],
+	["push-ups", "push-up"],
+	["words", "word"],
+	["copos", "copo"],
+	["flexões", "flexão"],
+	["palavras", "palavra"],
+	["páginas", "página"],
+]);
+
+/**
+ * `habit.unit` for an amount: "glass" for 1, "glasses" for the rest. A record
+ * holds one form only, so a unit outside the catalog stays as it was typed.
+ */
+export function unitForCount(unit: string, count: number): string {
+	return count === 1 ? (UNIT_SINGULARS.get(unit) ?? unit) : unit;
+}
+
 export function habitTemplates(locale: Locale): HabitTemplate[] {
 	return identityTemplates(locale).flatMap((identity) => identity.habits);
 }
