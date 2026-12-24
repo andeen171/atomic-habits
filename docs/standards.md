@@ -1,18 +1,25 @@
 # Standards
 
 ## Code
-- **Biome** formats and lints everything (`bun check`); tabs, double quotes, 100 columns.
+- **Biome 1.9.4** formats and lints everything; tabs, double quotes, 100 columns. Fix your own files
+  with `bunx biome check --write <paths>`: `bun check` rewrites the whole repo.
 - Strict TypeScript, no `any`. Validate untrusted data (imports, sync, API input) with the Zod
   schemas from `@atomic/core`.
 - Logic that must behave the same on web and native lives in `packages/core` with tests. Apps
   contain UI and platform glue only.
-- Never hard-code user-facing strings: use `useT()` (`t()` / `tp()` for core keys). App-specific
-  strings go in the app's `lib/messages.ts` with both `en` and `pt-BR`, read with `at()` on the
-  web and `x()` on native.
+- Never hard-code user-facing strings: use `useT()` (`t()` / `tp()` for core keys). Copy both clients
+  can show goes in `packages/core/src/i18n/v2/<area>.{en,pt-BR}.ts`. Copy only one client can show
+  goes in its `lib/messages.ts`, read with `at()` on the web and `x()` on native. Always both
+  locales in the same change ([ADR 0001](adr/0001-language-policy.md)).
 - Never hard-code colors: use the tokens from `@atomic/core/theme` (CSS variables on web, theme
   context on native).
 - zustand selectors return stable references; derive collections with `useMemo` or core hooks.
 - Dates are local day keys (`toDayKey`, `addDays`, …); no `toISOString().split("T")`.
+- Deletes set `deletedAt`; nothing is removed from a collection.
+- Stored, synced and exported shapes only grow
+  ([compatibility](../packages/core/AGENTS.md#compatibility)).
+- A comment says why, in the present tense. What changed and when belongs in the commit.
+- Text for developers is English, with the words of the [glossary](glossary.md).
 
 ## UX
 Follow [design.md](design.md): optimistic local writes, undo instead of confirm for reversible
@@ -20,11 +27,12 @@ actions, accessible names on icon controls, keyboard support on web, reduced mot
 both themes and both languages checked.
 
 ## Testing
-- `cd packages/core && bun test` — habit science, store, sync engine, HTTP client.
-- `cd apps/server && bun test` — auth, sync API, end-to-end through the core client.
-- UI changes: build and drive the app with Playwright (Chromium is preinstalled in cloud
-  sessions), screenshot light/dark, desktop/mobile, en/pt-BR.
+- `cd packages/core && bun test`: every rule, the store, persistence, sync, i18n parity.
+- `cd apps/server && bun test`: the API with local fakes, and end to end through the core client.
+- The UIs have no automated tests. Open the changed screen in a browser or on a device: light and
+  dark, desktop and phone width, en and pt-BR.
+- What to run before a push: skill [pr-pipeline](../.claude/skills/pr-pipeline/SKILL.md).
 
 ## Git
-Conventional commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`). Husky runs Biome on staged
-files.
+Conventional commits in English (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`). Husky runs Biome on
+staged files. Branches are `<type>/ttk-<n>-<slug>`.
