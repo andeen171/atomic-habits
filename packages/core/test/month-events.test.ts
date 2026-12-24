@@ -319,6 +319,7 @@ describe("month copy", () => {
 		expect(monthAmount(tracked, 1, enT)).toBe("1 page");
 		expect(monthAmount(tracked, 6600, ptT)).toBe("6.600 páginas");
 		expect(monthAmount(habit({ unit: "glasses" }), 1200, enT)).toBe("1,200 glasses");
+		expect(monthAmount(habit({ unit: "glasses" }), 1, enT)).toBe("1 glass");
 		// No unit: times ("31 times", "1 vez").
 		expect(monthAmount(habit(), 31, enT)).toBe("31 times");
 		expect(monthAmount(habit(), 1, ptT)).toBe("1 vez");
@@ -395,6 +396,16 @@ describe("month copy", () => {
 		);
 		const onTrack = buildGoal(reading, span(october(1), october(19), 10));
 		expect(monthPaceHint(onTrack, reading, TODAY, enT)).toBeNull();
+		// One more a day takes the unit's form for 1, for plain habits and number logs.
+		const hintOf = (h: Habit, t: typeof enT) => {
+			const goal = buildGoal(h, { ...span(october(1), october(19), 20), [october(5)]: 10 });
+			return monthPaceHint(goal, h, TODAY, t);
+		};
+		expect(hintOf(habit({ target: 20, unit: "glasses" }), enT)).toBe("+1 glass/day wins October");
+		const pushUps = { type: "measure", unit: "flexões", aggregate: "sum" } as const;
+		expect(hintOf(habit({ target: 20, unit: "flexões", tracker: pushUps }), ptT)).toBe(
+			"+1 flexão/dia garante outubro",
+		);
 		// Trackers whose extra reps mean nothing (days, threshold) get no hint.
 		const workout = habit({ tracker: { type: "workout" } });
 		const days = buildGoal(workout, {});
