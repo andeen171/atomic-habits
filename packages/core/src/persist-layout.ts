@@ -886,8 +886,11 @@ export interface SplitPersistStorage extends FlushablePersistStorage<PersistedSt
 	 * it has older or not at all, pending keys, slice listings). Unlike
 	 * `setItem`, it never rewrites a key just for this tab's own cursor, sync
 	 * meta or settings, so two tabs never echo each other's writes.
+	 * `current` is read when the repair runs: a state from when it was queued
+	 * may lack records a `readKeys` ahead of it found, and the plan would
+	 * delete those from the disk.
 	 */
-	repair(value: StorageValue<PersistedState>): Promise<void>;
+	repair(current: () => PersistedState): Promise<void>;
 	/**
 	 * Web: data an older build wrote to localStorage after the move to
 	 * IndexedDB (a stale v1 tab). Returns it normalized for merging; it is
@@ -2182,16 +2185,19 @@ export function createSplitStorage(
 					read.slices.push({ key, ...slice, records: value });
 				});
 				if (!any) return null;
+				// Meta is written before main: a settings copy that differs from the main
+				// key's is ahead of it, and the main key follows. Not this tab's to undo.
+				if (diskMain && diskMeta) diskMeta = { ...diskMeta, settings: diskMain.settings };
 				const changes = changesFrom(joinLayout(read));
 				if (read.main && isRecord(read.main.state)) changes.settings = read.main.state.settings;
 				return changes;
 			});
 		},
 
-		repair(value) {
+		repair(current) {
 			return enqueue(async () => {
 				if (!ready || readOnly) return;
-				await execute(value.state, "repair");
+				await execute(current(), "repair");
 			});
 		},
 
