@@ -75,6 +75,8 @@ export const Route = createFileRoute("/_app/habits/$habitId")({
 	component: HabitDetailScreen,
 });
 
+// pen.dev: Op146 "Habit detail desktop"
+// pen.dev: X7WQy "Habit detail mobile"
 function HabitDetailScreen() {
 	const { habitId } = Route.useParams();
 	const { t } = useT();
@@ -137,6 +139,7 @@ function HabitDetailScreen() {
 	);
 }
 
+// pen.dev: CTba0 "Habit/DetailHero"
 function DetailHero({ habit, identity }: { habit: Habit; identity: Identity | undefined }) {
 	const { t } = useT();
 	const text = useText();

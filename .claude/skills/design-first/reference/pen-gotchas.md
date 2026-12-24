@@ -22,6 +22,8 @@ between library and leaf is in [SKILL.md](../SKILL.md). Full API: `read_skill({ 
 
 - `Update` with `type` wipes the subtree. To swap a node, use `Replace`.
 - `Update(instance, {descendants})` replaces the whole map: read it, spread it, write it.
+- Changing the `variant` of a nested instance drops the overrides the component gave it: write them
+  again.
 - An override can't be removed. `Replace` the instance.
 - `variant` replaces the previous one: list every axis that isn't on its first value.
 - Overrides reach nested instances by path (`"rowId/ringId"`), and can change their `variant`.
@@ -36,6 +38,7 @@ between library and leaf is in [SKILL.md](../SKILL.md). Full API: `read_skill({ 
 - Flex doesn't wrap: draw each line as a row.
 - A stroke takes no space, unlike a CSS border. Dividers here are `strokeWidth: {top: 1}` with
   `strokeAlignment: "outer"` in a list with `gap: 1`.
+- No negative margin: use a narrower frame with `layout: "none"` and let its child overflow.
 - No scroll and no `position: sticky`: a long screen is a tall frame.
 
 ## Drawing
@@ -45,6 +48,9 @@ between library and leaf is in [SKILL.md](../SKILL.md). Full API: `read_skill({ 
   line is a rectangle, `strike`, whose width follows the title.
 - An icon node has no stroke width and no separate fill. Lucide icons the app fills (`flame`,
   `flag`) are paths.
+- An icon name lucide doesn't have there draws a `?` in a circle, without a warning. `clock` is one:
+  use `clock-4`.
+- A shadow has no `spread`: the property is rejected.
 - Line height is a multiple of the font size; letter spacing is in pixels.
 - Gradient `rotation` is counterclockwise from up: 270 is `to right`, 180 is `to bottom`.
 - A progress ring is an ellipse with `innerRadius`, `startAngle: 90` and `sweepAngle: -360 * p`.

@@ -19,6 +19,7 @@ interface CardHeaderProps {
 	icon?: ReactNode;
 }
 
+// pen.dev: IyKox "UI/CardHeader"
 export function CardHeader({ title, description, action, className, icon }: CardHeaderProps) {
 	return (
 		<div className={cn("flex items-start justify-between gap-4 px-5 pt-5", className)}>

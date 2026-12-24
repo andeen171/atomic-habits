@@ -67,6 +67,8 @@ const EVERYTHING: JournalFilter = {};
 /** Pinned cards shown before "+N more". */
 const PINNED_SHOWN = 3;
 
+// pen.dev: Upafc "Journal desktop"
+// pen.dev: NCZSn "Journal mobile"
 /**
  * The Journal (Annex J §1.10, §4): the "small wins" principle, search and
  * filters (kept in the URL, so Back and shared links keep them), the pinned

@@ -32,8 +32,8 @@ below it is dark and shows instances of every variant.
 | Navigation | `Nav/*`: sidebar, rail, tab bar, create sheet |
 | Native | `Native/*`: only what the native app draws differently |
 
-Not drawn yet: the habit editor, onboarding, tracker panel and its charts, the completion chart,
-AI, account and settings screens, command palette, date picker.
+Not drawn yet: the habit editor, the journal editor, onboarding, the tracker panel and its charts,
+the clean month of break habits, AI, account and settings, command palette, date picker.
 
 ### Tokens
 
@@ -57,8 +57,8 @@ names of the web app. `pen:lint` fails when they differ.
 | Web / Today, Habits, Tasks, Identity, Journal, Insights, Scorecard, Settings and account, Onboarding | The web app from 1024px. Habits includes the detail and the editor |
 | Mobile / Today, Habits, Tasks, You, Onboarding | Phones, by tab. You includes Identity, Journal, Insights, Scorecard and Settings |
 
-Only Today is drawn (`Today desktop`, `Today mobile`). The other pages are empty until there are
-captures of the real screens to reproduce.
+Drawn, at 1440 and at 390: Today, Habits, Habit detail, Tasks, Identity, Journal, Insights and
+Scorecard. The web map lists what is missing. Settings and account and Onboarding are empty pages.
 
 - A page is one row of screens, left to right in the order of the flow. The variants of a screen
   (state, dialog over it, empty) go below it. Nothing overlaps.
@@ -77,7 +77,7 @@ has and the design doesn't. Update the map in the same PR as the code.
 
 | Command | What it does |
 |---|---|
-| `bun run pen …` | The pen.dev CLI, always the newest |
+| `bun run pen …` | The pen.dev CLI, always the newest. Removes `fileToken` when it exits |
 | `bun run pen:lint` | Prefixes, ids, tokens against theme.ts, overlaps. In CI |
 | `bun run pen:inventory` | Every id cited in the maps and in the code exists. In CI |
 | `bun run pen:audit <file> --frames <ids>` | What the last save changed, against `HEAD` |

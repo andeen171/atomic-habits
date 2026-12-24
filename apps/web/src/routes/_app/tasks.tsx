@@ -20,6 +20,8 @@ export const Route = createFileRoute("/_app/tasks")({
 
 const OPEN_BUCKETS: TaskBucket[] = ["overdue", "today", "tomorrow", "upcoming", "inbox"];
 
+// pen.dev: JEIIK "Tasks desktop"
+// pen.dev: Kl39e "Tasks mobile"
 function TasksScreen() {
 	const { t } = useT();
 	// One-offs as in v1; each active series is one row, its open occurrence (Annex T §1.4).
@@ -66,6 +68,7 @@ function TaskGroup({ bucket, items }: { bucket: TaskBucket; items: TaskItem[] })
 	);
 }
 
+// pen.dev: uxp2m "Task/List"
 function TaskList({ items, hideDate }: { items: TaskItem[]; hideDate?: boolean }) {
 	return (
 		<div className="overflow-hidden rounded-xl border border-line bg-surface shadow-card">
@@ -87,6 +90,7 @@ function TaskList({ items, hideDate }: { items: TaskItem[]; hideDate?: boolean }
 	);
 }
 
+// pen.dev: BKcfl "Task/CompletedHeader"
 /** Completed one-offs, plus series that stopped repeating or finished (Annex T §4.1). */
 function CompletedGroup({ items }: { items: TaskItem[] }) {
 	const { t } = useT();

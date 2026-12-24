@@ -33,6 +33,7 @@ export interface BlueprintBoardProps {
 const LAWS: readonly BlueprintLaw[] = [1, 2, 3, 4];
 
 // pen.dev: mHmVe "Habit/BlueprintBoard"
+// pen.dev: BpJOa "Habit/BlueprintStack"
 /**
  * The habit's blueprint as a board (item 5; spec §5.3, D14, Annex H §1.3):
  * four law columns headed "law · stage" (the inverse laws for break habits).

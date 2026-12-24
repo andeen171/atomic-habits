@@ -167,6 +167,7 @@ function PresentRow({ className, children }: { className?: string; children: Rea
 	);
 }
 
+// pen.dev: sxvSU "Journal/DayGutter"
 /** The day beside its first item: "17" over "Sat"; today in the accent. Decorative (cards name the day). */
 function DayGutter({ day, visible }: { day: DayKey; visible: boolean }) {
 	const { t } = useT();

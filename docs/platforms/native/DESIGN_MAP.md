@@ -32,11 +32,12 @@ the web. Everything else follows the component of the web map. The differences a
 
 ## Screens not drawn yet
 
-These wait for the captures of TTK-1231. Page: `Mobile / <tab>`.
+The phone web's version of the main screens is drawn: see the web map. The native app has no captures
+yet, so take a print of it first. Page: `Mobile / <tab>`.
 
 | Frame ID | Canvas Name | Route / State | File | Notes |
 |---|---|---|---|---|
-| — | — | `/` | `app/(tabs)/index.tsx` | The phone web's Today is drawn: see the web map |
+| — | — | `/` | `app/(tabs)/index.tsx` | |
 | — | — | `/habits` | `app/(tabs)/habits.tsx` | |
 | — | — | `/habit/[id]` | `app/habit/[id].tsx` | |
 | — | — | `/habit/editor` | `app/habit/editor.tsx` | |

@@ -38,16 +38,15 @@ script that parses it.
 
 ## Not there yet
 
-These depend on the versioned screen captures (TTK-1231), which don't exist yet:
+A DESIGN_MAP row with `—` as id is a screen without a frame:
 
-- **Every screen except Today.** `atomic.pen` has its pages, but only Today is drawn (web at
-  1440, phone web at 390). A DESIGN_MAP row with `—` as id is a screen without a frame.
-- **Capture per frame.** No command produces the screenshot to reconcile against. Until then,
-  take your own print of the running app with sample data (`docs/design/reconciliation.md`).
-- **Native screens.** The library has the native components that differ from the web. The native
-  Today is not drawn.
+- **Web:** the habit editor, timer, writing screen, journal editor, You, settings, account and
+  onboarding. Their captures are in `apps/e2e/screens/`.
+- **Native:** every screen. The library has the native components that differ from the web, and there
+  are no captures.
 
-Don't draw the missing screens from memory or from the spec: wait for the print of the real one.
+Don't draw them from memory or from the spec: start from the capture, or from your own print
+(`docs/design/reconciliation.md`).
 
 ## The files (`docs/design/`)
 

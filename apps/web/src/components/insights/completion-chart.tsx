@@ -9,6 +9,7 @@ type Point = InsightsSummary["series"][number];
 const H = 200;
 const PAD = { top: 12, right: 8, bottom: 26, left: 36 };
 
+// pen.dev: TlgU2 "Insights/CompletionChart"
 /** Daily completion: columns up to 90 days, an area for the year. */
 export function CompletionChart({ series }: { series: Point[] }) {
 	const { t, at } = useT();

@@ -7,6 +7,7 @@ import { AiSuggest } from "../ai/ai-suggest";
 import { Button } from "../ui/button";
 import { SmartInput } from "../ui/smart-input";
 
+// pen.dev: g2Z8V "Identity/Add"
 /** Inline form + suggestions from the identity templates. */
 export function AddIdentity() {
 	const { t } = useT();

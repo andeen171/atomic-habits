@@ -197,6 +197,7 @@ function ActiveContract({ entry }: { entry: JournalEntry }) {
 	);
 }
 
+// pen.dev: bYl8k "Journal/CheckinPrompt"
 /**
  * The Goldilocks check-in prompt (Annex J §1.5, §1.8): "Still the right
  * size?" when the habit is getting automatic, "Is {habit} too hard right
