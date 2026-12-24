@@ -50,6 +50,7 @@ interface Pending {
 
 let nextPending = 1;
 
+// pen.dev: Q40vO "Tracker/PhotoPicker"
 export function PhotoPicker({
 	value,
 	onChange,

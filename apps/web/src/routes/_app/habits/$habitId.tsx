@@ -340,6 +340,7 @@ function LogControl({ habit }: { habit: Habit }) {
 	);
 }
 
+// pen.dev: jD9Ty "Habit menu desktop"
 function HabitOverflow({ habit, className }: { habit: Habit; className?: string }) {
 	const { t } = useT();
 	const actions = useActions();

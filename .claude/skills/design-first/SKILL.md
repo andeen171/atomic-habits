@@ -40,8 +40,8 @@ script that parses it.
 
 A DESIGN_MAP row with `—` as id is a screen without a frame:
 
-- **Web:** the habit editor, timer, writing screen, journal editor, You, settings, account and
-  onboarding. Their captures are in `apps/e2e/screens/`.
+- **Web:** You, settings, account, onboarding, the task and identity dialogs, the command palette and
+  the date picker. Their captures are in `apps/e2e/screens/`.
 - **Native:** every screen. The library has the native components that differ from the web, and there
   are no captures.
 

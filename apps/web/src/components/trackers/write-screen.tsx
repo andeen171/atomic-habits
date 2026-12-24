@@ -107,6 +107,8 @@ function pruneDrafts(now: number): void {
 	}
 }
 
+// pen.dev: VrIgu "Writing pad desktop"
+// pen.dev: Ei6bl "Writing pad mobile"
 /**
  * The full-screen writing pad (Annex K §1.8.5, §4.2): an optional title, a
  * project, and a distraction-free page with a live word count and a ring

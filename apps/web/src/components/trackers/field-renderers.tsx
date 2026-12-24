@@ -253,6 +253,7 @@ function plain(n: number, locale: string): string {
 	return locale === "pt-BR" ? text.replace(".", ",") : text;
 }
 
+// pen.dev: uGpwT "UI/QuickChip"
 function QuickChips({
 	items,
 	onPick,
@@ -490,6 +491,7 @@ interface RadioOption {
 	ariaLabel?: string;
 }
 
+// pen.dev: ImBeQ "UI/ChoiceChip"
 /**
  * A row (or grid) of chips with radio semantics: one tab stop, arrow keys
  * move and select (Annex K §4.1). Optional groups clear when the selected

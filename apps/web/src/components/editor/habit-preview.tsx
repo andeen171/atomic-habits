@@ -12,6 +12,7 @@ interface HabitPreviewProps {
 	className?: string;
 }
 
+// pen.dev: BesCj "Editor/HabitPreview"
 /** Live preview: ring, name, schedule and the first blueprint sentence. */
 export function HabitPreview({ habit, identityStatement, compact, className }: HabitPreviewProps) {
 	const { t, at } = useT();

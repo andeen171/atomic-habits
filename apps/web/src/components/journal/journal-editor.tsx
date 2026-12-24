@@ -534,6 +534,7 @@ interface JournalEditorProps {
 	onChangeHabit?(habitId: string): void;
 }
 
+// pen.dev: W8kwP "Entry evidence desktop"
 /**
  * The journal editor (Annex J §1.3, §4). It autosaves: opening writes
  * nothing, the first change creates the entry, later changes are saved

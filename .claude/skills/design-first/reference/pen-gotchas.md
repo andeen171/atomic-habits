@@ -27,6 +27,7 @@ between library and leaf is in [SKILL.md](../SKILL.md). Full API: `read_skill({ 
 - An override can't be removed. `Replace` the instance.
 - `variant` replaces the previous one: list every axis that isn't on its first value.
 - Overrides reach nested instances by path (`"rowId/ringId"`), and can change their `variant`.
+- `Update(id, {theme})` replaces the whole theme: `{mode: "dark"}` alone drops the `habit` of the frame.
 - `children` in an override replaces the children: that is how a list takes its own rows.
 - `Copy` of a component is a linked instance, not a new component.
 
@@ -56,7 +57,8 @@ between library and leaf is in [SKILL.md](../SKILL.md). Full API: `read_skill({ 
 - A progress ring is an ellipse with `innerRadius`, `startAngle: 90` and `sweepAngle: -360 * p`.
   It is one number to override; its ends are flat, the app's are round.
 - A color variable has no opacity control. `--accent/20` is a variable of its own, checked
-  against `--accent` by `pen:lint`.
+  against `--accent` by `pen:lint`. The leaf can only use the ones the library has: another draws
+  black, without a warning.
 
 ## Files and export
 

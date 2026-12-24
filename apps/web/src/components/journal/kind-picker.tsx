@@ -53,6 +53,7 @@ interface OptionCardProps {
 	style?: CSSProperties;
 }
 
+// pen.dev: M8cle "Journal/KindOption"
 function OptionCard({ icon, title, detail, unavailable, first, onPick, style }: OptionCardProps) {
 	const detailId = useId();
 	return (
@@ -103,6 +104,8 @@ function OptionCard({ icon, title, detail, unavailable, first, onPick, style }: 
 	);
 }
 
+// pen.dev: XIGvX "New entry kind desktop"
+// pen.dev: C7DVDW "New entry kind mobile"
 /**
  * "What do you want to write?" (Annex J §4): the nine kinds in their groups
  * (Quick, Plan, Reflect, Free), each a card with its icon, name and the
@@ -160,6 +163,7 @@ export function JournalKindPicker({ onPick }: { onPick(kind: JournalKind): void 
 	);
 }
 
+// pen.dev: KShod "Journal/HabitOption"
 function HabitOption({ habit, first, onPick }: { habit: Habit; first: boolean; onPick(): void }) {
 	const text = useText();
 	const style = useHabitStyle(habit.color);
@@ -183,6 +187,7 @@ function HabitOption({ habit, first, onPick }: { habit: Habit; first: boolean; o
 	);
 }
 
+// pen.dev: PUtyy "New entry habit desktop"
 /**
  * "Which habit?" (Annex J §4): the habit step of a kind that needs one
  * (comeback plan, check-in, contract), listing only live, unarchived habits

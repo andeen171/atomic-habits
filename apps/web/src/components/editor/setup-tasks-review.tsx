@@ -41,6 +41,8 @@ export interface SetupTasksReviewProps {
 	habitId?: string;
 }
 
+// pen.dev: jeYtv "Editor 6 review desktop"
+// pen.dev: oCQmA "Editor 6 review mobile"
 /**
  * The setup tasks the habit will create, on the editor's review step and at
  * the end of the quick form (Annex T §4.4): each resolved draft (its title,

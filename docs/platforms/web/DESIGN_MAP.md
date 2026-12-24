@@ -26,20 +26,126 @@
 | `Z8OZxK` | Scorecard desktop | `/scorecard`, from 1280px | `routes/_app/scorecard.tsx` | Page Web / Scorecard |
 | `jnfVR` | Scorecard mobile | `/scorecard`, below 768px | `routes/_app/scorecard.tsx` | Page Mobile / You |
 
+A dialog is drawn on its scrim, without the page beneath. Where there is only a desktop frame, the phone
+has the same content: a dialog becomes a sheet, a panel takes the width of the page.
+
+### Habit editor
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `UTqRt` | Editor 1 identity desktop | `/habits/new`, step 1 | `components/editor/editor-steps.tsx` | |
+| `hNfAH` | Editor 1 identity mobile | `/habits/new`, step 1 | `components/editor/editor-steps.tsx` | |
+| `BF968` | Editor 2 what desktop | `/habits/new`, step 2 | `components/editor/editor-steps.tsx` | Without a name, Next shows the error of UI/Input and keeps the step |
+| `VeMfc` | Editor 2 what mobile | `/habits/new`, step 2 | `components/editor/editor-steps.tsx` | |
+| `e3zsZV` | Editor 3 obvious desktop | `/habits/new`, step 3 | `components/editor/editor-steps.tsx` | |
+| `jfUoO` | Editor 3 obvious mobile | `/habits/new`, step 3 | `components/editor/editor-steps.tsx` | |
+| `omIgY` | Editor 4 easy desktop | `/habits/new`, step 4 | `components/editor/editor-steps.tsx` | Reading log. The card under the options holds the settings of the chosen tracker |
+| `qmaHs` | Editor 4 easy mobile | `/habits/new`, step 4 | `components/editor/editor-steps.tsx` | |
+| `YWif7` | Editor 5 satisfying desktop | `/habits/new`, step 5 | `components/editor/editor-steps.tsx` | |
+| `V8QqCx` | Editor 5 satisfying mobile | `/habits/new`, step 5 | `components/editor/editor-steps.tsx` | |
+| `jeYtv` | Editor 6 review desktop | `/habits/new`, step 6 | `components/editor/setup-tasks-review.tsx` | |
+| `oCQmA` | Editor 6 review mobile | `/habits/new`, step 6 | `components/editor/setup-tasks-review.tsx` | |
+| `Yw7Mj` | Editor break habit desktop | `/habits/new`, Quick, a habit to break | `components/editor/habit-editor.tsx` | Quick shows every step in one page; for a habit to build, the fields are those of the steps. Editing (`/habits/$habitId/edit`) opens in Quick, with the type locked and no templates |
+| `jpAtV` | Editor break habit mobile | `/habits/new`, Quick, a habit to break | `components/editor/habit-editor.tsx` | |
+| `HMRb4` | Icon picker desktop | Popover of the icon button | `components/editor/editor-fields.tsx` | The same on phones |
+
+### Habit dialogs
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `jD9Ty` | Habit menu desktop | `/habits/$habitId`, more | `routes/_app/habits/$habitId.tsx` | The same on phones. The menu of a row on Today starts with the actions of the day: `components/habit/habit-actions-menu.tsx` |
+| `Oy1hf` | Blueprint slot desktop | `/habits/$habitId`, a slot of the blueprint | `components/habit/blueprint-slot-editor.tsx` | Popover on desktop, sheet on phones. Each slot has its own field |
+| `K0iti` | Blueprint slot mobile | `/habits/$habitId`, a slot of the blueprint | `components/habit/blueprint-slot-editor.tsx` | |
+| `tE0di` | New book desktop | `/habits/$habitId`, new book | `components/trackers/book-dialog.tsx` | Editing a book fills the fields and adds Delete |
+| `bRSdw` | Tracker settings desktop | `/habits/$habitId`, tracker settings | `components/trackers/tracker-settings-dialog.tsx` | Expense log. Other trackers have their own fields, in `components/trackers/tracker-settings.tsx` |
+| `D9sGH6` | Tracker settings mobile | `/habits/$habitId`, tracker settings | `components/trackers/tracker-settings-dialog.tsx` | |
+| `U7TY04` | Attach tracker desktop | `/habits/$habitId`, change how it is logged | `components/trackers/tracker-settings-dialog.tsx` | |
+| `AGeGC` | Log amount desktop | `/habits/$habitId`, a day of the calendar | `components/habit/log-amount-dialog.tsx` | A counted habit without a tracker |
+| `wwi4Y` | Day note desktop | `/`, note of a habit's day | `components/dialogs/note-dialog.tsx` | |
+| `YnBwY` | Delete habit desktop | `/habits/$habitId`, delete | `components/ui/confirm-dialog.tsx` | Every confirmation uses this dialog |
+| `M1C3I` | Delete habit mobile | `/habits/$habitId`, delete | `components/ui/confirm-dialog.tsx` | |
+
+### Tracker panels
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `w2yEFw` | Reading log desktop | Reading log | `components/trackers/tracker-panel.tsx` | The panels stand alone: the page around them is Habit detail |
+| `O9iqxJ` | Reading log mobile | Reading log | `components/trackers/tracker-panel.tsx` | |
+| `xUjaj` | Expense log desktop | Expense log | `components/trackers/tracker-panel.tsx` | |
+| `p1kGw` | Expense log mobile | Expense log | `components/trackers/tracker-panel.tsx` | |
+| `Qkb8P` | Timer log desktop | Timer | `components/trackers/tracker-panel.tsx` | |
+| `drthk` | Writing pad log desktop | Writing pad | `components/trackers/tracker-panel.tsx` | |
+| `axN5E` | Workout log desktop | Workout log | `components/trackers/tracker-panel.tsx` | |
+| `E924J` | Number log desktop | Number log | `components/trackers/tracker-panel.tsx` | |
+| `O2KPV` | Photo journal desktop | Photo journal | `components/trackers/tracker-panel.tsx` | |
+| `OEBAb` | Plan tomorrow desktop | Plan tomorrow | `components/trackers/tracker-panel.tsx` | |
+| `RiVax` | Connection log desktop | Connection log | `components/trackers/tracker-panel.tsx` | |
+| `BBuuE` | Bedtime log desktop | Bedtime log | `components/trackers/tracker-panel.tsx` | The wake-up check-in has no capture, so it is not drawn |
+| `zXr99` | Slip journal desktop | Slip journal, a habit to break | `components/trackers/tracker-panel.tsx` | |
+
+### Log dialogs
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `ZL9pw` | Log expense desktop | Expense log | `components/trackers/entry-composer.tsx` | Editing an entry fills the fields, adds Delete and drops Save & add another |
+| `T9Q7v1` | Log expense mobile | Expense log | `components/trackers/entry-composer.tsx` | |
+| `e1q6ru` | Log reading desktop | Reading log | `components/trackers/entry-composer.tsx` | |
+| `AVGLo` | Log workout desktop | Workout log | `components/trackers/entry-composer.tsx` | |
+| `A8i1Kj` | Log workout mobile | Workout log | `components/trackers/entry-composer.tsx` | |
+| `PLkM8` | Log connection desktop | Connection log | `components/trackers/entry-composer.tsx` | |
+| `T49JqI` | Log photo desktop | Photo journal | `components/trackers/entry-composer.tsx` | |
+| `z5qy8` | Log plan desktop | Plan tomorrow | `components/trackers/entry-composer.tsx` | |
+| `baP5a` | Log sleep desktop | Bedtime log | `components/trackers/entry-composer.tsx` | |
+| `S6egKP` | Log slip desktop | Slip journal | `components/trackers/entry-composer.tsx` | |
+| `eEBF7` | Log number desktop | Number log | `components/trackers/entry-composer.tsx` | |
+
+### Timer and writing
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `oocxn` | Timer desktop | `/habits/$habitId/timer`, before the start | `components/trackers/timer-screen.tsx` | Stopwatch hides the lengths and shows 00:00 |
+| `A9Hn85` | Timer mobile | `/habits/$habitId/timer`, before the start | `components/trackers/timer-screen.tsx` | |
+| `e6i5j4` | Timer running desktop | `/habits/$habitId/timer`, running | `components/trackers/timer-screen.tsx` | Paused: Resume takes the place of Pause. After Finish: a note, Discard, Resume and Save; it has no capture |
+| `b7010d` | Timer running mobile | `/habits/$habitId/timer`, running | `components/trackers/timer-screen.tsx` | |
+| `VrIgu` | Writing pad desktop | `/habits/$habitId/write` | `components/trackers/write-screen.tsx` | |
+| `Ei6bl` | Writing pad mobile | `/habits/$habitId/write` | `components/trackers/write-screen.tsx` | |
+
+### Journal editor
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `XIGvX` | New entry kind desktop | `/journal/new` | `components/journal/kind-picker.tsx` | |
+| `C7DVDW` | New entry kind mobile | `/journal/new` | `components/journal/kind-picker.tsx` | |
+| `PUtyy` | New entry habit desktop | `/journal/new`, a kind that needs a habit | `components/journal/kind-picker.tsx` | |
+| `W8kwP` | Entry evidence desktop | `/journal/new`, evidence | `components/journal/journal-editor.tsx` | A saved entry (`/journal/$entryId`) is the same screen, filled |
+| `YVxFx` | Entry notice a habit desktop | `/journal/new`, awareness | `components/journal/journal-blocks.tsx` | |
+| `m4MEj` | Entry rewrite a belief desktop | `/journal/new`, belief | `components/journal/journal-blocks.tsx` | |
+| `Q5Qab` | Entry check-in desktop | `/journal/new`, check-in | `components/journal/journal-blocks.tsx` | |
+| `c5aPE` | Entry contract desktop | `/journal/new`, contract | `components/journal/journal-blocks.tsx` | |
+| `e2x0U` | Entry contract mobile | `/journal/new`, contract | `components/journal/journal-blocks.tsx` | |
+| `jyhll` | Entry integrity report desktop | `/journal/new`, integrity | `components/journal/journal-blocks.tsx` | |
+| `DTDjQ` | Entry free note desktop | `/journal/new`, free note | `components/journal/journal-blocks.tsx` | |
+| `Y5XHVR` | Entry comeback plan desktop | `/journal/new`, recovery | `components/journal/journal-blocks.tsx` | |
+| `KBjse` | Entry review desktop | `/journal/new`, weekly review | `components/journal/journal-blocks.tsx` | Month and Year change the period. A saved review fills the answers |
+| `U9a763` | Entry review mobile | `/journal/new`, weekly review | `components/journal/journal-blocks.tsx` | |
+| `n7BM3` | Entry signed contract desktop | `/journal/$entryId`, a signed contract | `components/journal/journal-blocks.tsx` | |
+| `xSYXg` | Entry signed contract mobile | `/journal/$entryId`, a signed contract | `components/journal/journal-blocks.tsx` | |
+
 ### Not drawn yet
 
 `apps/e2e/screens/` has their captures. Page: `Web / <context>`, and `Mobile / <tab>` for the phone.
 
 | Frame ID | Canvas Name | Route / State | File | Notes |
 |---|---|---|---|---|
-| — | — | `/habits/new`, `/habits/$habitId/edit` | `components/editor/habit-editor.tsx` | |
-| — | — | `/habits/$habitId/timer` | `components/trackers/timer-screen.tsx` | |
-| — | — | `/habits/$habitId/write` | `components/trackers/write-screen.tsx` | |
-| — | — | `/journal/new`, `/journal/$entryId` | `components/journal/journal-editor.tsx` | |
 | — | — | `/you` | `routes/_app/you.tsx` | Phones only |
 | — | — | `/settings` | `routes/_app/settings.tsx` | |
 | — | — | `/account` | `routes/_app/account.tsx` | |
 | — | — | `/onboarding` | `routes/onboarding.tsx` | |
+| — | — | Task editor: new, edit, series, repeat | `components/tasks/task-dialog.tsx` | |
+| — | — | Identity dialog | `components/identity/identity-dialog.tsx` | |
+| — | — | The four laws, shortcuts | `components/dialogs/four-laws-dialog.tsx` | |
+| — | — | Command palette | `components/dialogs/command-palette.tsx` | |
+| — | — | Date picker | `components/ui/date-picker.tsx` | |
 
 ## Brand
 
@@ -86,6 +192,11 @@
 | `C6XyaY` (lib) | UI/LinkChip | | `components/identity/identity-card.tsx` | A habit of the identity. Also the suggestions of a new one |
 | `v0Dy77` (lib) | UI/AddChip | | `components/identity/identity-card.tsx` | Also adds evidence |
 | `fUQb3` (lib) | UI/FilterButton | | `components/journal/journal-filters.tsx` | |
+| `uLWgM` (lib) | UI/Textarea | state: empty, filled | `components/ui/textarea.tsx` | |
+| `VXtPa` (lib) | UI/Toggle | state: selected, idle; size: sm, md | `components/ui/toggle-group.tsx` | One option of the group |
+| `ImBeQ` (lib) | UI/ChoiceChip | state: selected, idle | `components/trackers/field-renderers.tsx` | Also the choices of the journal |
+| `uGpwT` (lib) | UI/QuickChip | | `components/trackers/field-renderers.tsx` | |
+| `DLipm` (lib) | UI/Stepper | | `components/editor/editor-fields.tsx` | |
 
 ## Principles
 
@@ -126,6 +237,33 @@
 | `rHFAQ` (lib) | Habit/LevelUpBanner | | `components/habit/level-up-card.tsx` | `variant="banner"` |
 | `l38n5y` (lib) | Habit/RunningTimer | | `components/trackers/running-timer-banner.tsx` | |
 
+## Editor
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `iyN7K` (lib) | Editor/KindOption | state: selected, idle | `components/editor/editor-fields.tsx` | One of the two options |
+| `tA0zZ` (lib) | Editor/IdentityOption | state: selected, idle | `components/editor/editor-steps.tsx` | |
+| `KOf0B` (lib) | Editor/TrackerBadge | | `components/trackers/tracker-badge.tsx` | |
+| `xAF0q` (lib) | Editor/Template | state: idle, selected | `components/editor/editor-steps.tsx` | |
+| `S0h7D` (lib) | Editor/TrackerOption | state: selected, idle | `components/trackers/tracker-picker.tsx` | One option |
+| `lPeQW` (lib) | Editor/ColorSwatch | state: selected, idle | `components/editor/editor-fields.tsx` | One color |
+| `sLpH5` (lib) | Editor/SetupTaskAdder | | `components/editor/setup-task-adder.tsx` | Closed |
+| `ypCrk` (lib) | Editor/SetupTaskToggle | | `components/editor/setup-task-toggle.tsx` | Off |
+| `wG2sC` (lib) | Editor/SuggestedSetupTask | | `components/editor/setup-tasks-review.tsx` | One suggestion of the review |
+| `BesCj` (lib) | Editor/HabitPreview | | `components/editor/habit-preview.tsx` | |
+
+## Trackers
+
+| Frame ID | Canvas Name | Route / State | File | Notes |
+|---|---|---|---|---|
+| `jopLE` (lib) | Tracker/ReadingCard | | `components/trackers/shelf.tsx` | |
+| `L5uE0j` (lib) | Tracker/BookChip | | `components/trackers/shelf.tsx` | |
+| `TMZP2` (lib) | Tracker/FinishedRow | | `components/trackers/shelf.tsx` | |
+| `CVhYd` (lib) | Tracker/BreakdownRow | | `components/trackers/summary-blocks.tsx` | One line |
+| `bSGPU` (lib) | Tracker/ListRow | | `components/trackers/summary-blocks.tsx` | One line |
+| `uq29f` (lib) | Tracker/EntryRow | | `components/trackers/tracker-entries-list.tsx` | |
+| `Q40vO` (lib) | Tracker/PhotoPicker | | `components/trackers/photo-field.tsx` | |
+
 ## Today and tasks
 
 | Frame ID | Canvas Name | Route / State | File | Notes |
@@ -158,8 +296,12 @@
 | `LEgKr` (lib) | Journal/DayNote | | `components/journal/day-note-card.tsx` | |
 | `H5pug` (lib) | Journal/Nudge | | `components/journal/journal-nudge-card.tsx` | |
 | `SNEep` (lib) | Journal/ContractNudge | | `components/journal/journal-nudge-card.tsx` | A contract that ended |
-| `sxvSU` (lib) | Journal/DayGutter | | `components/journal/journal-timeline.tsx` | |
+| `sxvSU` (lib) | Journal/DayGutter | | `components/journal/journal-timeline.tsx` | From 1024px |
 | `bYl8k` (lib) | Journal/CheckinPrompt | | `components/journal/habit-journal-section.tsx` | |
+| `O9KSt` (lib) | Journal/RequiredTag | | `components/journal/journal-blocks.tsx` | |
+| `M8cle` (lib) | Journal/KindOption | | `components/journal/kind-picker.tsx` | |
+| `KShod` (lib) | Journal/HabitOption | | `components/journal/kind-picker.tsx` | |
+| `V0iGX` (lib) | Journal/IdentityBar | | `components/journal/journal-blocks.tsx` | |
 
 ## Insights and scorecard
 

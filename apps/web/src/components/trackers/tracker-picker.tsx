@@ -166,6 +166,7 @@ export function TrackerField({ draft, update }: TrackerFieldProps) {
 	);
 }
 
+// pen.dev: S0h7D "Editor/TrackerOption"
 /**
  * Radio cards: "Simple check-off" (optional) and the trackers, each with its
  * icon, name and one-line hint. Native radios, so arrow keys and screen

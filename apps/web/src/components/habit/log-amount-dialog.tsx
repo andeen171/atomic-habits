@@ -34,6 +34,7 @@ export interface LogAmountDialogProps {
 /** Events from the portaled dialog must not reach a clickable host row (React bubbles through portals). */
 const stop = (event: SyntheticEvent) => event.stopPropagation();
 
+// pen.dev: AGeGC "Log amount desktop"
 /**
  * "Log amount…" (spec §5.2, D11): set a day's count directly, 0–10,000, with
  * the month cap as the hint ("Up to 20 pages count toward this month's

@@ -140,6 +140,8 @@ interface SlotFormProps {
 	onDone(): void;
 }
 
+// pen.dev: Oy1hf "Blueprint slot desktop"
+// pen.dev: K0iti "Blueprint slot mobile"
 /**
  * Concept, "law · stage", hint, the input and Save / Cancel / Clear. Enter
  * saves (Ctrl/⌘+Enter in multi-line fields). Saving trims (empty clears),

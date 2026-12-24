@@ -28,12 +28,14 @@ below it is dark and shows instances of every variant.
 | Habits | `Habit/*`: ring, row, week strip, calendar, heatmap, blueprint, month goal |
 | Today and tasks | `Today/*`, `Task/*` |
 | Identity and journal | `Identity/*`, `Journal/*` |
+| Editor | `Editor/*`: the options, templates and setup tasks of the habit editor |
+| Trackers | `Tracker/*`: shelf, log rows, photo picker |
 | Insights and scorecard | `Insights/*`, `Scorecard/*` |
 | Navigation | `Nav/*`: sidebar, rail, tab bar, create sheet |
 | Native | `Native/*`: only what the native app draws differently |
 
-Not drawn yet: the habit editor, the journal editor, onboarding, the tracker panel and its charts,
-the clean month of break habits, AI, account and settings, command palette, date picker.
+Not drawn yet: onboarding, the clean month of break habits, AI, account and settings, command
+palette, date picker. The charts of the trackers are drawn inside their panels, not as components.
 
 ### Tokens
 
@@ -58,10 +60,14 @@ names of the web app. `pen:lint` fails when they differ.
 | Mobile / Today, Habits, Tasks, You, Onboarding | Phones, by tab. You includes Identity, Journal, Insights, Scorecard and Settings |
 
 Drawn, at 1440 and at 390: Today, Habits, Habit detail, Tasks, Identity, Journal, Insights and
-Scorecard. The web map lists what is missing. Settings and account and Onboarding are empty pages.
+Scorecard. The habit editor, the timer, the writing pad, the journal editor and the dialogs of a habit
+and of a log are drawn at 1440, and at 390 where the phone changes more than the width. The tracker
+panels stand alone. The web map lists the variations of each and what is missing. Settings and
+account and Onboarding are empty pages.
 
-- A page is one row of screens, left to right in the order of the flow. The variants of a screen
-  (state, dialog over it, empty) go below it. Nothing overlaps.
+- The first row of a page has its screens, left to right in the order of the flow. Each row below it
+  is one group: the editor, the trackers, the dialogs. Nothing overlaps.
+- When a state changes little, it is a note in the DESIGN_MAP, not another frame.
 - `bun run pen:spot atomic.pen "<page>"` says where the next one goes.
 - `Mobile /` holds the phone web and the native app. A native frame says so in its name:
   `Today native`.

@@ -9,8 +9,9 @@ the state of each. The sets and how to take them again: [apps/e2e/README.md](../
 
 - Compare a frame with the English sets, `desktop-en-light` and `mobile-en-light`: the frames are
   in English, with the same sample data and day (Wednesday, 2026-10-14).
-- `mobile-en-light` only has the main screens. For the others, and for dark in English, take your
-  own print: `bun dev:web`, "Explore with sample data", the clock fixed on that day, full page.
+- `mobile-en-light` only has the main screens. For the others, compare with `mobile-pt-BR-dark`: the
+  text changes, the layout and the colors do not. For the same text, take your own print:
+  `bun dev:web`, "Explore with sample data", the clock fixed on that day, full page.
 - The native app has no captures.
 
 Put the frame's export and the print side by side, at the same scale.
@@ -39,7 +40,9 @@ Don't chase these:
 - A CSS border takes 1px of layout and a stroke takes none: a card can be 2px shorter.
 - Fixed and sticky elements sit at a chosen place: the sidebar is one viewport high (900) and the
   phone's tab bar is at the end of the frame.
-- No backdrop blur behind the tab bar.
+- No backdrop blur behind the tab bar or a dialog. A dialog is drawn on a plain scrim, without the page.
+- An icon the app fills with `fill-current`, like the square of Finish, draws as an outline.
+- The native select and time fields and the resize handle of a textarea belong to the browser.
 
 ## Known differences
 
