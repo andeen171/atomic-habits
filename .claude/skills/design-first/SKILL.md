@@ -42,8 +42,8 @@ A DESIGN_MAP row with `—` as id is a screen without a frame:
 
 - **Web:** a few states that have no capture in `apps/e2e/screens/`, like the error screen and the paused
   timer. The web map lists them under "Not drawn yet".
-- **Native:** every screen. The library has the native components that differ from the web, and there
-  are no captures.
+- **Native:** every screen. The library has the native components that differ from the web, and
+  the captures are in `apps/e2e/screens/native-*`.
 
 Don't draw them from memory or from the spec: start from the capture, or from your own print
 (`docs/design/reconciliation.md`).

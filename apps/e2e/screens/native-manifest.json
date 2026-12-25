@@ -1,0 +1,2290 @@
+{
+	"sets": {
+		"native-en-light": {
+			"viewport": {
+				"width": 390,
+				"height": 844
+			},
+			"locale": "en",
+			"theme": "light"
+		},
+		"native-pt-BR-dark": {
+			"viewport": {
+				"width": 390,
+				"height": 844
+			},
+			"locale": "pt-BR",
+			"theme": "dark"
+		}
+	},
+	"screens": [
+		{
+			"id": "onboarding-1-welcome",
+			"route": "/",
+			"state": "First launch",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/onboarding-1-welcome.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/onboarding-1-welcome.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "onboarding-2-compound",
+			"route": "/",
+			"state": "1% better every day",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/onboarding-2-compound.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/onboarding-2-compound.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "onboarding-3-systems",
+			"route": "/",
+			"state": "Systems, not goals",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/onboarding-3-systems.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/onboarding-3-systems.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "onboarding-4-name",
+			"route": "/",
+			"state": "The person's name",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/onboarding-4-name.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/onboarding-4-name.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "onboarding-5-identities",
+			"route": "/",
+			"state": "Identities, two of them picked",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/onboarding-5-identities.png",
+					"width": 390,
+					"height": 1120
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/onboarding-5-identities.png",
+					"width": 390,
+					"height": 1127
+				}
+			]
+		},
+		{
+			"id": "onboarding-6-habits",
+			"route": "/",
+			"state": "Starter habits of the identity",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/onboarding-6-habits.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/onboarding-6-habits.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "onboarding-7-ready",
+			"route": "/",
+			"state": "Summary before starting",
+			"data": "new",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/onboarding-7-ready.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/onboarding-7-ready.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "today-empty",
+			"route": "/",
+			"state": "No habits",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/today-empty.png",
+					"width": 390,
+					"height": 1013
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/today-empty.png",
+					"width": 390,
+					"height": 1047
+				}
+			]
+		},
+		{
+			"id": "habits-empty",
+			"route": "/habits",
+			"state": "No habits",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habits-empty.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habits-empty.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "tasks-empty",
+			"route": "/tasks",
+			"state": "No tasks",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/tasks-empty.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/tasks-empty.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "you-empty",
+			"route": "/you",
+			"state": "No name, no data",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/you-empty.png",
+					"width": 390,
+					"height": 964
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/you-empty.png",
+					"width": 390,
+					"height": 988
+				}
+			]
+		},
+		{
+			"id": "journal-empty",
+			"route": "/journal",
+			"state": "No entries",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-empty.png",
+					"width": 390,
+					"height": 938
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-empty.png",
+					"width": 390,
+					"height": 985
+				}
+			]
+		},
+		{
+			"id": "identity-empty",
+			"route": "/identity",
+			"state": "No identities",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/identity-empty.png",
+					"width": 390,
+					"height": 1434
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/identity-empty.png",
+					"width": 390,
+					"height": 1570
+				}
+			]
+		},
+		{
+			"id": "insights-empty",
+			"route": "/insights",
+			"state": "Nothing to chart",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/insights-empty.png",
+					"width": 390,
+					"height": 1129
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/insights-empty.png",
+					"width": 390,
+					"height": 1125
+				}
+			]
+		},
+		{
+			"id": "scorecard-empty",
+			"route": "/scorecard",
+			"state": "No behaviors",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/scorecard-empty.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/scorecard-empty.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-new-error",
+			"route": "/habit/editor",
+			"state": "Step 2 without a name",
+			"data": "empty",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-new-error.png",
+					"width": 390,
+					"height": 1446
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-new-error.png",
+					"width": 390,
+					"height": 1446
+				}
+			]
+		},
+		{
+			"id": "today-level-up",
+			"route": "/",
+			"state": "First days of a month: suggestion to raise a goal",
+			"data": "sample",
+			"now": "2026-11-03T10:00:00-03:00",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/today-level-up.png",
+					"width": 390,
+					"height": 2802
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/today-level-up.png",
+					"width": 390,
+					"height": 2874
+				}
+			]
+		},
+		{
+			"id": "today-month-behind",
+			"route": "/",
+			"state": "Last days of a month: goal at risk",
+			"data": "sample",
+			"now": "2026-10-28T10:00:00-03:00",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/today-month-behind.png",
+					"width": 390,
+					"height": 3291
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/today-month-behind.png",
+					"width": 390,
+					"height": 3375
+				}
+			]
+		},
+		{
+			"id": "today",
+			"route": "/",
+			"state": "A day in progress",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/today.png",
+					"width": 390,
+					"height": 3083
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/today.png",
+					"width": 390,
+					"height": 3149
+				}
+			]
+		},
+		{
+			"id": "today-past-day",
+			"route": "/",
+			"state": "Yesterday, opened from the week strip",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/today-past-day.png",
+					"width": 390,
+					"height": 2055
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/today-past-day.png",
+					"width": 390,
+					"height": 2065
+				}
+			]
+		},
+		{
+			"id": "today-habit-menu",
+			"route": "/",
+			"state": "Actions of a habit",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/today-habit-menu.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/today-habit-menu.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "create-sheet",
+			"route": "/",
+			"state": "The + of the tab bar",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/create-sheet.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/create-sheet.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-expense",
+			"route": "/",
+			"state": "Expense composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/log-expense.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/log-expense.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-reading",
+			"route": "/",
+			"state": "Reading composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/log-reading.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/log-reading.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-workout",
+			"route": "/",
+			"state": "Workout composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/log-workout.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/log-workout.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-amount",
+			"route": "/",
+			"state": "Amount composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/log-amount.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/log-amount.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-photo",
+			"route": "/",
+			"state": "Photo or note composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/log-photo.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/log-photo.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-plan",
+			"route": "/",
+			"state": "Plan for tomorrow",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/log-plan.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/log-plan.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-connection",
+			"route": "/",
+			"state": "Connection composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/log-connection.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/log-connection.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-sleep",
+			"route": "/",
+			"state": "Sleep composer",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/log-sleep.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/log-sleep.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "log-slip",
+			"route": "/",
+			"state": "Slip composer of a habit to break",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/log-slip.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/log-slip.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-note",
+			"route": "/",
+			"state": "Note of a habit's day",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-note.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-note.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-day-entries",
+			"route": "/",
+			"state": "Entries of a tracker habit on one day",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-day-entries.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-day-entries.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habits",
+			"route": "/habits",
+			"state": "All habits",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habits.png",
+					"width": 390,
+					"height": 3243
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habits.png",
+					"width": 390,
+					"height": 3257
+				}
+			]
+		},
+		{
+			"id": "habits-break",
+			"route": "/habits",
+			"state": "Filter: habits to break",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habits-break.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habits-break.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-read",
+			"route": "/habit/demo-habit-read",
+			"state": "Reading tracker with a shelf",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-read.png",
+					"width": 390,
+					"height": 6016
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-read.png",
+					"width": 390,
+					"height": 6140
+				}
+			]
+		},
+		{
+			"id": "habit-meditate",
+			"route": "/habit/demo-habit-meditate",
+			"state": "Timer tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-meditate.png",
+					"width": 390,
+					"height": 4943
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-meditate.png",
+					"width": 390,
+					"height": 5065
+				}
+			]
+		},
+		{
+			"id": "habit-journal",
+			"route": "/habit/demo-habit-journal",
+			"state": "Writing tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-journal.png",
+					"width": 390,
+					"height": 5364
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-journal.png",
+					"width": 390,
+					"height": 5500
+				}
+			]
+		},
+		{
+			"id": "habit-expenses",
+			"route": "/habit/demo-habit-expenses",
+			"state": "Expense tracker with a budget",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-expenses.png",
+					"width": 390,
+					"height": 5568
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-expenses.png",
+					"width": 390,
+					"height": 5672
+				}
+			]
+		},
+		{
+			"id": "habit-workout",
+			"route": "/habit/demo-habit-workout",
+			"state": "Workout tracker, weekly habit",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-workout.png",
+					"width": 390,
+					"height": 5390
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-workout.png",
+					"width": 390,
+					"height": 5494
+				}
+			]
+		},
+		{
+			"id": "habit-pushups",
+			"route": "/habit/demo-habit-pushUps",
+			"state": "Amount tracker, missed twice",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-pushups.png",
+					"width": 390,
+					"height": 4833
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-pushups.png",
+					"width": 390,
+					"height": 4941
+				}
+			]
+		},
+		{
+			"id": "habit-vegetables",
+			"route": "/habit/demo-habit-vegetables",
+			"state": "Photo tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-vegetables.png",
+					"width": 390,
+					"height": 4890
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-vegetables.png",
+					"width": 390,
+					"height": 4958
+				}
+			]
+		},
+		{
+			"id": "habit-plan",
+			"route": "/habit/demo-habit-plan",
+			"state": "Planning tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-plan.png",
+					"width": 390,
+					"height": 4967
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-plan.png",
+					"width": 390,
+					"height": 5161
+				}
+			]
+		},
+		{
+			"id": "habit-call",
+			"route": "/habit/demo-habit-call",
+			"state": "Connection tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-call.png",
+					"width": 390,
+					"height": 5356
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-call.png",
+					"width": 390,
+					"height": 5456
+				}
+			]
+		},
+		{
+			"id": "habit-sleep",
+			"route": "/habit/demo-habit-sleep",
+			"state": "Sleep tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-sleep.png",
+					"width": 390,
+					"height": 4977
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-sleep.png",
+					"width": 390,
+					"height": 5057
+				}
+			]
+		},
+		{
+			"id": "habit-water",
+			"route": "/habit/demo-habit-water",
+			"state": "Counted habit without a tracker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-water.png",
+					"width": 390,
+					"height": 4072
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-water.png",
+					"width": 390,
+					"height": 4193
+				}
+			]
+		},
+		{
+			"id": "habit-doomscroll",
+			"route": "/habit/demo-habit-doomscroll",
+			"state": "Habit to break",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-doomscroll.png",
+					"width": 390,
+					"height": 4328
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-doomscroll.png",
+					"width": 390,
+					"height": 4461
+				}
+			]
+		},
+		{
+			"id": "habit-menu",
+			"route": "/habit/demo-habit-read",
+			"state": "Actions of the habit page",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-menu.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-menu.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-book",
+			"route": "/habit/demo-habit-read",
+			"state": "Adding a book to the shelf",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-book.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-book.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-blueprint-slot",
+			"route": "/habit/demo-habit-water",
+			"state": "Editing one slot of the blueprint",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-blueprint-slot.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-blueprint-slot.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-tracker-settings",
+			"route": "/habit/demo-habit-expenses",
+			"state": "Tracker settings",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-tracker-settings.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-tracker-settings.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-attach-tracker",
+			"route": "/habit/demo-habit-water",
+			"state": "Choosing how to log a plain habit",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-attach-tracker.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-attach-tracker.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-log-amount",
+			"route": "/habit/demo-habit-water",
+			"state": "Setting the count of the day",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-log-amount.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-log-amount.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-delete",
+			"route": "/habit/demo-habit-read",
+			"state": "Confirming the deletion",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-delete.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-delete.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "timer",
+			"route": "/habit/timer?id=demo-habit-meditate",
+			"state": "Before starting",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/timer.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/timer.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-new-1-identity",
+			"route": "/habit/editor?template=read",
+			"state": "Guided editor, step 1 of 6",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-new-1-identity.png",
+					"width": 390,
+					"height": 1320
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-new-1-identity.png",
+					"width": 390,
+					"height": 1332
+				}
+			]
+		},
+		{
+			"id": "habit-new-2-what",
+			"route": "/habit/editor?template=read",
+			"state": "Guided editor, step 2 of 6",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-new-2-what.png",
+					"width": 390,
+					"height": 1530
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-new-2-what.png",
+					"width": 390,
+					"height": 1530
+				}
+			]
+		},
+		{
+			"id": "habit-new-3-obvious",
+			"route": "/habit/editor?template=read",
+			"state": "Guided editor, step 3 of 6",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-new-3-obvious.png",
+					"width": 390,
+					"height": 1530
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-new-3-obvious.png",
+					"width": 390,
+					"height": 1425
+				}
+			]
+		},
+		{
+			"id": "habit-new-4-easy",
+			"route": "/habit/editor?template=read",
+			"state": "Guided editor, step 4 of 6",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-new-4-easy.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-new-4-easy.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "habit-new-5-satisfying",
+			"route": "/habit/editor?template=read",
+			"state": "Guided editor, step 5 of 6",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-new-5-satisfying.png",
+					"width": 390,
+					"height": 1025
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-new-5-satisfying.png",
+					"width": 390,
+					"height": 1025
+				}
+			]
+		},
+		{
+			"id": "habit-new-6-review",
+			"route": "/habit/editor?template=read",
+			"state": "Guided editor, step 6 of 6",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-new-6-review.png",
+					"width": 390,
+					"height": 1185
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-new-6-review.png",
+					"width": 390,
+					"height": 1222
+				}
+			]
+		},
+		{
+			"id": "habit-new-break",
+			"route": "/habit/editor?kind=break",
+			"state": "Quick editor for a habit to break",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-new-break.png",
+					"width": 390,
+					"height": 2123
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-new-break.png",
+					"width": 390,
+					"height": 2157
+				}
+			]
+		},
+		{
+			"id": "habit-edit",
+			"route": "/habit/editor?id=demo-habit-read",
+			"state": "Editing an existing habit",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-edit.png",
+					"width": 390,
+					"height": 2872
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-edit.png",
+					"width": 390,
+					"height": 2910
+				}
+			]
+		},
+		{
+			"id": "habit-edit-icon",
+			"route": "/habit/editor?id=demo-habit-read",
+			"state": "Icon picker",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/habit-edit-icon.png",
+					"width": 390,
+					"height": 3234
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/habit-edit-icon.png",
+					"width": 390,
+					"height": 3272
+				}
+			]
+		},
+		{
+			"id": "tasks",
+			"route": "/tasks",
+			"state": "All groups",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/tasks.png",
+					"width": 390,
+					"height": 1581
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/tasks.png",
+					"width": 390,
+					"height": 1595
+				}
+			]
+		},
+		{
+			"id": "tasks-repeat-menu",
+			"route": "/tasks",
+			"state": "Repeat options of the quick add",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/tasks-repeat-menu.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/tasks-repeat-menu.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "tasks-repeat-custom",
+			"route": "/tasks",
+			"state": "Custom repetition",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/tasks-repeat-custom.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/tasks-repeat-custom.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "tasks-date-picker",
+			"route": "/tasks",
+			"state": "Picking a date",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/tasks-date-picker.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/tasks-date-picker.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "task-new",
+			"route": "/tasks",
+			"state": "New task",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/task-new.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/task-new.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "task-edit",
+			"route": "/tasks",
+			"state": "Editing a task",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/task-edit.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/task-edit.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "task-series",
+			"route": "/tasks",
+			"state": "Editing a repeating task, with its history",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/task-series.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/task-series.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "journal",
+			"route": "/journal",
+			"state": "Timeline",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal.png",
+					"width": 390,
+					"height": 2533
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal.png",
+					"width": 390,
+					"height": 2573
+				}
+			]
+		},
+		{
+			"id": "journal-no-results",
+			"route": "/journal",
+			"state": "Search with no result",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-no-results.png",
+					"width": 390,
+					"height": 994
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-no-results.png",
+					"width": 390,
+					"height": 1041
+				}
+			]
+		},
+		{
+			"id": "journal-filter-habit",
+			"route": "/journal",
+			"state": "Filtering the timeline by habit",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-filter-habit.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-filter-habit.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "journal-new",
+			"route": "/journal/editor",
+			"state": "Choosing what to write",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-new.png",
+					"width": 390,
+					"height": 1242
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-new.png",
+					"width": 390,
+					"height": 1292
+				}
+			]
+		},
+		{
+			"id": "journal-new-pick-habit",
+			"route": "/journal/editor?kind=contract",
+			"state": "Choosing the habit of a contract",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-new-pick-habit.png",
+					"width": 390,
+					"height": 1258
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-new-pick-habit.png",
+					"width": 390,
+					"height": 1254
+				}
+			]
+		},
+		{
+			"id": "journal-new-evidence",
+			"route": "/journal/editor?kind=evidence&identityId=demo-identity-reader",
+			"state": "Blank entry: evidence",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-new-evidence.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-new-evidence.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "journal-new-awareness",
+			"route": "/journal/editor?kind=awareness",
+			"state": "Blank entry: awareness",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-new-awareness.png",
+					"width": 390,
+					"height": 1023
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-new-awareness.png",
+					"width": 390,
+					"height": 1005
+				}
+			]
+		},
+		{
+			"id": "journal-new-recovery",
+			"route": "/journal/editor?kind=recovery&habitId=demo-habit-pushUps",
+			"state": "Blank entry: recovery",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-new-recovery.png",
+					"width": 390,
+					"height": 1254
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-new-recovery.png",
+					"width": 390,
+					"height": 1283
+				}
+			]
+		},
+		{
+			"id": "journal-new-checkin",
+			"route": "/journal/editor?kind=checkin&habitId=demo-habit-read",
+			"state": "Blank entry: checkin",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-new-checkin.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-new-checkin.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "journal-new-contract",
+			"route": "/journal/editor?kind=contract&habitId=demo-habit-workout",
+			"state": "Blank entry: contract",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-new-contract.png",
+					"width": 390,
+					"height": 1210
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-new-contract.png",
+					"width": 390,
+					"height": 1210
+				}
+			]
+		},
+		{
+			"id": "journal-new-belief",
+			"route": "/journal/editor?kind=belief",
+			"state": "Blank entry: belief",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-new-belief.png",
+					"width": 390,
+					"height": 1058
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-new-belief.png",
+					"width": 390,
+					"height": 1088
+				}
+			]
+		},
+		{
+			"id": "journal-new-review",
+			"route": "/journal/editor?kind=review&scope=week",
+			"state": "Blank entry: review",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-new-review.png",
+					"width": 390,
+					"height": 2182
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-new-review.png",
+					"width": 390,
+					"height": 2182
+				}
+			]
+		},
+		{
+			"id": "journal-new-integrity",
+			"route": "/journal/editor?kind=integrity",
+			"state": "Blank entry: integrity",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-new-integrity.png",
+					"width": 390,
+					"height": 1068
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-new-integrity.png",
+					"width": 390,
+					"height": 1068
+				}
+			]
+		},
+		{
+			"id": "journal-new-note",
+			"route": "/journal/editor?kind=note",
+			"state": "Blank entry: note",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-new-note.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-new-note.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "journal-entry-contract",
+			"route": "/journal/editor?id=demo-journal-5",
+			"state": "Signed contract",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-entry-contract.png",
+					"width": 390,
+					"height": 1221
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-entry-contract.png",
+					"width": 390,
+					"height": 1221
+				}
+			]
+		},
+		{
+			"id": "journal-entry-review",
+			"route": "/journal/editor?id=demo-journal-7",
+			"state": "Review with the numbers of its period",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/journal-entry-review.png",
+					"width": 390,
+					"height": 2154
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/journal-entry-review.png",
+					"width": 390,
+					"height": 2154
+				}
+			]
+		},
+		{
+			"id": "identity",
+			"route": "/identity",
+			"state": "With votes",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/identity.png",
+					"width": 390,
+					"height": 4886
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/identity.png",
+					"width": 390,
+					"height": 5012
+				}
+			]
+		},
+		{
+			"id": "identity-menu",
+			"route": "/identity",
+			"state": "Actions of an identity",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/identity-menu.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/identity-menu.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "identity-edit",
+			"route": "/identity",
+			"state": "Editing an identity",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/identity-edit.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/identity-edit.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "identity-delete",
+			"route": "/identity",
+			"state": "Confirming the deletion",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/identity-delete.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/identity-delete.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "identity-evidence",
+			"route": "/identity",
+			"state": "Adding evidence from an identity card",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/identity-evidence.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/identity-evidence.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "insights",
+			"route": "/insights",
+			"state": "Last 30 days",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/insights.png",
+					"width": 390,
+					"height": 2650
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/insights.png",
+					"width": 390,
+					"height": 2676
+				}
+			]
+		},
+		{
+			"id": "insights-year",
+			"route": "/insights",
+			"state": "Last year",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/insights-year.png",
+					"width": 390,
+					"height": 2650
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/insights-year.png",
+					"width": 390,
+					"height": 2676
+				}
+			]
+		},
+		{
+			"id": "scorecard",
+			"route": "/scorecard",
+			"state": "With behaviors",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/scorecard.png",
+					"width": 390,
+					"height": 1374
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/scorecard.png",
+					"width": 390,
+					"height": 1370
+				}
+			]
+		},
+		{
+			"id": "you",
+			"route": "/you",
+			"state": "Menu of the You tab",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/you.png",
+					"width": 390,
+					"height": 964
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/you.png",
+					"width": 390,
+					"height": 988
+				}
+			]
+		},
+		{
+			"id": "settings",
+			"route": "/settings",
+			"state": "Signed out",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/settings.png",
+					"width": 390,
+					"height": 2487
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/settings.png",
+					"width": 390,
+					"height": 2545
+				}
+			]
+		},
+		{
+			"id": "settings-reset",
+			"route": "/settings",
+			"state": "Confirming the reset",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/settings-reset.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/settings-reset.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "settings-demo",
+			"route": "/settings",
+			"state": "Confirming the sample data, which replaces everything",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/settings-demo.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/settings-demo.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "four-laws",
+			"route": "/settings",
+			"state": "The four laws of behavior change",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/four-laws.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/four-laws.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "not-found",
+			"route": "/nowhere",
+			"state": "Unknown address",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/not-found.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/not-found.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "account-signed-out",
+			"route": "/account",
+			"state": "Signed out",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/account-signed-out.png",
+					"width": 390,
+					"height": 867
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/account-signed-out.png",
+					"width": 390,
+					"height": 886
+				}
+			]
+		},
+		{
+			"id": "auth-sign-in",
+			"route": "/account",
+			"state": "Sign in",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/auth-sign-in.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/auth-sign-in.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "auth-sign-up",
+			"route": "/account",
+			"state": "Create account",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/auth-sign-up.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/auth-sign-up.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "auth-self-hosted",
+			"route": "/account",
+			"state": "Sign in to another server",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/auth-self-hosted.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/auth-self-hosted.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "write",
+			"route": "/habit/write?id=demo-habit-journal",
+			"state": "Writing screen with some text",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/write.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/write.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "timer-running",
+			"route": "/habit/timer?id=demo-habit-meditate",
+			"state": "30 seconds in",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/timer-running.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/timer-running.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		},
+		{
+			"id": "today-toast",
+			"route": "/",
+			"state": "A habit just done, with the undo toast",
+			"data": "sample",
+			"now": "2026-10-14T13:00:00.000Z",
+			"files": [
+				{
+					"set": "native-en-light",
+					"file": "native-en-light/today-toast.png",
+					"width": 390,
+					"height": 844
+				},
+				{
+					"set": "native-pt-BR-dark",
+					"file": "native-pt-BR-dark/today-toast.png",
+					"width": 390,
+					"height": 844
+				}
+			]
+		}
+	]
+}

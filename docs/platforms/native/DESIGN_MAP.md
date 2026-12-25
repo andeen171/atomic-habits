@@ -32,8 +32,8 @@ the web. Everything else follows the component of the web map. The differences a
 
 ## Screens not drawn yet
 
-The phone web's version of the main screens is drawn: see the web map. The native app has no captures
-yet, so take a print of it first. Page: `Mobile / <tab>`.
+The phone web's version of the main screens is drawn: see the web map. Start from the captures of the
+Android app, in `apps/e2e/screens/native-*`. Page: `Mobile / <tab>`.
 
 | Frame ID | Canvas Name | Route / State | File | Notes |
 |---|---|---|---|---|
