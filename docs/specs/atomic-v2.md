@@ -383,7 +383,7 @@ Votes:
   - Remove the localStorage key only after that write succeeds.
   - If the legacy key reappears later (a stale v1 tab wrote it), merge it per record by `updatedAt`, union its pending keys, then remove it.
 - Web calls `navigator.storage.persist()` once after hydration (best effort). The splash stays until hydration finishes, as today.
-- **Native** keeps the expo-sqlite kv. The store receives `deviceLocales: () => getLocales().map((l) => l.languageTag)` (F, Phase 1B, `apps/native/lib/store.ts`).
+- **Native** keeps the expo-sqlite kv. The store receives `deviceLocales: () => getLocales().map((l) => l.languageTag)` (F, Phase 1B, `apps/native/lib/store.ts`). `lib/kv.ts` repeats a call that failed with the lookup race of `expo-modules-core` (`retryTransient`), so one passing failure does not make the session read-only (TTK-1528).
 
 #### 2.6.2 Split layout (`persist-layout.ts`)
 

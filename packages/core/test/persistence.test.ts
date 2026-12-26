@@ -9,6 +9,7 @@ import {
 	createIndexedDbStorage,
 	createMemoryStorage,
 	createWebStorage,
+	retryTransient,
 } from "../src/storage";
 import { createAtomicStore } from "../src/store";
 import { markAllPending, runSync } from "../src/sync-engine";
@@ -1770,6 +1771,54 @@ describe("native-like async storage (expo-sqlite kv)", () => {
 		const reloaded = storeOn(asyncKv(base));
 		await hydrated(reloaded);
 		expect(reloaded.getState().data.logs["h1:2024-01-01"]?.count).toBe(1);
+	});
+
+	test("a passing failure of one read or write does not make the session read-only (TTK-1528)", async () => {
+		const base = createMemoryStorage();
+		await writeLayout(base, {
+			data: {
+				...emptyData(),
+				logs: {
+					"h1:2025-05-05": v1Log("h1", "2025-05-05"),
+					"h1:2026-05-05": v1Log("h1", "2026-05-05"),
+				},
+			} as unknown as AtomicData,
+			dataRev: SCHEMA_REV,
+		});
+		const failed = new Set<string>();
+		const failOnce = (call: string) => {
+			if (failed.has(call)) return;
+			failed.add(call);
+			throw Object.assign(new Error("lookup race"), { code: "RACE" });
+		};
+		const native: KeyValueStorage = {
+			getItem: async (key) => {
+				failOnce(`get ${key}`);
+				return base.getItem(key);
+			},
+			setItem: async (key, value) => {
+				failOnce(`set ${key}`);
+				await base.setItem(key, value);
+			},
+			removeItem: async (key) => base.removeItem(key),
+		};
+		const isRace = (error: unknown) => (error as { code?: string }).code === "RACE";
+		const store = storeOn(retryTransient(native, isRace));
+		await hydrated(store);
+		expect(failed.has(`get ${slice("logs:2025")}`)).toBe(true);
+		expect(store.getState()).toMatchObject({ persistError: null, partial: false });
+		expect(Object.keys(store.getState().data.logs).sort()).toEqual([
+			"h1:2025-05-05",
+			"h1:2026-05-05",
+		]);
+
+		store.getState().actions.setCount("h1", "2026-05-06", 1);
+		await store.flush();
+		expect(failed.has(`set ${slice("logs:2026")}`)).toBe(true);
+		expect(store.getState().persistError).toBeNull();
+		const reloaded = storeOn(asyncKv(base));
+		await hydrated(reloaded);
+		expect(reloaded.getState().data.logs["h1:2026-05-06"]?.count).toBe(1);
 	});
 });
 
