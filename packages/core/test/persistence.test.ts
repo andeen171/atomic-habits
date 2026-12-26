@@ -1778,6 +1778,16 @@ describe("native-like async storage (expo-sqlite kv)", () => {
 		await writeLayout(base, {
 			data: {
 				...emptyData(),
+				habits: {
+					h1: {
+						...v1Habit("h1"),
+						emojiAuto: false,
+						goalHistory: [],
+						levelUp: null,
+						tracker: null,
+						lang: null,
+					},
+				},
 				logs: {
 					"h1:2025-05-05": v1Log("h1", "2025-05-05"),
 					"h1:2026-05-05": v1Log("h1", "2026-05-05"),
