@@ -370,8 +370,6 @@ export const journalPtBR: Record<keyof typeof journalEn, string> = {
 	"journal.habit.contractWith": "Contrato de hábito · vale até {date} · com {partner}",
 
 	// ── Identidade: evidências e valores ──
-	"journal.evidence.count.one": "{count} evidência",
-	"journal.evidence.count.other": "{count} evidências",
 	"journal.evidence.quickPlaceholder": "O que você fez hoje que prova isso?",
 	"journal.evidence.quickLabel": "Evidência para “{identity}”",
 	"journal.evidence.added": "Evidência salva. As provas se acumulam.",

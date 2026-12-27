@@ -367,7 +367,7 @@ export function createMemoryBlobStore(): BlobStore;              // tests
 
 Votes:
 - Setup tasks never vote.
-- Journal evidence never votes; it is shown as a separate count.
+- Journal entries never vote; they are shown as a separate count.
 - Tracker habits vote through their materialized logs via `dayVotes` (§3.1).
 
 ### 2.6 Persistence and hydration (core `storage.ts`, `persist-layout.ts`, `store.ts`)
@@ -1447,7 +1447,7 @@ Rules:
   - `banners.tsx` exports `NeverMissTwiceBanner` and `FreshStartBanner` as separate components (props fixed in Phase 1B).
 - **Identity:** `routes/_app/identity.tsx` and `components/identity/{identity-card,identity-dialog}.tsx` get:
   - `<PrincipleQuote id="identity" variant="card"/>` at the top
-  - the values card, the evidence count and quick evidence
+  - the values card, the entry count and quick evidence
   - a Journal section
   - `AiSuggest identity.statement` with `SmartInput`
   - `useText` / `TranslatedText` on statements

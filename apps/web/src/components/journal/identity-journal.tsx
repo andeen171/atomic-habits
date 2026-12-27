@@ -16,7 +16,7 @@ import {
 	useToday,
 } from "@atomic/core/react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Plus, Vote } from "lucide-react";
+import { ArrowRight, NotebookPen, Plus, Vote } from "lucide-react";
 import { type FormEvent, useId, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
@@ -73,8 +73,8 @@ export function ValuesCard({ className }: { className?: string }) {
 }
 
 /**
- * The journal strip of an identity card (Annex J §1.5): the evidence count
- * (evidence never adds votes), a link to the identity's journal, the newest
+ * The journal strip of an identity card (Annex J §1.5): the entry count
+ * (entries never add votes), a link to the identity's journal, the newest
  * entry as one line, and "+ Evidence".
  */
 export function IdentityJournalStrip({
@@ -90,8 +90,8 @@ export function IdentityJournalStrip({
 		<div className="flex flex-col gap-3 border-line border-t pt-4">
 			<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
 				<p className="flex items-center gap-1.5 font-medium text-ink text-small">
-					<Vote aria-hidden="true" className="size-4 text-ink-subtle" />
-					{t.tp("journal.evidence.count", stats?.evidence ?? 0)}
+					<NotebookPen aria-hidden="true" className="size-4 text-ink-subtle" />
+					{t.tp("journal.results", stats?.entries ?? 0)}
 				</p>
 				<Link
 					to="/journal"

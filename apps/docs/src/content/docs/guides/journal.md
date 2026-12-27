@@ -28,7 +28,7 @@ timeline, so you have one place to reread everything.
 
 | Kind | Book idea | What you write | What it can do for you |
 | --- | --- | --- | --- |
-| **Evidence** | Every action is a vote for the person you wish to become (ch. 2) | Proof of an identity: something you did today | Counts as evidence on the identity card (evidence is shown separately; it never adds habit votes) |
+| **Evidence** | Every action is a vote for the person you wish to become (ch. 2) | Proof of an identity: something you did today | Counts as an entry on the identity card, like any entry linked to it (entries are shown separately; they never add habit votes) |
 | **Notice a habit** | The Habits Scorecard, pointing-and-calling (ch. 4) | A behavior, whether it helps or hurts, what you'd say out loud | "Add to my Habits Scorecard"; for a negative one, "Break this habit" opens the editor |
 | **Comeback plan** | Never miss twice (ch. 16); implementation intentions and habit stacking (ch. 5) | What got in the way, then when, where and after what you'll do it next, and the two-minute version | "Make this the habit's plan" updates the habit's cue and stack, with Undo |
 | **Comeback plan** (break habit, after a slip) | Make it invisible and difficult (ch. 7 and 14) | What triggered it, which of the five cues, how to hide the cue, what friction to add | Updates the habit's environment and friction fields |

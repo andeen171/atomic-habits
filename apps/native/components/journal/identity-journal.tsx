@@ -1,4 +1,4 @@
-import { ArrowRight, Plus, Vote } from "@/components/icons";
+import { ArrowRight, NotebookPen, Plus, Vote } from "@/components/icons";
 import { Sheet } from "@/components/sheet/sheet";
 import { Button } from "@/components/ui/button";
 import { PressableScale } from "@/components/ui/pressable-scale";
@@ -44,8 +44,8 @@ export function writeEvidence(identityId: string): void {
 }
 
 /**
- * The journal strip of an identity card (Annex J §1.5): the evidence count
- * (evidence never adds votes), a link to the identity's journal, the newest
+ * The journal strip of an identity card (Annex J §1.5): the entry count
+ * (entries never add votes), a link to the identity's journal, the newest
  * entry as one line, and "+ Evidence" (a one-line sheet). Owner: T3.
  */
 export function IdentityJournalStrip({
@@ -63,9 +63,9 @@ export function IdentityJournalStrip({
 		<View style={styles.strip}>
 			<View style={styles.stripTop}>
 				<View style={styles.count}>
-					<Vote size={16} color={colors.textSubtle} strokeWidth={2} />
-					<Text variant="small" weight="medium" testID={`identity-evidence-${identity.id}`}>
-						{t.tp("journal.evidence.count", stats?.evidence ?? 0)}
+					<NotebookPen size={16} color={colors.textSubtle} strokeWidth={2} />
+					<Text variant="small" weight="medium" testID={`identity-entries-${identity.id}`}>
+						{t.tp("journal.results", stats?.entries ?? 0)}
 					</Text>
 				</View>
 				<PressableScale
