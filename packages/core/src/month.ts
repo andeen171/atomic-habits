@@ -1,3 +1,4 @@
+import { unitForCount } from "./content";
 import {
 	type DayKey,
 	type MonthKey,
@@ -655,14 +656,14 @@ function unitWord(habit: Habit, t: Translator): string | null {
 	return word ?? (own || null);
 }
 
-/** "310 pages", "6,600 words", "12 glasses", "31": an amount in the habit's unit. */
+/** "310 pages", "6,600 words", "12 glasses", "1 glass", "31": an amount in the habit's unit. */
 export function monthAmount(habit: Habit, count: number, t: Translator): string {
 	const config = knownTracker(habit);
 	const kind = config?.enabled !== false ? trackerUnitKind(habit) : null;
 	if (kind && kind !== "value") return t.tp(`tracker.unit.${kind}` as PluralKey, count);
 	const unit = unitWord(habit, t);
 	// Habits without a unit count times ("13 times to go", "1 time ahead of pace").
-	return unit ? `${t.number(count)} ${unit}` : t.tp("common.times", count);
+	return unit ? `${t.number(count)} ${unitForCount(unit, count)}` : t.tp("common.times", count);
 }
 
 /** "October" / "outubro": the month's name for a sentence. */

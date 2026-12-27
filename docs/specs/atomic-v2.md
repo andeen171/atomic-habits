@@ -2228,6 +2228,7 @@ Deliberate departures from the text above, as built in Phases 1–3. Each one wa
 
 - pt-BR `month.paceHint` reads "+{amount}/dia garante {month}" and `insights.monthsWon` reads "Meses conquistados" (§7 has "vence" / "Meses vencidos", which also read as "expires" / "expired"). `test/content.test.ts` pins the new values.
 - `monthAmount` counts times for habits without a unit ("1 time ahead of pace", "11 / 15 times"), not a bare number.
+- `monthAmount` writes 1 with the singular of the units the templates and the sample data store ("+1 glass/day wins October"), from `unitForCount` in `content.ts`. A unit the person typed has one form, so it stays as typed.
 - The break-habit month strip is headed "Clean months" (`month.cleanMonths`), not "Months won". The level-up card shows its evidence once, then the Goldilocks rule (`levelUp.edge`), instead of repeating the numbers.
 - Blueprint slot titles start with a capital ("In bed"), because template text is written to fit a sentence.
 - Journal: `contractText` uses split keys (`journal.contract.text*`) so empty lines are left out; the pt-BR `journal.prompt.recovery.hide` and `journal.nudge.slip.body` differ from Annex J so they don't repeat "deixa".

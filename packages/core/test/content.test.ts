@@ -12,8 +12,10 @@ import {
 	principleLawKey,
 	principleOfTheDay,
 	principles,
+	unitForCount,
 } from "../src/content";
 import { addDays } from "../src/dates";
+import { demoPhrasePairs } from "../src/demo";
 import { FEATURES } from "../src/flags";
 import { type Locale, createTranslator, en, ptBR } from "../src/i18n";
 import { habitsEn } from "../src/i18n/v2/habits.en";
@@ -281,6 +283,31 @@ describe("template catalogue (spec §1.2, D63)", () => {
 				expect({ key: template.key, ok: parsed.success }).toEqual({ key: template.key, ok: true });
 			}
 		}
+	});
+});
+
+describe("unitForCount", () => {
+	test("the form for 1 of the catalog's units; the unit as stored for any other amount", () => {
+		expect(unitForCount("glasses", 1)).toBe("glass");
+		expect(unitForCount("copos", 1)).toBe("copo");
+		expect(unitForCount("flexões", 1)).toBe("flexão");
+		for (const count of [0, 2, 1.5]) expect(unitForCount("copos", count)).toBe("copos");
+	});
+
+	test("a unit the person typed stays as typed", () => {
+		for (const unit of ["kg", "pp", "xícaras", "laps"]) expect(unitForCount(unit, 1)).toBe(unit);
+	});
+
+	test("every unit of the templates and the sample data has its form for 1", () => {
+		const units = new Set(demoPhrasePairs().find(([en]) => en === "push-ups"));
+		expect(units.size).toBe(2);
+		for (const on of [false, true]) {
+			setFlags({ templateTrackers: on, trackerPhaseB: on, trackerPhotos: on });
+			for (const locale of LOCALES) {
+				for (const { unit } of habitTemplates(locale)) if (unit && unit !== "min") units.add(unit);
+			}
+		}
+		for (const unit of units) expect(unitForCount(unit, 1)).not.toBe(unit);
 	});
 });
 
