@@ -38,6 +38,40 @@ export function createMemoryStorage(initial: Record<string, string> = {}): KeyVa
 	};
 }
 
+/** Calls of one operation before `retryTransient` gives up. */
+const TRANSIENT_ATTEMPTS = 5;
+
+/**
+ * Repeats an operation that failed for a reason `isTransient` accepts, up to
+ * `TRANSIENT_ATTEMPTS` calls. Any other failure, and the last one, rejects as
+ * usual: a write is never reported as saved when it was not.
+ *
+ * It retries at once instead of waiting, because Android stops the timers of
+ * an app in the background, where the last save of a session runs. Repeating
+ * is safe: every operation of the contract is idempotent.
+ */
+export function retryTransient(
+	storage: KeyValueStorage,
+	isTransient: (error: unknown) => boolean,
+): KeyValueStorage {
+	const run = async <T>(operation: () => T | Promise<T>): Promise<T> => {
+		for (let attempt = 1; ; attempt++) {
+			try {
+				return await operation();
+			} catch (error) {
+				if (attempt >= TRANSIENT_ATTEMPTS || !isTransient(error)) throw error;
+			}
+		}
+	};
+	const { keys } = storage;
+	return {
+		getItem: (key) => run(() => storage.getItem(key)),
+		setItem: (key, value) => run(() => storage.setItem(key, value)),
+		removeItem: (key) => run(() => storage.removeItem(key)),
+		...(keys && { keys: (prefix: string) => run(() => keys.call(storage, prefix)) }),
+	};
+}
+
 /** The browser's localStorage, or null when it is missing or throws (private windows, sandboxes). */
 function openLocalStorage(): KeyValueStorage | null {
 	try {

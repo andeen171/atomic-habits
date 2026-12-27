@@ -18,6 +18,7 @@ CI type-checks this app on a PR and bundles only its web export, so run the expo
 - Hermes has no `crypto.subtle` (use `expo-crypto`) and no `navigator.languages` (the device locales are passed to core).
 - Reminders are rebuilt from the store: `lib/reminders.ts` cancels everything except ids that start with `timer:` and schedules again. iOS keeps 64 notifications at most, and the caps leave room for that.
 - A storage write that fails must reject. The store shows the error to the user, and a swallowed one loses data silently.
+- On Android an async call on a native object (`expo-sqlite`) can reject with `ERR_INVALID_SHARED_OBJECT_ID` while another one starts: a race in `expo-modules-core` before 58.2.0. `lib/kv.ts` repeats those calls. Async reads and writes go through it.
 - The session token lives in SecureStore, never in the key-value store.
 - `EXPO_PUBLIC_BILLING_UI=status` is the Play Store build: it shows the plan and offers no purchase. Any new billing UI must respect it.
 - Without `EXPO_PUBLIC_SERVER_URL` the sign-in asks for a server address.
