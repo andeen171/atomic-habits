@@ -28,7 +28,9 @@ export function useAppLifecycle() {
 	useEffect(() => {
 		const sub = AppState.addEventListener("change", (state) => {
 			if (state !== "active") {
-				void store.flush();
+				// After the other listeners of this event: the journal and the writing page hand
+				// their last text to the store there, and Android stops timers in the background.
+				queueMicrotask(() => void store.flush());
 				return;
 			}
 			syncController.notifyOnline();
