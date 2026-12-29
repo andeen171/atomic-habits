@@ -697,7 +697,7 @@ export function blueprintPatch(habit: Habit, field: BlueprintField, value: strin
 - **Amends H:** for a `kind: "target"` suggestion, `levelUpSuggestion` returns `null` when `measureOf(habit) ∈ {"days","threshold"}`, because tracker targets are forced to 1. Frequency suggestions still apply.
 - `LevelUpSuggestion` gains `evidence: { above: number; owed: number } | { weeksAbove: number; weeks: number }` for the evidence copy.
 - `MonthGoal` gains `canExceed: boolean = canExceedTarget(habit)`. The UI hides cap hints and extra-rep actions when it is false.
-- New: `monthPace(goal: MonthGoal, habit, today): { extraPerDay: number } | null`. It returns `neededPerDay − targetOn(today)` when the status is `behind`, `canExceed` is true and the result is > 0. Weekly habits return null.
+- New: `monthPace(goal: MonthGoal, habit, today): { extraPerDay: number } | null`. It returns `neededPerDay − targetOn(today)` when the status is `behind`, `canExceed` is true, `neededPerDay ≤ maxPerDay` and the result is > 0. Weekly habits return null.
 
 **`today-cards.ts` (new; F writes it in full, then T1):**
 
@@ -1312,6 +1312,7 @@ Section order (D36):
 
 **`MonthGoalCard`** follows the D8 states:
 - With a pace: "{remaining} to go · {neededPerDay}/day over the {daysLeft} days left".
+- With a pace above `maxPerDay`, which only days the habit isn't due can make up: "{remaining} to go · needs some free days too", never a rate.
 - `outOfReach`: "Can't be won this month — that's fine, never miss twice".
 - A months-won strip from `monthHistory`.
 
