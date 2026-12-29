@@ -569,6 +569,7 @@ export const trackersPtBR: Record<keyof typeof trackersEn, string> = {
 	"tracker.nothingToday": "Nada registrado hoje ainda.",
 	"tracker.reflect": "Refletir",
 	"tracker.attach": "Registrar no app…",
+	"tracker.attachTitle": "Registrar no app",
 	"tracker.reenable": "Reativar {tracker}",
 	"tracker.reenabled": "{tracker}: ativado de novo",
 	"tracker.switchedToSimple": "Agora com marcação simples",

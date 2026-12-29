@@ -1152,13 +1152,13 @@
 					"set": "desktop-en-light",
 					"file": "desktop-en-light/habit-attach-tracker.png",
 					"width": 1440,
-					"height": 1420
+					"height": 900
 				},
 				{
 					"set": "mobile-pt-BR-dark",
 					"file": "mobile-pt-BR-dark/habit-attach-tracker.png",
 					"width": 390,
-					"height": 1882
+					"height": 1208
 				}
 			]
 		},

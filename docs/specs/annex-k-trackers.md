@@ -903,7 +903,7 @@ useTrackerSuggestion(habit: Habit | undefined): TrackerType | null
   - cost mode and currency (slip);
   - unit, aggregate, decimals and direction (measure);
   - compare (photo).
-  - It is reused by `TrackerSettingsDialog`, which opens from the detail overflow ("Tracker settings").
+  - It is reused by `TrackerSettingsDialog`, which opens from the detail overflow: "Tracker settings", or "Log it in the app…" on a habit without a tracker. Attaching has its own title; without a suggested type it opens with nothing selected and Save disabled.
 - **Other components**:
   - `shelf.tsx` and `book-dialog.tsx`.
   - `day-entries-popover.tsx`, used by `MonthCalendar` on tracker days.
@@ -1063,6 +1063,7 @@ Tracker strings live in new files, `src/i18n/trackers.en.ts` and `trackers.pt-BR
 | tracker.fieldHint | A simple check-off, or do the habit right here — log expenses, run a timer, write. | Uma marcação simples, ou faça o hábito aqui mesmo — anote gastos, use um timer, escreva. |
 | tracker.simple / .simpleHint | Simple check-off / Tap to mark it done. | Marcação simples / Toque para marcar como feito. |
 | tracker.settings | Tracker settings | Ajustes do registro |
+| tracker.attach / .attachTitle | Log it in the app… / Log it in the app | Registrar no app… / Registrar no app |
 | tracker.entries / .addEntry / .editEntry | Entries / Add entry / Edit entry | Registros / Adicionar registro / Editar registro |
 | tracker.entrySaved / .entryDeleted | Logged / Entry deleted | Registrado / Registro apagado |
 | tracker.moreDetails | More details | Mais detalhes |
