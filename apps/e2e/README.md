@@ -1,7 +1,7 @@
 # e2e
 
-End-to-end tests of the apps, and versioned screenshots of every web screen, with
-[Playwright](https://playwright.dev).
+End-to-end tests of the apps and versioned screenshots of every web screen, with
+[Playwright](https://playwright.dev), and screenshots of the Android app.
 
 ```bash
 bun install
@@ -66,4 +66,50 @@ capture, and it is best to take all the pictures again on the same machine.
 
 Not captured, because the local server has no email, Google sign-in, billing or AI model: password
 reset, email confirmation, the paid plan and its notices, and AI suggestions. The sample data has no
-photos, so the photo viewer is missing too. The native app is not captured.
+photos, so the photo viewer is missing too.
+
+### The Android app
+
+`screens/native-en-light` and `screens/native-pt-BR-dark` have every screen of the Android app that
+needs no account. `screens/native-manifest.json` describes them like `manifest.json` does the web. A
+screen that exists on both has the same `id`, so `native-en-light/today.png` and
+`mobile-en-light/today.png` show the same thing: same sample data, same day, same 390 px width.
+
+They come from the standalone APK (package `dev.andeen.atomic`) on an Android emulator, driven by
+`agent-device`. `bun capture` does not touch them, and CI does not take them.
+
+1. Install the APK of the `android-preview` release on an emulator with nothing else on it. **The
+   capture erases the app's data.** The current pictures are from `atomic-a3b8f91.apk`, on a Pixel 7
+   with Android 16 (API 36).
+2. Run, in `apps/e2e`, with `adb` in the `PATH`:
+
+   ```bash
+   AGENT_DEVICE=<path to agent-device> bun capture/native.ts native-en-light
+   AGENT_DEVICE=<path to agent-device> bun capture/native.ts native-pt-BR-dark
+   ```
+
+   Each set takes about 40 minutes. To take some screens only, add a regular expression for the ids:
+   `bun capture/native.ts native-en-light '^habit-'`.
+3. Look at every picture. The cards of the app can stop on top of each other after a launch: take
+   that screen again, or accept it as what the app shows.
+
+`capture/native.ts` has the list of screens and the taps that lead to each. While it runs, the
+emulator has a window 390 dp wide, the clock of the web captures, the language and the theme of the
+set, and a status bar without notifications. The window has 2 px per dp and the picture is scaled
+down to 390 px, because at 1 px per dp the app cuts the last word of some texts. One case is left:
+`not-found` in Portuguese says "Página não encontrada" at the emulator's own size. For a page, the
+window grows until nothing scrolls, up to 2,350 dp; a taller page is several shots joined. The app
+opens once to measure a page and once more to take the picture. At the end, the window, the clock and
+the status bar go back to normal; the language and the theme stay as they were in the last set. The
+animations stay on, because with them off the cards of Today overlap. For the same reason the script
+folds and opens the principle card of Today, which puts the cards back in place.
+
+When the app opens with "Atomic couldn't save on this device", the script says so and opens it again.
+
+What differs from the web set:
+
+- `palette`, `shortcuts` and `habits-archived-empty` do not exist on the phone app.
+- `auth-error` and everything after signing in need a server.
+- `habit-day-entries`, `identity-menu`, `identity-evidence`, `journal-filter-habit` and
+  `settings-demo` exist only here.
+- The emulator has a hardware keyboard, so the on-screen one never shows.

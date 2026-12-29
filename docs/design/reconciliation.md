@@ -12,7 +12,8 @@ the state of each. The sets and how to take them again: [apps/e2e/README.md](../
 - `mobile-en-light` only has the main screens. For the others, compare with `mobile-pt-BR-dark`: the
   text changes, the layout and the colors do not. For the same text, take your own print:
   `bun dev:web`, "Explore with sample data", the clock fixed on that day, full page.
-- The native app has no captures.
+- `native-en-light` and `native-pt-BR-dark` have the screens of the Android app, with the same ids and
+  the same sample day.
 
 Put the frame's export and the print side by side, at the same scale.
 
