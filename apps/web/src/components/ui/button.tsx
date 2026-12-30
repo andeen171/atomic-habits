@@ -4,7 +4,7 @@ import { type VariantProps, cva } from "class-variance-authority";
 import type { ComponentProps } from "react";
 
 export const buttonVariants = cva(
-	"inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-[background-color,color,border-color,box-shadow,transform] duration-(--atomic-duration-fast) active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
+	"inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-[background-color,color,border-color,box-shadow,transform] duration-(--atomic-duration-fast) active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
 	{
 		variants: {
 			variant: {
@@ -12,7 +12,7 @@ export const buttonVariants = cva(
 				secondary:
 					"border border-line bg-surface text-ink shadow-card hover:border-line-strong hover:bg-hover",
 				ghost: "text-ink-muted hover:bg-hover hover:text-ink",
-				soft: "bg-accent-soft text-accent-text hover:bg-accent-soft/80",
+				soft: "bg-sunken text-ink hover:bg-line",
 				destructive: "bg-danger text-surface hover:bg-danger/90",
 				"destructive-ghost": "text-danger hover:bg-danger-soft",
 				link: "h-auto rounded-sm px-0 text-accent-text underline-offset-4 hover:underline active:scale-100",
