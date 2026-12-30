@@ -133,7 +133,9 @@ Tablet / mid widths (768–1023px) on web: collapsed icon sidebar.
 - **HabitRing** — circular progress ring (stroke ~3px at 44px) in the habit's
   `fill` color over a `soft` track, emoji centered. Done → filled disc in habit
   color with a check in its readable `on` color (white or ink); partial → arc; skipped → dashed track; break
-  habits → shield style (clean = soft fill, slipped = danger outline).
+  habits → shield style (clean = soft fill, slipped = danger outline) with a
+  shield badge at the bottom right: `success` while clean, `danger` after a slip.
+  44px in a habit row on both apps.
   Accessible label: "Read 10 pages, 3 of 10 pages" / role checkbox|button.
 - **HabitRow** (Today) — ring (tap = log; on a tracker habit, tap opens the
   tracker), name, secondary line (progress label via `progressLabel`, the
@@ -206,11 +208,23 @@ Tablet / mid widths (768–1023px) on web: collapsed icon sidebar.
   accent + border colors), serif title, body, primary CTA.
 - **Sheet / Dialog** — mobile: bottom sheets with grabber, `xxl` radius;
   desktop: centered dialogs (max 560px) with `xl` radius; both with scrim.
-- **SegmentedControl, Chips, Switch, TextField, Button** (primary = accent
-  fill; secondary = surface + border; ghost; destructive), all with visible
-  focus rings on web.
-- **Toast** — bottom-center (mobile) / bottom-right (desktop), with Undo for
-  deletes/archives.
+- **Button** — pill with a semibold label: primary = accent fill; secondary =
+  surface + border; soft = `sunken` fill with plain text; ghost; destructive.
+  On a solid `sunken` surface use secondary: soft disappears there. Heights
+  follow the platform:
+
+  | Size | Web | Native |
+  |---|---|---|
+  | lg | 48 | 54 |
+  | md | 40 | 46 |
+  | sm | 32 | 36 |
+
+- **SegmentedControl** — a `sunken` pill with a pill thumb.
+- **Chips, Switch, TextField**. These and the controls above have visible focus
+  rings on web.
+- **Toast** — inverted surface: `text` as the background, and the other scheme's
+  palette for what is inside. Bottom-center (mobile) / bottom-right (desktop),
+  with Undo for deletes/archives.
 
 ## 5. Screens
 

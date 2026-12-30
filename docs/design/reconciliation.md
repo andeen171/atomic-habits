@@ -53,23 +53,25 @@ Don't chase these:
 The design draws what each app does today. These are for the owner to decide, not to fix in a
 reconciliation.
 
+One difference is decided, not open: button heights follow the platform, 48, 40 and 32 on the web and
+54, 46 and 36 on native ([docs/design.md](../design.md#4-core-components-both-platforms)).
+
 ### Web and native
 
 | What | Web | Native |
 |---|---|---|
-| Button heights | 48, 40, 32, medium weight | 54, 46, 36, semibold |
-| Soft button | Accent tint | `sunken`; also has an ink variant |
+| Button | Has `destructive-ghost` and `link` | Has `ink` |
 | Chip | 32, muted text when off | 36 or 30, full text |
 | Switch | 40×24 | 50×30 |
-| Segmented control | Pill, width of the label | Radius `md`, equal widths |
+| Segmented control | Width of the labels; two columns when they don't fit | Fills the row; scrolls sideways when they don't fit |
 | Text field | 44, with a border | 48, border only on focus or error |
-| Habit ring | 44, plain inside, no badge on break habits | 46, tinted inside, shield badge on break habits |
+| Habit ring | Plain inside | Tinted inside |
 | Missed day in the ring | Faded | Not faded |
 | Streak chip | 24, dark text, flame tinted at 25% | 26, colored bold text, solid flame |
 | Week strip | Inside a card, selected day sunken | No card, selected day on `surface` with a dot |
 | Principle of the day | Hidden with a crossed eye | Folded with a chevron |
 | Banner | Radius `xl`, 36 disc | Radius `lg`, 32 disc |
-| Toast | `surface` | Inverted |
+| Toast | Second line in muted text, no icon on a plain one | One line, always an icon |
 | Sheet grabber | 40×4 | 38×5 |
 | Tab bar | 64, accent icon, count badges | 62, ink icon and a dot, no badges |
 | Large text sizes | Mostly `typeScale` | 48, 36, 26, 20 and 16, outside `typeScale` |
@@ -80,5 +82,4 @@ reconciliation.
 |---|---|
 | Dialogs up to 560px | The web has three widths: 420, 560 and 720 |
 | The principle's eyebrow is "From the book" | Today says "Principle of the day"; "From the book" is on the quote cards |
-| Break habits use a shield in the ring | Only native draws one; the web tells them apart by fill and outline |
 | Display sizes come from `typeScale` | The web also sets 24, 26, 28, 30, 36 and 48 by hand |
