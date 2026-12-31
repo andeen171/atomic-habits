@@ -12,7 +12,9 @@ test("attaches a tracker only after one is picked", async ({ page }) => {
 	await expect(dialog.getByRole("radio", { checked: true })).toHaveCount(0);
 	await expect(save).toBeDisabled();
 
-	await dialog.getByRole("radio", { name: /^Number log/ }).check({ force: true });
+	// The radio is a 1px box under its card: people click the card.
+	await dialog.getByText("Number log", { exact: true }).click();
+	await expect(dialog.getByRole("radio", { name: /^Number log/ })).toBeChecked();
 	await save.click();
 	await expect(dialog).toBeHidden();
 	await expect(page.getByRole("heading", { name: "Number log" })).toBeVisible();
