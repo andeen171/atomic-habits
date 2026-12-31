@@ -12,7 +12,9 @@ test("attaches a tracker only after one is picked", async ({ page }) => {
 	await expect(dialog.getByRole("radio", { checked: true })).toHaveCount(0);
 	await expect(save).toBeDisabled();
 
-	await dialog.getByRole("radio", { name: /^Number log/ }).check({ force: true });
+	// The radio is a 1px box under its card: people click the card.
+	await dialog.getByText("Number log", { exact: true }).click();
+	await expect(dialog.getByRole("radio", { name: /^Number log/ })).toBeChecked();
 	await save.click();
 	await expect(dialog).toBeHidden();
 	await expect(page.getByRole("heading", { name: "Number log" })).toBeVisible();
@@ -44,4 +46,17 @@ test("logs an expense, which completes the habit", async ({ page }) => {
 	await expect(entries.getByRole("button", { name: /\$12\.50/ })).toHaveCount(0);
 	await page.getByRole("link", { name: /^Today/ }).click();
 	await expect(page.getByText("1 of 10 done")).toBeVisible();
+});
+
+test("says that logging a habit to break is a slip", async ({ page }) => {
+	await openSample(page);
+	await page.goto("/#/habits/demo-habit-doomscroll");
+	await expect(page.getByText("Logging here counts as a slip.")).toBeVisible();
+	await expect(page.getByText("This habit is done when you log it here.")).toHaveCount(0);
+
+	await page.goto("/#/habits/new?kind=break");
+	await page.getByRole("radio", { name: "Quick" }).click();
+	await expect(page.getByRole("radio", { name: /^Simple check-off/ })).toBeVisible();
+	await expect(page.getByText("Tap only if you slip.")).toBeVisible();
+	await expect(page.getByText("Tap to mark it done.")).toHaveCount(0);
 });

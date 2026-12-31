@@ -13,6 +13,7 @@ export const trackersPtBR: Record<keyof typeof trackersEn, string> = {
 		"Uma marcação simples, ou faça o hábito aqui mesmo — anote gastos, use um timer, escreva.",
 	"tracker.simple": "Marcação simples",
 	"tracker.simpleHint": "Toque para marcar como feito.",
+	"tracker.simpleHintBreak": "Toque só se tiver uma recaída.",
 	"tracker.settings": "Ajustes do registro",
 	"tracker.entries": "Registros",
 	"tracker.entry": "Registro",
@@ -28,6 +29,7 @@ export const trackersPtBR: Record<keyof typeof trackersEn, string> = {
 	"tracker.noEntries": "Nada registrado neste período.",
 	"tracker.noEntriesDay": "Nada registrado neste dia.",
 	"tracker.strictHint": "Este hábito é concluído quando você registra aqui.",
+	"tracker.strictHintBreak": "Registrar aqui conta como recaída. Dias sem recaída são livres.",
 	"tracker.startsToday": "O registro começa hoje. Seu histórico até aqui continua como está.",
 	"tracker.unknown":
 		"Este hábito usa um registro de uma versão mais nova do Atomic. Atualize o app para registrar.",

@@ -20,6 +20,7 @@ export const trackersEn = {
 		"A simple check-off, or do the habit right here — log expenses, run a timer, write.",
 	"tracker.simple": "Simple check-off",
 	"tracker.simpleHint": "Tap to mark it done.",
+	"tracker.simpleHintBreak": "Tap only if you slip.",
 	"tracker.settings": "Tracker settings",
 	"tracker.entries": "Entries",
 	"tracker.entry": "Entry",
@@ -35,6 +36,7 @@ export const trackersEn = {
 	"tracker.noEntries": "Nothing logged in this period.",
 	"tracker.noEntriesDay": "Nothing logged this day.",
 	"tracker.strictHint": "This habit is done when you log it here.",
+	"tracker.strictHintBreak": "Logging here counts as a slip. Days without one are clean.",
 	"tracker.startsToday": "Tracking starts today. Your history so far stays as it is.",
 	"tracker.unknown":
 		"This habit uses a tracker from a newer version of Atomic. Update the app to log it.",
