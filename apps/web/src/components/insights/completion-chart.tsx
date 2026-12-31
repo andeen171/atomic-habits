@@ -24,12 +24,21 @@ export function CompletionChart({ series }: { series: Point[] }) {
 	const barW = Math.max(2, Math.min(18, band * 0.62));
 	const cx = (i: number) => PAD.left + band * i + band / 2;
 
-	const areaPath = (() => {
-		if (!asArea || !n) return { line: "", area: "" };
-		const pts = series.map((p, i) => `${cx(i).toFixed(1)},${y(p.ratio).toFixed(1)}`);
-		const line = `M${pts.join("L")}`;
-		return { line, area: `${line}L${cx(n - 1)},${y(0)}L${cx(0)},${y(0)}Z` };
-	})();
+	// One piece per run of days with a habit due: a day with nothing due is a gap, not 0%.
+	const areaPath = { line: "", area: "" };
+	for (let i = 0, start = 0; asArea && i <= n; i++) {
+		if (series[i]?.due) continue;
+		if (i > start) {
+			const pts = series
+				.slice(start, i)
+				.map((p, k) => `${cx(start + k).toFixed(1)},${y(p.ratio).toFixed(1)}`);
+			const run = `M${pts.join("L")}`;
+			// `h0` with the round cap draws a run of a single day as a dot.
+			areaPath.line += `${run}h0`;
+			areaPath.area += `${run}V${y(0)}H${cx(start)}Z`;
+		}
+		start = i + 1;
+	}
 
 	const activePoint = active != null ? series[active] : undefined;
 	const labelIdx = n ? [0, Math.floor((n - 1) / 2), n - 1] : [];
@@ -83,6 +92,7 @@ export function CompletionChart({ series }: { series: Point[] }) {
 								stroke="var(--accent)"
 								strokeWidth={2}
 								strokeLinejoin="round"
+								strokeLinecap="round"
 							/>
 							{activePoint && active != null ? (
 								<>
@@ -94,14 +104,16 @@ export function CompletionChart({ series }: { series: Point[] }) {
 										stroke="var(--text-subtle)"
 										strokeWidth={1}
 									/>
-									<circle
-										cx={cx(active)}
-										cy={y(activePoint.ratio)}
-										r={4.5}
-										fill="var(--accent)"
-										stroke="var(--surface)"
-										strokeWidth={2}
-									/>
+									{activePoint.due ? (
+										<circle
+											cx={cx(active)}
+											cy={y(activePoint.ratio)}
+											r={4.5}
+											fill="var(--accent)"
+											stroke="var(--surface)"
+											strokeWidth={2}
+										/>
+									) : null}
 								</>
 							) : null}
 						</>
