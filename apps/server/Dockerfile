@@ -20,6 +20,8 @@ WORKDIR /app
 # server never loads React: `@atomic/core` keeps it behind `@atomic/core/react`
 # (core's `core-imports.test.ts` guards that).
 COPY package.json bun.lock bunfig.toml ./
+# bun reads every patch in package.json, also those of packages it skips here.
+COPY patches patches/
 COPY packages/core/package.json packages/core/
 COPY apps/server/package.json apps/server/
 RUN bun install --frozen-lockfile --production --ignore-scripts --omit peer --filter server

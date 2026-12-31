@@ -86,14 +86,6 @@ const sheet = (
 	extra: Partial<NativeScreen> = {},
 ) => page(id, route, { open, layer: true, ...extra });
 
-/** Today's banners land at a different height on each launch. Folding the principle puts them in place. */
-const settled: Step[] = [
-	press("principle-hide"),
-	["wait", "stable"],
-	press("principle-show"),
-	["wait", "stable"],
-];
-
 const NATIVE: NativeScreen[] = [
 	...onboarding,
 	...["today", "habits", "tasks", "you", "journal", "identity", "insights", "scorecard"].map(
@@ -104,17 +96,12 @@ const NATIVE: NativeScreen[] = [
 		open: () => [press("editor-next"), press("editor-next")],
 	}),
 
-	page("today-level-up", "", { now: "2026-11-03T10:00:00-03:00", open: () => settled }),
-	page("today-month-behind", "", { now: "2026-10-28T10:00:00-03:00", open: () => settled }),
+	page("today-level-up", "", { now: "2026-11-03T10:00:00-03:00" }),
+	page("today-month-behind", "", { now: "2026-10-28T10:00:00-03:00" }),
 
-	page("today", "", { open: () => settled }),
+	page("today", ""),
 	page("today-past-day", "", {
-		open: (t) => [
-			...settled,
-			press("week-day-2026-10-13"),
-			["wait", "text", t.t("today.backToToday")],
-			...settled,
-		],
+		open: (t) => [press("week-day-2026-10-13"), ["wait", "text", t.t("today.backToToday")]],
 	}),
 	sheet("today-habit-menu", "", () => [hold(`habit-row-${habitId("water")}`)]),
 	sheet("create-sheet", "", () => [press("tab-create")]),
@@ -274,7 +261,7 @@ const NATIVE: NativeScreen[] = [
 		layer: true,
 		moving: true,
 		dirty: true,
-		open: () => [...settled, hold(`habit-row-${habitId("expenses")}`), press("action-none")],
+		open: () => [hold(`habit-row-${habitId("expenses")}`), press("action-none")],
 	}),
 ];
 

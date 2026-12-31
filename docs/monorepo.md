@@ -20,6 +20,7 @@ backup, billing and the AI beta.
 ├── docs/             internal docs (this folder), routed by README.md
 ├── .github/workflows CI, Android APK, Play Store bundle, Tauri desktop
 ├── .claude/ .agents/ .codex/  agent skills and hooks (see AGENTS.md)
+├── patches/          fixes to dependencies, applied by `bun install` (see stack.md)
 ├── bunfig.toml       hoisted node_modules (required by React Native / Metro)
 ├── turbo.json        task pipeline
 └── biome.json        lint + format rules (tabs, 100 columns)
