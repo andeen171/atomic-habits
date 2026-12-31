@@ -13,13 +13,13 @@ the web. Everything else follows the component of the web map. The differences a
 
 | Frame ID | Canvas Name | Route / State | File | Notes |
 |---|---|---|---|---|
-| `Xj6Af` (lib) | Native/Button | variant: primary, secondary, ghost, destructive, soft, ink; size: lg, md, sm | `components/ui/button.tsx` | |
+| `Xj6Af` (lib) | Native/Button | variant: primary, secondary, ghost, destructive, soft, ink; size: lg, md, sm | `components/ui/button.tsx` | Heights 36, 46 and 54. Same looks as UI/Button, which is shorter |
 | `C32fd` (lib) | Native/Chip | state: selected, idle; size: md, sm | `components/ui/chip.tsx` | |
 | `uuia3` (lib) | Native/Switch | state: on, off | `components/ui/switch.tsx` | |
-| `J4mnkq` (lib) | Native/SegmentedControl | | `components/ui/segmented-control.tsx` | |
+| `J4mnkq` (lib) | Native/SegmentedControl | | `components/ui/segmented-control.tsx` | Pill, as on the web |
 | `l7ACr` (lib) | Native/TextField | state: filled, focus, error | `components/ui/text-field.tsx` | |
 | `f23GDK` (lib) | Native/StatTile | | `components/ui/stat-tile.tsx` | |
-| `R5Pa0S` (lib) | Native/HabitRing | state: pending, partial, done, over, missed, skipped, clean, slipped | `components/habit/habit-ring.tsx` | |
+| `R5Pa0S` (lib) | Native/HabitRing | state: pending, partial, done, over, missed, skipped, clean, slipped | `components/habit/habit-ring.tsx` | 44px, the size of the web row |
 | `I7GDc3` (lib) | Native/HabitRow | state: due, done | `components/habit/habit-row.tsx` | |
 | `T220l` (lib) | Native/WeekStrip | | `components/today/week-strip.tsx` | |
 | `AEZKt` (lib) | Native/PrincipleCard | | `components/today/principle-card.tsx` | |

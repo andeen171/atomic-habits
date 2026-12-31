@@ -7791,7 +7791,7 @@
                                   "fill": "$--on-accent",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-small",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-small",
                                   "content": "New habit"
                                 },
@@ -7874,7 +7874,7 @@
                                   "fill": "$--text",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-small",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-small",
                                   "content": "Edit plan"
                                 },
@@ -7931,7 +7931,7 @@
                                   "fill": "$--text-muted",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-small",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-small",
                                   "content": "Not now"
                                 },
@@ -7955,7 +7955,7 @@
                               "id": "eJCEu",
                               "name": "soft sm",
                               "height": 32,
-                              "fill": "$--accent-soft",
+                              "fill": "$--sunken",
                               "cornerRadius": "$--radius-full",
                               "reusable": {
                                 "variant": "soft",
@@ -7980,16 +7980,16 @@
                                   "height": 16,
                                   "library": "lucide",
                                   "icon": "plus",
-                                  "fill": "$--accent-text"
+                                  "fill": "$--text"
                                 },
                                 {
                                   "type": "text",
                                   "id": "FMjNv",
                                   "name": "label",
-                                  "fill": "$--accent-text",
+                                  "fill": "$--text",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-small",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-small",
                                   "content": "Fill next"
                                 },
@@ -8004,7 +8004,7 @@
                                   "height": 16,
                                   "library": "lucide",
                                   "icon": "arrow-right",
-                                  "fill": "$--accent-text"
+                                  "fill": "$--text"
                                 }
                               ]
                             },
@@ -8047,7 +8047,7 @@
                                   "fill": "$--surface",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-small",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-small",
                                   "content": "Delete"
                                 },
@@ -8104,7 +8104,7 @@
                                   "fill": "$--danger",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-small",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-small",
                                   "content": "Delete"
                                 },
@@ -8156,7 +8156,7 @@
                                   "fill": "$--accent-text",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-small",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-small",
                                   "content": "See all"
                                 },
@@ -8220,7 +8220,7 @@
                                   "fill": "$--on-accent",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "New habit"
                                 },
@@ -8303,7 +8303,7 @@
                                   "fill": "$--text",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "Edit plan"
                                 },
@@ -8360,7 +8360,7 @@
                                   "fill": "$--text-muted",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "Not now"
                                 },
@@ -8384,7 +8384,7 @@
                               "id": "fSpL5",
                               "name": "soft md",
                               "height": 40,
-                              "fill": "$--accent-soft",
+                              "fill": "$--sunken",
                               "cornerRadius": "$--radius-full",
                               "reusable": {
                                 "variant": "soft",
@@ -8409,16 +8409,16 @@
                                   "height": 18,
                                   "library": "lucide",
                                   "icon": "plus",
-                                  "fill": "$--accent-text"
+                                  "fill": "$--text"
                                 },
                                 {
                                   "type": "text",
                                   "id": "pA0xy",
                                   "name": "label",
-                                  "fill": "$--accent-text",
+                                  "fill": "$--text",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "Fill next"
                                 },
@@ -8433,7 +8433,7 @@
                                   "height": 18,
                                   "library": "lucide",
                                   "icon": "arrow-right",
-                                  "fill": "$--accent-text"
+                                  "fill": "$--text"
                                 }
                               ]
                             },
@@ -8476,7 +8476,7 @@
                                   "fill": "$--surface",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "Delete"
                                 },
@@ -8533,7 +8533,7 @@
                                   "fill": "$--danger",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "Delete"
                                 },
@@ -8585,7 +8585,7 @@
                                   "fill": "$--accent-text",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "See all"
                                 },
@@ -8649,7 +8649,7 @@
                                   "fill": "$--on-accent",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "New habit"
                                 },
@@ -8732,7 +8732,7 @@
                                   "fill": "$--text",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "Edit plan"
                                 },
@@ -8789,7 +8789,7 @@
                                   "fill": "$--text-muted",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "Not now"
                                 },
@@ -8813,7 +8813,7 @@
                               "id": "SncQG",
                               "name": "soft lg",
                               "height": 48,
-                              "fill": "$--accent-soft",
+                              "fill": "$--sunken",
                               "cornerRadius": "$--radius-full",
                               "reusable": {
                                 "variant": "soft",
@@ -8838,16 +8838,16 @@
                                   "height": 20,
                                   "library": "lucide",
                                   "icon": "plus",
-                                  "fill": "$--accent-text"
+                                  "fill": "$--text"
                                 },
                                 {
                                   "type": "text",
                                   "id": "UAppD",
                                   "name": "label",
-                                  "fill": "$--accent-text",
+                                  "fill": "$--text",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "Fill next"
                                 },
@@ -8862,7 +8862,7 @@
                                   "height": 20,
                                   "library": "lucide",
                                   "icon": "arrow-right",
-                                  "fill": "$--accent-text"
+                                  "fill": "$--text"
                                 }
                               ]
                             },
@@ -8905,7 +8905,7 @@
                                   "fill": "$--surface",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "Delete"
                                 },
@@ -8962,7 +8962,7 @@
                                   "fill": "$--danger",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "Delete"
                                 },
@@ -9014,7 +9014,7 @@
                                   "fill": "$--accent-text",
                                   "fontFamily": "$--font-sans",
                                   "fontSize": "$--text-size-body",
-                                  "fontWeight": "500",
+                                  "fontWeight": "600",
                                   "lineHeight": "$--text-line-body",
                                   "content": "See all"
                                 },
@@ -11858,6 +11858,7 @@
                       "type": "frame",
                       "id": "rTWGs",
                       "name": "UI/Toast",
+                      "context": "Inverted surface: ink in light mode, paper in dark. Its accents come from the other mode's palette.",
                       "width": 356,
                       "effect": [
                         {
@@ -11882,9 +11883,8 @@
                         }
                       ],
                       "stroke": "$--border",
-                      "strokeWidth": 1,
                       "strokeAlignment": "inner",
-                      "fill": "$--surface",
+                      "fill": "$--text",
                       "cornerRadius": "$--radius-lg",
                       "reusable": true,
                       "gap": "$--space-3",
@@ -11906,7 +11906,7 @@
                               "id": "CqRPE",
                               "name": "title",
                               "width": "fill_container",
-                              "fill": "$--text",
+                              "fill": "$--bg",
                               "fontFamily": "$--font-sans",
                               "fontSize": "$--text-size-small",
                               "fontWeight": "500",
@@ -11919,7 +11919,7 @@
                               "id": "XwjyV",
                               "name": "description",
                               "width": "fill_container",
-                              "fill": "$--text-muted",
+                              "fill": "$--ui-inverse-muted",
                               "fontFamily": "$--font-sans",
                               "fontSize": "$--text-size-small",
                               "fontWeight": "400",
@@ -11934,7 +11934,7 @@
                           "id": "OlmWI",
                           "name": "action",
                           "height": 28,
-                          "fill": "$--accent-soft",
+                          "fill": "#00000000",
                           "cornerRadius": "$--radius-full",
                           "padding": [
                             0,
@@ -11946,7 +11946,7 @@
                               "type": "text",
                               "id": "f7wUbH",
                               "name": "actionLabel",
-                              "fill": "$--ui-ink-accent",
+                              "fill": "$--ui-inverse-accent",
                               "fontFamily": "$--font-sans",
                               "fontSize": "$--text-size-small",
                               "fontWeight": "600",
@@ -19194,6 +19194,35 @@
                                     "url": "emoji/meditation.png",
                                     "mode": "contain"
                                   }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "s2spEl",
+                                  "x": 30.28,
+                                  "y": 30.28,
+                                  "name": "badge",
+                                  "layoutPosition": "absolute",
+                                  "width": 16.72,
+                                  "height": 16.72,
+                                  "stroke": "$--surface",
+                                  "strokeWidth": 2,
+                                  "strokeAlignment": "inner",
+                                  "fill": "$--success",
+                                  "cornerRadius": "$--radius-full",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "jh2qf",
+                                      "name": "badgeIcon",
+                                      "width": 10.366399999999999,
+                                      "height": 10.366399999999999,
+                                      "library": "lucide",
+                                      "icon": "shield-check",
+                                      "fill": "$--surface"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -19236,6 +19265,35 @@
                                     "url": "emoji/meditation.png",
                                     "mode": "contain"
                                   }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "G8eeI",
+                                  "x": 30.28,
+                                  "y": 30.28,
+                                  "name": "badge",
+                                  "layoutPosition": "absolute",
+                                  "width": 16.72,
+                                  "height": 16.72,
+                                  "stroke": "$--surface",
+                                  "strokeWidth": 2,
+                                  "strokeAlignment": "inner",
+                                  "fill": "$--danger",
+                                  "cornerRadius": "$--radius-full",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "VCQsX",
+                                      "name": "badgeIcon",
+                                      "width": 10.366399999999999,
+                                      "height": 10.366399999999999,
+                                      "library": "lucide",
+                                      "icon": "shield-alert",
+                                      "fill": "$--surface"
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -19631,6 +19689,35 @@
                                     "url": "emoji/meditation.png",
                                     "mode": "contain"
                                   }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "lSTVy",
+                                  "x": 47.64,
+                                  "y": 47.64,
+                                  "name": "badge",
+                                  "layoutPosition": "absolute",
+                                  "width": 27.36,
+                                  "height": 27.36,
+                                  "stroke": "$--surface",
+                                  "strokeWidth": 2,
+                                  "strokeAlignment": "inner",
+                                  "fill": "$--success",
+                                  "cornerRadius": "$--radius-full",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "j1w7x",
+                                      "name": "badgeIcon",
+                                      "width": 16.9632,
+                                      "height": 16.9632,
+                                      "library": "lucide",
+                                      "icon": "shield-check",
+                                      "fill": "$--surface"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -19673,6 +19760,35 @@
                                     "url": "emoji/meditation.png",
                                     "mode": "contain"
                                   }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "b7WFgp",
+                                  "x": 47.64,
+                                  "y": 47.64,
+                                  "name": "badge",
+                                  "layoutPosition": "absolute",
+                                  "width": 27.36,
+                                  "height": 27.36,
+                                  "stroke": "$--surface",
+                                  "strokeWidth": 2,
+                                  "strokeAlignment": "inner",
+                                  "fill": "$--danger",
+                                  "cornerRadius": "$--radius-full",
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "wVaK1",
+                                      "name": "badgeIcon",
+                                      "width": 16.9632,
+                                      "height": 16.9632,
+                                      "library": "lucide",
+                                      "icon": "shield-alert",
+                                      "fill": "$--surface"
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -44672,8 +44788,8 @@
                                           "id": "U0EcWZ",
                                           "name": "plan",
                                           "width": "fill_container",
+                                          "layout": "vertical",
                                           "gap": "$--space-2",
-                                          "alignItems": "center",
                                           "children": [
                                             {
                                               "type": "frame",
@@ -51822,11 +51938,11 @@
                                       "type": "icon",
                                       "id": "mkkPG",
                                       "name": "voteIcon",
-                                      "width": 14,
-                                      "height": 14,
+                                      "width": 16,
+                                      "height": 16,
                                       "library": "lucide",
-                                      "icon": "vote",
-                                      "fill": "$--text-muted"
+                                      "icon": "notebook-pen",
+                                      "fill": "$--text-subtle"
                                     },
                                     {
                                       "type": "text",
@@ -51837,7 +51953,7 @@
                                       "fontSize": "$--text-size-small",
                                       "fontWeight": "500",
                                       "lineHeight": "$--text-line-small",
-                                      "content": "1 piece of evidence"
+                                      "content": "2 entries"
                                     }
                                   ]
                                 },
@@ -63237,7 +63353,7 @@
                       "width": 358,
                       "height": 40,
                       "fill": "$--sunken",
-                      "cornerRadius": "$--radius-md",
+                      "cornerRadius": "$--radius-full",
                       "reusable": true,
                       "padding": 3,
                       "children": [
@@ -63270,7 +63386,7 @@
                             }
                           ],
                           "fill": "$--ui-segment",
-                          "cornerRadius": 9,
+                          "cornerRadius": "$--radius-full",
                           "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
@@ -63293,7 +63409,7 @@
                           "name": "segment 2",
                           "width": "fill_container",
                           "height": 34,
-                          "cornerRadius": 9,
+                          "cornerRadius": "$--radius-full",
                           "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
@@ -63316,7 +63432,7 @@
                           "name": "segment 3",
                           "width": "fill_container",
                           "height": 34,
-                          "cornerRadius": 9,
+                          "cornerRadius": "$--radius-full",
                           "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
@@ -63339,7 +63455,7 @@
                           "name": "segment 4",
                           "width": "fill_container",
                           "height": 34,
-                          "cornerRadius": 9,
+                          "cornerRadius": "$--radius-full",
                           "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
@@ -63671,8 +63787,8 @@
                               "type": "frame",
                               "id": "KWnyp",
                               "name": "pending",
-                              "width": 46,
-                              "height": 46,
+                              "width": 44,
+                              "height": 44,
                               "reusable": {
                                 "state": "pending"
                               },
@@ -63684,8 +63800,8 @@
                                   "x": 0,
                                   "y": 0,
                                   "name": "disc",
-                                  "width": 46,
-                                  "height": 46,
+                                  "width": 44,
+                                  "height": 44,
                                   "fill": "$--habit-softer"
                                 },
                                 {
@@ -63694,8 +63810,8 @@
                                   "x": 0,
                                   "y": 0,
                                   "name": "track",
-                                  "width": 46,
-                                  "height": 46,
+                                  "width": 44,
+                                  "height": 44,
                                   "fill": "$--habit-soft",
                                   "innerRadius": 0.8666666666666667,
                                   "startAngle": 90,
@@ -63704,11 +63820,11 @@
                                 {
                                   "type": "rectangle",
                                   "id": "JuaKF",
-                                  "x": 11.5,
-                                  "y": 11.5,
+                                  "x": 11,
+                                  "y": 11,
                                   "name": "emoji",
-                                  "width": 23,
-                                  "height": 23,
+                                  "width": 22,
+                                  "height": 22,
                                   "fill": {
                                     "type": "image",
                                     "enabled": true,
@@ -63723,8 +63839,8 @@
                                   "y": 0,
                                   "name": "progress",
                                   "enabled": false,
-                                  "width": 46,
-                                  "height": 46,
+                                  "width": 44,
+                                  "height": 44,
                                   "fill": "$--habit",
                                   "innerRadius": 0.8666666666666667,
                                   "startAngle": 90,
@@ -63736,8 +63852,8 @@
                               "type": "frame",
                               "id": "tm18F",
                               "name": "partial",
-                              "width": 46,
-                              "height": 46,
+                              "width": 44,
+                              "height": 44,
                               "reusable": {
                                 "state": "partial"
                               },
@@ -63749,8 +63865,8 @@
                                   "x": 0,
                                   "y": 0,
                                   "name": "disc",
-                                  "width": 46,
-                                  "height": 46,
+                                  "width": 44,
+                                  "height": 44,
                                   "fill": "$--habit-softer"
                                 },
                                 {
@@ -63759,8 +63875,8 @@
                                   "x": 0,
                                   "y": 0,
                                   "name": "track",
-                                  "width": 46,
-                                  "height": 46,
+                                  "width": 44,
+                                  "height": 44,
                                   "fill": "$--habit-soft",
                                   "innerRadius": 0.8666666666666667,
                                   "startAngle": 90,
@@ -63769,11 +63885,11 @@
                                 {
                                   "type": "rectangle",
                                   "id": "p8dFW",
-                                  "x": 11.5,
-                                  "y": 11.5,
+                                  "x": 11,
+                                  "y": 11,
                                   "name": "emoji",
-                                  "width": 23,
-                                  "height": 23,
+                                  "width": 22,
+                                  "height": 22,
                                   "fill": {
                                     "type": "image",
                                     "enabled": true,
@@ -63787,8 +63903,8 @@
                                   "x": 0,
                                   "y": 0,
                                   "name": "progress",
-                                  "width": 46,
-                                  "height": 46,
+                                  "width": 44,
+                                  "height": 44,
                                   "fill": "$--habit",
                                   "innerRadius": 0.8666666666666667,
                                   "startAngle": 90,
@@ -63800,8 +63916,8 @@
                               "type": "frame",
                               "id": "Cq5qj",
                               "name": "done",
-                              "width": 46,
-                              "height": 46,
+                              "width": 44,
+                              "height": 44,
                               "reusable": {
                                 "state": "done"
                               },
@@ -63813,20 +63929,20 @@
                                   "x": 0,
                                   "y": 0,
                                   "name": "disc",
-                                  "width": 46,
-                                  "height": 46,
+                                  "width": 44,
+                                  "height": 44,
                                   "fill": "$--habit"
                                 },
                                 {
                                   "type": "path",
                                   "id": "JIbC9",
-                                  "x": 16.828333333333333,
-                                  "y": 19.042083333333334,
+                                  "x": 16.096666666666668,
+                                  "y": 18.214166666666667,
                                   "name": "check",
-                                  "width": 12.343333333333334,
-                                  "height": 8.375833333333334,
+                                  "width": 11.806666666666667,
+                                  "height": 8.011666666666668,
                                   "stroke": "$--habit-on",
-                                  "strokeWidth": 2.6,
+                                  "strokeWidth": 2.4869565217391307,
                                   "strokeLinecap": "round",
                                   "strokeLinejoin": "round",
                                   "geometry": "M5 12.5l4.5 4.5 9.5-9.5",
@@ -63843,8 +63959,8 @@
                               "type": "frame",
                               "id": "b4F3g5",
                               "name": "over",
-                              "width": 46,
-                              "height": 46,
+                              "width": 44,
+                              "height": 44,
                               "reusable": {
                                 "state": "over"
                               },
@@ -63856,20 +63972,20 @@
                                   "x": 0,
                                   "y": 0,
                                   "name": "disc",
-                                  "width": 46,
-                                  "height": 46,
+                                  "width": 44,
+                                  "height": 44,
                                   "fill": "$--habit"
                                 },
                                 {
                                   "type": "path",
                                   "id": "ECCyn",
-                                  "x": 16.828333333333333,
-                                  "y": 19.042083333333334,
+                                  "x": 16.096666666666668,
+                                  "y": 18.214166666666667,
                                   "name": "check",
-                                  "width": 12.343333333333334,
-                                  "height": 8.375833333333334,
+                                  "width": 11.806666666666667,
+                                  "height": 8.011666666666668,
                                   "stroke": "$--habit-on",
-                                  "strokeWidth": 2.6,
+                                  "strokeWidth": 2.4869565217391307,
                                   "strokeLinecap": "round",
                                   "strokeLinejoin": "round",
                                   "geometry": "M5 12.5l4.5 4.5 9.5-9.5",
@@ -63883,7 +63999,7 @@
                                 {
                                   "type": "frame",
                                   "id": "mQVVL",
-                                  "x": 28,
+                                  "x": 26,
                                   "y": -4,
                                   "name": "extra",
                                   "layoutPosition": "absolute",
@@ -63919,8 +64035,8 @@
                               "type": "frame",
                               "id": "WKSFf",
                               "name": "missed",
-                              "width": 46,
-                              "height": 46,
+                              "width": 44,
+                              "height": 44,
                               "reusable": {
                                 "state": "missed"
                               },
@@ -63932,8 +64048,8 @@
                                   "x": 0,
                                   "y": 0,
                                   "name": "disc",
-                                  "width": 46,
-                                  "height": 46,
+                                  "width": 44,
+                                  "height": 44,
                                   "fill": "$--habit-softer"
                                 },
                                 {
@@ -63942,8 +64058,8 @@
                                   "x": 0,
                                   "y": 0,
                                   "name": "track",
-                                  "width": 46,
-                                  "height": 46,
+                                  "width": 44,
+                                  "height": 44,
                                   "fill": "$--habit-soft",
                                   "innerRadius": 0.8666666666666667,
                                   "startAngle": 90,
@@ -63952,11 +64068,11 @@
                                 {
                                   "type": "rectangle",
                                   "id": "Mr8ta",
-                                  "x": 11.5,
-                                  "y": 11.5,
+                                  "x": 11,
+                                  "y": 11,
                                   "name": "emoji",
-                                  "width": 23,
-                                  "height": 23,
+                                  "width": 22,
+                                  "height": 22,
                                   "fill": {
                                     "type": "image",
                                     "enabled": true,
@@ -63971,8 +64087,8 @@
                                   "y": 0,
                                   "name": "progress",
                                   "enabled": false,
-                                  "width": 46,
-                                  "height": 46,
+                                  "width": 44,
+                                  "height": 44,
                                   "fill": "$--habit",
                                   "innerRadius": 0.8666666666666667,
                                   "startAngle": 90,
@@ -63984,8 +64100,8 @@
                               "type": "frame",
                               "id": "KU29N",
                               "name": "skipped",
-                              "width": 46,
-                              "height": 46,
+                              "width": 44,
+                              "height": 44,
                               "reusable": {
                                 "state": "skipped"
                               },
@@ -63994,27 +64110,27 @@
                                 {
                                   "type": "ellipse",
                                   "id": "O9FgbK",
-                                  "x": 2.033333333333333,
-                                  "y": 2.033333333333333,
+                                  "x": 1.944927536231884,
+                                  "y": 1.944927536231884,
                                   "name": "track",
-                                  "width": 41.93333333333333,
-                                  "height": 41.93333333333333,
+                                  "width": 40.11014492753623,
+                                  "height": 40.11014492753623,
                                   "stroke": "$--border-strong",
-                                  "strokeWidth": 3.066666666666667,
+                                  "strokeWidth": 2.9333333333333336,
                                   "strokeDash": [
-                                    3.68,
-                                    4.906666666666667
+                                    3.5200000000000005,
+                                    4.693333333333334
                                   ]
                                 },
                                 {
                                   "type": "rectangle",
                                   "id": "gBaT9",
-                                  "x": 11.5,
-                                  "y": 11.5,
+                                  "x": 11,
+                                  "y": 11,
                                   "name": "emoji",
                                   "opacity": 0.5,
-                                  "width": 23,
-                                  "height": 23,
+                                  "width": 22,
+                                  "height": 22,
                                   "fill": {
                                     "type": "image",
                                     "enabled": true,
@@ -64028,8 +64144,8 @@
                               "type": "frame",
                               "id": "AfLt9",
                               "name": "clean",
-                              "width": 46,
-                              "height": 46,
+                              "width": 44,
+                              "height": 44,
                               "reusable": {
                                 "state": "clean"
                               },
@@ -64041,18 +64157,18 @@
                                   "x": 0,
                                   "y": 0,
                                   "name": "disc",
-                                  "width": 46,
-                                  "height": 46,
+                                  "width": 44,
+                                  "height": 44,
                                   "fill": "$--habit-soft"
                                 },
                                 {
                                   "type": "rectangle",
                                   "id": "vWnWx",
-                                  "x": 11.5,
-                                  "y": 11.5,
+                                  "x": 11,
+                                  "y": 11,
                                   "name": "emoji",
-                                  "width": 23,
-                                  "height": 23,
+                                  "width": 22,
+                                  "height": 22,
                                   "fill": {
                                     "type": "image",
                                     "enabled": true,
@@ -64063,12 +64179,12 @@
                                 {
                                   "type": "frame",
                                   "id": "D4yrC",
-                                  "x": 31.52,
-                                  "y": 31.52,
+                                  "x": 30.28,
+                                  "y": 30.28,
                                   "name": "badge",
                                   "layoutPosition": "absolute",
-                                  "width": 17.48,
-                                  "height": 17.48,
+                                  "width": 16.72,
+                                  "height": 16.72,
                                   "stroke": "$--surface",
                                   "strokeWidth": 2,
                                   "strokeAlignment": "inner",
@@ -64081,8 +64197,8 @@
                                       "type": "icon",
                                       "id": "U77F6A",
                                       "name": "icon",
-                                      "width": 10.8376,
-                                      "height": 10.8376,
+                                      "width": 10.366399999999999,
+                                      "height": 10.366399999999999,
                                       "library": "lucide",
                                       "icon": "shield-check",
                                       "fill": "$--surface"
@@ -64095,8 +64211,8 @@
                               "type": "frame",
                               "id": "IqKMX",
                               "name": "slipped",
-                              "width": 46,
-                              "height": 46,
+                              "width": 44,
+                              "height": 44,
                               "reusable": {
                                 "state": "slipped"
                               },
@@ -64108,21 +64224,21 @@
                                   "x": 0,
                                   "y": 0,
                                   "name": "disc",
-                                  "width": 46,
-                                  "height": 46,
+                                  "width": 44,
+                                  "height": 44,
                                   "stroke": "$--danger",
-                                  "strokeWidth": 2.4533333333333336,
+                                  "strokeWidth": 2.346666666666667,
                                   "strokeAlignment": "inner",
                                   "fill": "$--danger-soft"
                                 },
                                 {
                                   "type": "rectangle",
                                   "id": "zxMak",
-                                  "x": 11.5,
-                                  "y": 11.5,
+                                  "x": 11,
+                                  "y": 11,
                                   "name": "emoji",
-                                  "width": 23,
-                                  "height": 23,
+                                  "width": 22,
+                                  "height": 22,
                                   "fill": {
                                     "type": "image",
                                     "enabled": true,
@@ -64133,12 +64249,12 @@
                                 {
                                   "type": "frame",
                                   "id": "b81nAV",
-                                  "x": 31.52,
-                                  "y": 31.52,
+                                  "x": 30.28,
+                                  "y": 30.28,
                                   "name": "badge",
                                   "layoutPosition": "absolute",
-                                  "width": 17.48,
-                                  "height": 17.48,
+                                  "width": 16.72,
+                                  "height": 16.72,
                                   "stroke": "$--surface",
                                   "strokeWidth": 2,
                                   "strokeAlignment": "inner",
@@ -64151,8 +64267,8 @@
                                       "type": "icon",
                                       "id": "MYkDE",
                                       "name": "icon",
-                                      "width": 10.8376,
-                                      "height": 10.8376,
+                                      "width": 10.366399999999999,
+                                      "height": 10.366399999999999,
                                       "library": "lucide",
                                       "icon": "shield-alert",
                                       "fill": "$--surface"
@@ -77896,6 +78012,23 @@
         },
         {
           "value": "#FF6B3D66",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "--ui-inverse-muted": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#A79E93",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#6A6259",
           "theme": {
             "mode": "dark"
           }

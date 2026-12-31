@@ -246,7 +246,7 @@ These states have no capture in `apps/e2e/screens/`. Take a print of the running
 
 | Frame ID | Canvas Name | Route / State | File | Notes |
 |---|---|---|---|---|
-| `Uzoq4` (lib) | UI/Button | variant: primary, secondary, ghost, soft, destructive, destructive-ghost, link; size: sm, md, lg | `components/ui/button.tsx` | |
+| `Uzoq4` (lib) | UI/Button | variant: primary, secondary, ghost, soft, destructive, destructive-ghost, link; size: sm, md, lg | `components/ui/button.tsx` | Heights 32, 40 and 48. Same looks as Native/Button, which is taller |
 | `trq7s` (lib) | UI/IconButton | variant: ghost, secondary, primary; size: sm, md, lg | `components/ui/icon-button.tsx` | |
 | `HlVMh` (lib) | UI/Input | state: empty, filled, focus, error | `components/ui/field.tsx` | |
 | `dM4mS` (lib) | UI/Switch | state: on, off | `components/ui/switch.tsx` | |
@@ -262,7 +262,7 @@ These states have no capture in `apps/e2e/screens/`. Take a print of the running
 | `bWN7v` (lib) | UI/MenuItem | tone: default, destructive, highlighted | `components/ui/menu.tsx` | |
 | `HIoiE` (lib) | UI/Menu | | `components/ui/menu.tsx` | |
 | `G1R48C` (lib) | UI/Popover | | `components/ui/popover.tsx` | |
-| `rTWGs` (lib) | UI/Toast | | `components/layout/app-toaster.tsx` | |
+| `rTWGs` (lib) | UI/Toast | | `components/layout/app-toaster.tsx` | Inverted surface: the toaster swaps in the other mode’s palette, drawn here with the inverse variables |
 | `m8MUzZ` (lib) | UI/Card | | `components/ui/card.tsx` | |
 | `IyKox` (lib) | UI/CardHeader | | `components/ui/card.tsx` | |
 | `Gozls` (lib) | UI/Notice | tone: danger, warning, info, success | `components/account/account-ui.tsx` | |
@@ -304,7 +304,7 @@ These states have no capture in `apps/e2e/screens/`. Take a print of the running
 
 | Frame ID | Canvas Name | Route / State | File | Notes |
 |---|---|---|---|---|
-| `A1dSb` (lib) | Habit/Ring | state: pending, partial, done, over, missed, skipped, clean, slipped; size: 44, 72 | `components/habit/habit-ring.tsx` | |
+| `A1dSb` (lib) | Habit/Ring | state: pending, partial, done, over, missed, skipped, clean, slipped; size: 44, 72 | `components/habit/habit-ring.tsx` | Clean and slipped carry a shield, as on native |
 | `cGiKR` (lib) | Habit/StreakChip | tone: hot, atRisk, clean, cold | `components/habit/streak-chip.tsx` | |
 | `OEKyS` (lib) | Habit/Row | layout: desktop, mobile; state: due, done | `components/habit/habit-row.tsx` | |
 | `wdUlm` (lib) | Habit/Group | | `components/today/habit-group.tsx` | |
@@ -364,7 +364,7 @@ These states have no capture in `apps/e2e/screens/`. Take a print of the running
 |---|---|---|---|---|
 | `Ye1Jq` (lib) | Today/DayProgress | state: inProgress, perfect | `components/today/day-progress.tsx` | |
 | `j2P3Be` (lib) | Today/NeverMissTwice | layout: desktop, mobile | `components/today/banners.tsx` | One habit with a plan |
-| `ytHpW` (lib) | Today/FreshStart | layout: desktop, mobile | `components/today/banners.tsx` | |
+| `ytHpW` (lib) | Today/FreshStart | layout: desktop, mobile | `components/today/banners.tsx` | On mobile the two actions stack: they do not fit in one row at 390px |
 | `VHhJs` (lib) | Today/AllDone | | `components/today/status-cards.tsx` | |
 | `EmNHd` (lib) | Today/NothingDue | | `components/today/status-cards.tsx` | |
 | `C0p4i8` (lib) | Today/Tasks | | `components/today/today-tasks.tsx` | |

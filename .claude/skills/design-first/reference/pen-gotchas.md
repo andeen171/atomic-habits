@@ -21,7 +21,8 @@ between library and leaf is in [SKILL.md](../SKILL.md). Full API: `read_skill({ 
 ## Editing
 
 - `Update` with `type` wipes the subtree. To swap a node, use `Replace`.
-- `Update(instance, {descendants})` replaces the whole map: read it, spread it, write it.
+- `Update(instance, {descendants})` replaces the whole map, and gives new ids to every child in its
+  slots. To change one node inside an instance, use its path: `Update("instanceId/atomic:nodeId", {…})`.
 - Changing the `variant` of a nested instance drops the overrides the component gave it: write them
   again.
 - An override can't be removed. `Replace` the instance.
