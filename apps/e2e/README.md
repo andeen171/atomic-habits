@@ -82,7 +82,8 @@ They come from the standalone APK (package `dev.andeen.atomic`) on an Android em
 
 1. Install the APK of the `android-preview` release on an emulator with nothing else on it. **The
    capture erases the app's data.** The current pictures are from `atomic-a3b8f91.apk`, on a Pixel 7
-   with Android 16 (API 36).
+   with Android 16 (API 36). `identity`, `today*`, `habit-meditate`, `habit-journal` and the
+   Portuguese `habit-read` are newer: `atomic-31699ea.apk` with the fix of TTK-1527 on top.
 2. Run, in `apps/e2e`, with `adb` in the `PATH`:
 
    ```bash
@@ -92,8 +93,7 @@ They come from the standalone APK (package `dev.andeen.atomic`) on an Android em
 
    Each set takes about 40 minutes. To take some screens only, add a regular expression for the ids:
    `bun capture/native.ts native-en-light '^habit-'`.
-3. Look at every picture. The cards of the app can stop on top of each other after a launch: take
-   that screen again, or accept it as what the app shows.
+3. Look at every picture.
 
 `capture/native.ts` has the list of screens and the taps that lead to each. While it runs, the
 emulator has a window 390 dp wide, the clock of the web captures, the language and the theme of the
@@ -102,9 +102,7 @@ down to 390 px, because at 1 px per dp the app cuts the last word of some texts.
 `not-found` in Portuguese says "Página não encontrada" at the emulator's own size. For a page, the
 window grows until nothing scrolls, up to 2,350 dp; a taller page is several shots joined. The app
 opens once to measure a page and once more to take the picture. At the end, the window, the clock and
-the status bar go back to normal; the language and the theme stay as they were in the last set. The
-animations stay on, because with them off the cards of Today overlap. For the same reason the script
-folds and opens the principle card of Today, which puts the cards back in place.
+the status bar go back to normal; the language and the theme stay as they were in the last set.
 
 When the app opens with "Atomic couldn't save on this device", the script says so and opens it again.
 
