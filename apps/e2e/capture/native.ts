@@ -415,7 +415,7 @@ async function capture(screen: NativeScreen, set: string, t: Translator) {
 	let png: Buffer = screen.moving ? shot() : stillFrame(screen.id);
 	if (!screen.layer) {
 		const height = await usedHeight(png);
-		// Launched again: after a resize, cards that animate their layout stay where they were.
+		// Launched again, so the page is laid out once, in its final window.
 		if (height) launch(screen, height, t);
 		png = height ? stillFrame(screen.id) : await joinedPage(png, screen.id);
 	}

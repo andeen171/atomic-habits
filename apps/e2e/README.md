@@ -82,7 +82,8 @@ They come from the standalone APK (package `dev.andeen.atomic`) on an Android em
 
 1. Install the APK of the `android-preview` release on an emulator with nothing else on it. **The
    capture erases the app's data.** The current pictures are from `atomic-a3b8f91.apk`, on a Pixel 7
-   with Android 16 (API 36).
+   with Android 16 (API 36). `identity`, `today*`, `habit-meditate`, `habit-journal` and the
+   Portuguese `habit-read` are newer: `atomic-31699ea.apk` with the fix of TTK-1527 on top.
 2. Run, in `apps/e2e`, with `adb` in the `PATH`:
 
    ```bash
