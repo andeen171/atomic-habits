@@ -478,6 +478,88 @@ describe("checkout and portal (fake Stripe)", () => {
 	});
 });
 
+describe("Pix Automático (STRIPE_PIX)", () => {
+	const PIX_ENV = {
+		...ENV,
+		STRIPE_PRICE_PRO_YEARLY: "price_yearly",
+		STRIPE_PIX: "true",
+	} as const;
+
+	test("off by default: checkout stays card-only", async () => {
+		const stripe = createFakeStripe();
+		const server = await createTestServer({ env: ENV, deps: { stripe } });
+		expect(server.config.billing?.pix).toBe(false);
+		const owner = await signUp(server.app, "Card");
+		await call(server, "billing.checkout", owner.token, { interval: "month", client: "web" });
+		const session = sessionOf(stripe, owner);
+		expect(session.payment_method_types).toEqual(["card"]);
+		expect(session.payment_method_options).toBeUndefined();
+	});
+
+	test("monthly: card or Pix, with a monthly mandate up to the price", async () => {
+		const stripe = createFakeStripe();
+		const server = await createTestServer({ env: PIX_ENV, deps: { stripe } });
+		const owner = await signUp(server.app, "PixMonth");
+		await call(server, "billing.checkout", owner.token, { interval: "month", client: "web" });
+		expect(sessionOf(stripe, owner)).toMatchObject({
+			mode: "subscription",
+			line_items: [{ price: "price_monthly", quantity: 1 }],
+			allow_promotion_codes: true,
+			payment_method_types: ["card", "pix"],
+			payment_method_options: {
+				pix: {
+					mandate_options: { amount: 990, amount_type: "maximum", payment_schedule: "monthly" },
+				},
+			},
+		});
+	});
+
+	test("yearly: a yearly mandate up to the yearly price", async () => {
+		const stripe = createFakeStripe();
+		const server = await createTestServer({ env: PIX_ENV, deps: { stripe } });
+		const owner = await signUp(server.app, "PixYear");
+		await call(server, "billing.checkout", owner.token, { interval: "year", client: "native" });
+		expect(sessionOf(stripe, owner)).toMatchObject({
+			line_items: [{ price: "price_yearly", quantity: 1 }],
+			payment_method_types: ["card", "pix"],
+			payment_method_options: {
+				pix: {
+					mandate_options: { amount: 7990, amount_type: "maximum", payment_schedule: "yearly" },
+				},
+			},
+		});
+	});
+
+	test("a price in another currency stays card-only (Pix is BRL only)", async () => {
+		const stripe = createFakeStripe([
+			{ id: "price_monthly", unit_amount: 299, currency: "usd", recurring: { interval: "month" } },
+		]);
+		const server = await createTestServer({
+			env: { ...ENV, STRIPE_PIX: "true" },
+			deps: { stripe },
+		});
+		const owner = await signUp(server.app, "Usd");
+		await call(server, "billing.checkout", owner.token, { interval: "month", client: "web" });
+		const session = sessionOf(stripe, owner);
+		expect(session.payment_method_types).toEqual(["card"]);
+		expect(session.payment_method_options).toBeUndefined();
+	});
+
+	test("an unreadable price falls back to cards instead of failing the checkout", async () => {
+		const stripe = createFakeStripe();
+		const server = await createTestServer({ env: PIX_ENV, deps: { stripe } });
+		const owner = await signUp(server.app, "Down");
+		stripe.fail["prices.retrieve"] = stripeError("connection reset", "api_connection_error", 500);
+		const response = await call(server, "billing.checkout", owner.token, {
+			interval: "month",
+			client: "web",
+		});
+		expect(response.status).toBe(200);
+		expect(sessionOf(stripe, owner).payment_method_types).toEqual(["card"]);
+		expect(server.logs.map((l) => l.line).join("\n")).not.toContain("connection reset");
+	});
+});
+
 describe("the Stripe customer id is the server's alone", () => {
 	// Regression: @better-auth/stripe declares user.stripeCustomerId as an
 	// input field, so a client could bind someone else's customer to its own

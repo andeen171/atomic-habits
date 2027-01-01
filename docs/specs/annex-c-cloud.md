@@ -133,7 +133,7 @@ Worked examples (graceDays = 14):
   - `desktop`: renders "Payment received — go back to Atomic".
 - Web: `location.assign(url)`. The return lands on `…#/account?billing=success`. Desktop opens the system browser with `tauri-plugin-opener`. Native uses `WebBrowser.openAuthSessionAsync(url, "atomic://billing")`.
 - After returning: show "Confirming your payment…" and poll `account.refresh()` every 2 s for up to 30 s (webhooks are authoritative) until `plan === "pro"`. Then show "Welcome to Pro" with confetti if `settings.celebrations`; on timeout, show "Your plan will update shortly". Desktop starts the same poll on window focus within 10 min of starting checkout.
-- Checkout session parameters: `allow_promotion_codes: true`, `locale` from `X-Atomic-Locale` (`pt-BR`/`en`), Stripe customer created lazily (`createCustomerOnSignUp: false`, for data minimization), optional `trial_period_days` from `STRIPE_TRIAL_DAYS` (default 0).
+- Checkout session parameters: `allow_promotion_codes: true`, `locale` from `X-Atomic-Locale` (`pt-BR`/`en`), Stripe customer created lazily (`createCustomerOnSignUp: false`, for data minimization), optional `trial_period_days` from `STRIPE_TRIAL_DAYS` (default 0). `payment_method_types` is `card`, plus `pix` with `STRIPE_PIX` and a BRL price, carrying a Pix Automático mandate for the interval up to the price (`amount_type: maximum`).
 - Configure the portal in the Stripe Dashboard: payment method, invoices, monthly/yearly switch, cancel at period end. Retry rules: Smart Retries for 2 weeks, then cancel.
 
 ### 1.6 AI beta
@@ -862,7 +862,7 @@ Every key below goes in both `packages/core/src/i18n/en.ts` and `pt-BR.ts`. Serv
 | `plan.upgradeMonthly` / `plan.upgradeYearly` / `plan.yearlySave` | Upgrade · {price}/month / {price}/year / Save {percent} | Assinar · {price}/mês / {price}/ano / Economize {percent} |
 | `plan.manage` | Manage billing | Gerenciar assinatura |
 | `plan.renews` / `plan.ends` / `plan.trialEnds` | Renews {date} / Pro until {date} / Trial ends {date} | Renova em {date} / Pro até {date} / O teste termina em {date} |
-| `plan.grace` | We couldn't charge your card. Update it by {date} to keep Pro. | Não conseguimos cobrar seu cartão. Atualize até {date} para manter o Pro. |
+| `plan.grace` | We couldn't collect your last payment. Update your payment method by {date} to keep Pro. | Não conseguimos receber seu último pagamento. Atualize a forma de pagamento até {date} para manter o Pro. |
 | `plan.confirming` / `plan.welcome` / `plan.pendingUpdate` | Confirming your payment… / Welcome to Pro / Your plan will update shortly. | Confirmando seu pagamento… / Boas-vindas ao Pro / Seu plano será atualizado em instantes. |
 | `plan.included` / `plan.coreFree` | Everything is included on this server. / Habits, tasks, identity, insights and sync are free forever. | Tudo está incluído neste servidor. / Hábitos, tarefas, identidade, insights e sincronização são grátis para sempre. |
 | `plan.usage.ai` / `plan.usage.translate` / `plan.usage.storage` / `plan.usage.of` | AI suggestions today / Translation today / Photo storage / {used} of {limit} | Sugestões de IA hoje / Tradução hoje / Armazenamento de fotos / {used} de {limit} |

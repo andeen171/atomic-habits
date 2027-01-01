@@ -144,7 +144,12 @@ describe("features toggle independently", () => {
 			webClientId: "web.apps.googleusercontent.com",
 			clientIds: ["web.apps.googleusercontent.com", "android.apps.googleusercontent.com"],
 		});
-		expect(config.billing).toMatchObject({ trialDays: 0, graceDays: 14, priceYearly: null });
+		expect(config.billing).toMatchObject({
+			trialDays: 0,
+			graceDays: 14,
+			priceYearly: null,
+			pix: false,
+		});
 		expect(config.ai).toMatchObject({
 			features: { suggest: true, translate: true },
 			jsonMode: "json_schema",

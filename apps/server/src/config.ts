@@ -48,6 +48,8 @@ export interface BillingConfig {
 	priceYearly: string | null;
 	trialDays: number;
 	graceDays: number;
+	/** `STRIPE_PIX`: offer Pix Automático next to cards (BRL prices only). */
+	pix: boolean;
 }
 
 export interface AiConfig {
@@ -315,6 +317,7 @@ function readGoogle(r: Reader, appWebOrigins: string[]): GoogleConfig | null {
 function readBilling(r: Reader): BillingConfig | null {
 	const trialDays = r.int("STRIPE_TRIAL_DAYS", 0, 0, 730);
 	const graceDays = r.int("BILLING_GRACE_DAYS", 14, 0, 365);
+	const pix = r.bool("STRIPE_PIX", false);
 	const on = r.feature(
 		"Billing",
 		["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_PRICE_PRO_MONTHLY"],
@@ -329,6 +332,7 @@ function readBilling(r: Reader): BillingConfig | null {
 		priceYearly: r.str("STRIPE_PRICE_PRO_YEARLY") ?? null,
 		trialDays,
 		graceDays,
+		pix,
 	};
 }
 
