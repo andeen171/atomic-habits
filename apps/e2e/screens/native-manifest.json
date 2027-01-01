@@ -365,13 +365,13 @@
 					"set": "native-en-light",
 					"file": "native-en-light/today-level-up.png",
 					"width": 390,
-					"height": 2802
+					"height": 2784
 				},
 				{
 					"set": "native-pt-BR-dark",
 					"file": "native-pt-BR-dark/today-level-up.png",
 					"width": 390,
-					"height": 2874
+					"height": 2856
 				}
 			]
 		},
@@ -428,13 +428,13 @@
 					"set": "native-en-light",
 					"file": "native-en-light/today-past-day.png",
 					"width": 390,
-					"height": 2055
+					"height": 2021
 				},
 				{
 					"set": "native-pt-BR-dark",
 					"file": "native-pt-BR-dark/today-past-day.png",
 					"width": 390,
-					"height": 2065
+					"height": 2031
 				}
 			]
 		},
