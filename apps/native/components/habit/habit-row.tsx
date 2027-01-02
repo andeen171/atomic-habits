@@ -295,7 +295,7 @@ export function HabitRow({ item, day, dimmed, first, last }: HabitRowProps) {
 	);
 }
 
-const RING = 46;
+const RING = 44;
 /** The "+1" pill's width; its hit area reaches 44pt with the slop. */
 const EXTRA_SIZE = 46;
 

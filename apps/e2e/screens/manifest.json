@@ -408,7 +408,7 @@
 					"set": "mobile-en-light",
 					"file": "mobile-en-light/today.png",
 					"width": 390,
-					"height": 2920
+					"height": 2960
 				}
 			]
 		},
@@ -1464,7 +1464,7 @@
 					"set": "mobile-pt-BR-dark",
 					"file": "mobile-pt-BR-dark/habit-new-break.png",
 					"width": 390,
-					"height": 3135
+					"height": 3167
 				}
 			]
 		},
@@ -1485,7 +1485,7 @@
 					"set": "mobile-pt-BR-dark",
 					"file": "mobile-pt-BR-dark/habit-edit.png",
 					"width": 390,
-					"height": 4534
+					"height": 4550
 				}
 			]
 		},
@@ -2535,7 +2535,7 @@
 					"set": "mobile-pt-BR-dark",
 					"file": "mobile-pt-BR-dark/settings-signed-in.png",
 					"width": 390,
-					"height": 3302
+					"height": 3342
 				}
 			]
 		},

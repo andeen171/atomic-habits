@@ -2,6 +2,7 @@ import { useHabitStyle } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import type { DayState, Habit } from "@atomic/core";
 import { motion as tokens } from "@atomic/core/theme";
+import { ShieldAlert, ShieldCheck } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import type { ComponentProps } from "react";
 
@@ -24,7 +25,7 @@ const spring = { type: "spring", ...tokens.spring } as const;
 /**
  * Circular progress in the habit's hue over a soft track, emoji centered.
  * Done → filled disc with a check; skipped → dashed track; break habits use a
- * shield style (clean = soft fill, slipped = danger outline).
+ * shield style (clean = soft fill, slipped = danger outline) with a shield badge.
  */
 export function HabitRingGraphic({
 	habit,
@@ -140,6 +141,7 @@ export function HabitRingGraphic({
 					</motion.span>
 				) : null}
 			</AnimatePresence>
+			{isBreak ? <BreakBadge slipped={slipped} size={size} /> : null}
 			{/* The accessible label already says "13/10 pages"; the pill is visual only. */}
 			<AnimatePresence initial={false}>
 				{!isBreak && extra > 0 ? (
@@ -159,6 +161,24 @@ export function HabitRingGraphic({
 					</motion.span>
 				) : null}
 			</AnimatePresence>
+		</span>
+	);
+}
+
+/** The shield of a break habit: green while clean, red with an alert after a slip. */
+function BreakBadge({ slipped, size }: { slipped: boolean; size: number }) {
+	const badge = Math.max(16, size * 0.38);
+	const Icon = slipped ? ShieldAlert : ShieldCheck;
+	return (
+		<span
+			aria-hidden="true"
+			className={cn(
+				"-right-[3px] -bottom-[3px] absolute grid place-items-center rounded-full border-2 border-surface text-surface",
+				slipped ? "bg-danger" : "bg-success",
+			)}
+			style={{ width: badge, height: badge }}
+		>
+			<Icon size={badge * 0.62} strokeWidth={2.4} />
 		</span>
 	);
 }

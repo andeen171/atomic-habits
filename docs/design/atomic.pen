@@ -634,7 +634,7 @@
                                           "fontStyle": "normal"
                                         },
                                         "atomic:hej6y": {
-                                          "content": "+1 glasses/day wins October"
+                                          "content": "+1 glass/day wins October"
                                         },
                                         "atomic:nP9Jb": {
                                           "variant": {
@@ -36956,7 +36956,7 @@
                                           "content": "Each dot is a vote"
                                         },
                                         "atomic:VufDE": {
-                                          "content": "1 piece of evidence"
+                                          "content": "2 entries"
                                         },
                                         "atomic:X8AHN5": {
                                           "enabled": true
@@ -37672,7 +37672,7 @@
                                           "content": "Each dot is a vote"
                                         },
                                         "atomic:VufDE": {
-                                          "content": "0 pieces of evidence"
+                                          "content": "1 entry"
                                         },
                                         "atomic:X8AHN5": {
                                           "enabled": true
@@ -38941,7 +38941,7 @@
                                           "content": "Each dot is a vote"
                                         },
                                         "atomic:VufDE": {
-                                          "content": "1 piece of evidence"
+                                          "content": "2 entries"
                                         },
                                         "atomic:X8AHN5": {
                                           "enabled": true
@@ -40475,7 +40475,7 @@
                                           "content": "Each dot is 4 votes"
                                         },
                                         "atomic:VufDE": {
-                                          "content": "0 pieces of evidence"
+                                          "content": "1 entry"
                                         },
                                         "atomic:X8AHN5": {
                                           "enabled": true
@@ -41422,7 +41422,7 @@
                                           "content": "Each dot is a vote"
                                         },
                                         "atomic:VufDE": {
-                                          "content": "0 pieces of evidence"
+                                          "content": "1 entry"
                                         },
                                         "atomic:X8AHN5": {
                                           "enabled": true
@@ -41978,7 +41978,7 @@
                                           "content": "Each dot is a vote"
                                         },
                                         "atomic:VufDE": {
-                                          "content": "0 pieces of evidence"
+                                          "content": "0 entries"
                                         },
                                         "atomic:rjNjF": {
                                           "layout": "vertical",
@@ -42187,7 +42187,7 @@
                                           "content": "Each dot is a vote"
                                         },
                                         "atomic:VufDE": {
-                                          "content": "0 pieces of evidence"
+                                          "content": "0 entries"
                                         },
                                         "atomic:rjNjF": {
                                           "layout": "vertical",
@@ -61378,7 +61378,7 @@
             "atomic:mode": "light"
           },
           "width": 390,
-          "height": 2920,
+          "height": 2960,
           "fill": "$atomic:--bg",
           "layout": "none",
           "clip": true,
@@ -61950,7 +61950,7 @@
                               "fontStyle": "normal"
                             },
                             "atomic:stgru": {
-                              "content": "+1 glasses/day wins October"
+                              "content": "+1 glass/day wins October"
                             },
                             "atomic:sBvvB": {
                               "variant": {
@@ -82961,7 +82961,7 @@
                                   "content": "Each dot is a vote"
                                 },
                                 "atomic:VufDE": {
-                                  "content": "1 piece of evidence"
+                                  "content": "2 entries"
                                 },
                                 "atomic:X8AHN5": {
                                   "enabled": true
@@ -83686,7 +83686,7 @@
                                   "content": "Each dot is a vote"
                                 },
                                 "atomic:VufDE": {
-                                  "content": "0 pieces of evidence"
+                                  "content": "1 entry"
                                 },
                                 "atomic:X8AHN5": {
                                   "enabled": true
@@ -84963,7 +84963,7 @@
                                   "content": "Each dot is a vote"
                                 },
                                 "atomic:VufDE": {
-                                  "content": "1 piece of evidence"
+                                  "content": "2 entries"
                                 },
                                 "atomic:X8AHN5": {
                                   "enabled": true
@@ -86506,7 +86506,7 @@
                                   "content": "Each dot is 4 votes"
                                 },
                                 "atomic:VufDE": {
-                                  "content": "0 pieces of evidence"
+                                  "content": "1 entry"
                                 },
                                 "atomic:X8AHN5": {
                                   "enabled": true
@@ -87445,7 +87445,7 @@
                                   "content": "Each dot is a vote"
                                 },
                                 "atomic:VufDE": {
-                                  "content": "0 pieces of evidence"
+                                  "content": "1 entry"
                                 },
                                 "atomic:X8AHN5": {
                                   "enabled": true
@@ -88002,7 +88002,7 @@
                                   "content": "Each dot is a vote"
                                 },
                                 "atomic:VufDE": {
-                                  "content": "0 pieces of evidence"
+                                  "content": "0 entries"
                                 },
                                 "atomic:rjNjF": {
                                   "layout": "vertical",
@@ -88203,7 +88203,7 @@
                                   "content": "Each dot is a vote"
                                 },
                                 "atomic:VufDE": {
-                                  "content": "0 pieces of evidence"
+                                  "content": "0 entries"
                                 },
                                 "atomic:rjNjF": {
                                   "layout": "vertical",

@@ -55,7 +55,7 @@ export function HabitRing({
 	count,
 	progress,
 	state,
-	size = 48,
+	size = 44,
 	onPress,
 	onLongPress,
 	disabled,

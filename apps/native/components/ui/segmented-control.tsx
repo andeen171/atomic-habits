@@ -34,7 +34,7 @@ interface Box {
 
 // pen.dev: J4mnkq "Native/SegmentedControl"
 /**
- * Segmented control with a springy sliding thumb. Segments share the free
+ * Pill segmented control with a springy sliding thumb. Segments share the free
  * space but never shrink below their label; when the labels don't fit (long
  * translations, large font scales) the row scrolls sideways instead of
  * leaking out of the track, and keeps the selected segment in view.
@@ -154,20 +154,20 @@ const useStyles = makeStyles((t) => ({
 	track: {
 		flexDirection: "row",
 		backgroundColor: t.colors.sunken,
-		borderRadius: t.radii.md,
+		borderRadius: t.radii.full,
 		padding: TRACK_PADDING,
 		minHeight: 40,
 		overflow: "hidden",
 	},
 	trackSm: { minHeight: 34 },
-	scroller: { flexGrow: 1, borderRadius: t.radii.md - TRACK_PADDING },
+	scroller: { flexGrow: 1, borderRadius: t.radii.full },
 	row: { flexGrow: 1, flexDirection: "row", alignItems: "stretch" },
 	thumb: {
 		position: "absolute",
 		top: 0,
 		bottom: 0,
 		left: 0,
-		borderRadius: t.radii.md - 3,
+		borderRadius: t.radii.full,
 		backgroundColor: t.scheme === "dark" ? t.colors.borderStrong : t.colors.surface,
 		...t.cardShadow,
 	},

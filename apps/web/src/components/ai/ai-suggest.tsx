@@ -444,7 +444,7 @@ function ErrorBlock({
 		});
 		if (billing && plan === "free" && proSuggestions) {
 			actions = (
-				<Button asChild size="sm" variant="soft">
+				<Button asChild size="sm" variant="secondary">
 					<Link to="/account" onClick={onClose}>
 						<Crown />
 						{t("ai.upgradeForMore", { count: proSuggestions })}
