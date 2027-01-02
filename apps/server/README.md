@@ -104,6 +104,7 @@ working directory automatically; the variables below are the complete list. Size
 | `STRIPE_PRICE_PRO_MONTHLY` | | Price id of Pro, monthly |
 | `STRIPE_PRICE_PRO_YEARLY` | | Price id of Pro, yearly (optional) |
 | `STRIPE_TRIAL_DAYS` | `0` | Free trial offered once per account (0–730) |
+| `STRIPE_PIX` | `false` | Offer Pix Automático next to cards (BRL prices; enable Pix in the Stripe Dashboard first) |
 | `BILLING_GRACE_DAYS` | `14` | Days a `past_due` subscription stays Pro, and how long a stale row is trusted (0–365) |
 
 **Plans and limits**
@@ -390,12 +391,22 @@ native apps are not affected.
   most hourly per user; past the grace days it no longer counts.
 - **Checkout and portal.** The apps call `billing.checkout` / `billing.portal` and open the URL;
   they never call Stripe or the plugin's `/api/auth/subscription/*` routes (404). The Stripe
-  customer is created at the first checkout, not at sign-up. Checkout is card-only, accepts
+  customer is created at the first checkout, not at sign-up. Checkout takes cards (plus Pix
+  Automático with `STRIPE_PIX`, see below), accepts
   promotion codes, uses the app language (`X-Atomic-Locale`) and offers `STRIPE_TRIAL_DAYS` once
   per account. A subscriber choosing the other interval confirms the switch in the portal. A
   subscriber on the same interval (active or trialing) or with a failed payment (`past_due`) gets
   409 `already-subscribed`: the portal is where they manage it, never a second subscription. With
   email on, an unconfirmed address gets 412 `unverified`.
+- **Pix Automático.** With `STRIPE_PIX=true` and BRL prices, checkout also offers Pix. The
+  customer scans the QR code and authorizes, in their bank app, a mandate for the chosen interval
+  (`monthly` or `yearly`) of at most the price (`amount_type: maximum`, so promotion codes fit).
+  Each renewal is debited 3 days after the bank's pre-debit notice, up to 7 with Stripe's
+  retries, inside `BILLING_GRACE_DAYS`. A revoked mandate or a failed debit makes the
+  subscription `past_due` like a failed card, and the portal takes a new Pix or a card. A Pix
+  subscriber who switches interval in the portal keeps the old mandate, so the next debit fails
+  until they update the payment method there; leave the portal's plan switch off if that is not
+  wanted. If the price can't be read at checkout, the session offers cards only.
 - **Coming back.** Stripe returns the browser to `/billing/return`: `web` is redirected to
   `returnTo` (an `APP_WEB_URL` origin only) with `billing=success|cancel|portal` added (inside the
   hash for `#/` routes); `native` opens `atomic://billing?result=…` and shows an "Open Atomic"

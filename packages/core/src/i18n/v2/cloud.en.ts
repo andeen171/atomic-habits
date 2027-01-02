@@ -118,7 +118,8 @@ export const cloudEn = {
 	"plan.renews": "Renews {date}",
 	"plan.ends": "Pro until {date}",
 	"plan.trialEnds": "Trial ends {date}",
-	"plan.grace": "We couldn't charge your card. Update it by {date} to keep Pro.",
+	"plan.grace":
+		"We couldn't collect your last payment. Update your payment method by {date} to keep Pro.",
 	"plan.confirming": "Confirming your payment…",
 	"plan.welcome": "Welcome to Pro",
 	"plan.pendingUpdate": "Your plan will update shortly.",
@@ -259,7 +260,7 @@ export const cloudEn = {
 	"plan.yearly": "Yearly plan",
 	"plan.verifyFirst": "Confirm your email to upgrade.",
 	"plan.granted": "Pro access granted to your account.",
-	"plan.updateCard": "Update card",
+	"plan.updateCard": "Update payment",
 	"plan.view": "See plan",
 	"plan.canceled": "Checkout canceled. Nothing was charged.",
 	"plan.checkoutOpened": "Finish checkout in your browser. Your plan updates when you come back.",

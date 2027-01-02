@@ -49,7 +49,7 @@ off.
 | Core | `BETTER_AUTH_SECRET` (required in production), `BETTER_AUTH_URL`, `DATABASE_URL` + `DATABASE_AUTH_TOKEN` (Turso), `CORS_ORIGINS`, `CLIENT_IP_HEADER` (behind a proxy), `APP_WEB_URL`, `PRIVACY_URL`, `TERMS_URL`, `METRICS_TOKEN` | A local SQLite file, any origin, no metrics |
 | Email | `EMAIL_PROVIDER=resend`, `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_DAILY_CAP` (90) | No verification, no password reset |
 | Google sign-in | `GOOGLE_CLIENT_IDS`, `GOOGLE_WEB_ORIGINS` | Email and password only |
-| Billing | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PRO_MONTHLY` (+ `_YEARLY`, `STRIPE_TRIAL_DAYS`, `BILLING_GRACE_DAYS`) | Everyone gets `DEFAULT_PLAN` (Pro) |
+| Billing | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PRO_MONTHLY` (+ `_YEARLY`, `STRIPE_TRIAL_DAYS`, `STRIPE_PIX`, `BILLING_GRACE_DAYS`) | Everyone gets `DEFAULT_PLAN` (Pro) |
 | Plan limits | `LIMIT_FREE_*` / `LIMIT_PRO_*` for AI requests, translated characters, photo MB and sync MB; `BLOB_MAX_FILE_BYTES` | 10 / 150 requests, 2,000 / 40,000 characters, 100 / 5,120 MB photos, 50 / 500 MB sync |
 | AI beta | `AI_BASE_URL`, `AI_MODEL`, `AI_API_KEY`, `AI_JSON_MODE`, `AI_TIMEOUT_MS`, `AI_TRANSLATE_TIMEOUT_MS`, `AI_MAX_CONCURRENCY`, `AI_QUEUE_MAX`, `AI_FEATURES`, `AI_HOSTING` + `AI_PROVIDER_NAME`, `AI_REQUIRE_VERIFIED_EMAIL`, `AI_GLOBAL_DAILY_REQUESTS` | AI hidden in the apps |
 | Photo backup | `BLOB_STORAGE=disk\|s3\|off`, `BLOB_DIR`, `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_REGION` | Photos on the server's disk |
